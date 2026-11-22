@@ -1,0 +1,19 @@
+{
+  "name": "busan-rail",
+  "version": "1.0.0",
+  "description": "부산 실증 설비에서 시작하는 전문투자자 사모펀드를 해외 전문투자자에게 솔라나 토큰으로 파는 창구의 시범.",
+  "scripts": {
+    "demo": "node scripts/demo.mjs",
+    "state": "node scripts/state.mjs",
+    "test": "cargo test"
+  },
+  "keywords": [],
+  "author": "",
+  "type": "module",
+  "dependencies": {
+    "@anchor-lang/core": "^1.2.2",
+    "@solana/spl-token": "^0.4.15",
+    "@solana/web3.js": "^1.99.0"
+  },
+  "private": true
+}

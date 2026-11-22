@@ -1,0 +1,47 @@
+# busan-rail (임시 이름)
+
+부산 실증이 대상으로 삼은 선박 설비 채권에서 시작해 부산항 인프라로 자산을 늘려 가는 전문투자자 사모펀드를, 금융위 회신 260142의 전제를 따르도록 설계해 해외 전문투자자에게 솔라나 토큰으로 파는 창구. 시범이며 실제 펀드와 투자자는 없다.
+
+설계는 `docs/DESIGN.md`에 있다.
+
+## 상태 (2026-11-22)
+
+- 솔라나 Anchor 프로그램 `programs/rail`: 명령 15개. LiteSVM 테스트 16개 통과.
+- 독립 점검을 세 번 받았다. 1차에서 높음 1건과 중간 4건을, 2차에서 중간 1건을 고쳤다. 3차에서는 치명·높음·중간이 없었고 낮음 2건은 한계로 적었다(`docs/DESIGN.md` 4절).
+- devnet에 배포했다(`G3QJ3KmrbY97mgg8t7SGwSYYz9MAQ9L7ARwMxBuh5tzk`). 여섯 장면을 실제 거래 56건으로 한 번 돌렸고 기록은 `notes/devnet-run-*.md`에 있다.
+- 화면은 `app/index.html` 한 장이다. 거래 기록을 보여 주고 현재 상태를 devnet에서 읽는다.
+- 설계 문서: `docs/01-펀드개요.md`, `docs/02-조문대응표.md`, `docs/03-경제성.md`, `docs/04-자산취득경로비교.md`, `docs/05-동일인성점검표.md`.
+
+## 키 없이 확인하는 방법
+
+1. `app/index.html`을 브라우저로 연다. 현재 상태를 devnet에서 읽고, 거래마다 탐색기 링크가 붙어 있다.
+2. `npm install && node scripts/state.mjs`로 체인 상태를 직접 읽는다.
+3. `anchor build && cargo test`로 테스트 16개를 로컬에서 돌린다. 네트워크와 키가 필요 없다.
+
+English: [README.en.md](README.en.md)
+
+## 빌드와 테스트
+
+```
+export PATH="$HOME/.cargo/bin:$HOME/.local/share/solana/install/active_release/bin:$PATH"
+anchor build && cargo test
+```
+
+`cargo test`는 `target/deploy/rail.so`를 읽는다. 코드를 고쳤으면 `anchor build`를 먼저 돌린다.
+
+## 주의
+
+- 이 저장소의 숫자(리스 상환 일정, 단가, 지분율)는 가상이다. 실제 데이터는 그렇게 표시한 곳에만 쓴다.
+- 운용사, 해외 발행인, 수탁사, 보고자는 자리다. 어느 회사와도 협의한 바 없다.
+- 법률 자문을 받은 구조가 아니다. 미해결 항목은 `docs/DESIGN.md` 8절에 있다.
+
+## devnet에서 다시 돌려 보기
+
+```
+npm install
+ISSUER_KEY=<발행인 키 파일> node scripts/demo.mjs    # 여섯 장면. 발행인 키가 있어야 돈다. 제출용 주소에서는 다시 돌리지 않는다
+node scripts/build-screen.mjs   # 최근 실행으로 app/index.html 생성
+node scripts/state.mjs   # 체인 상태 읽기. 키 없이 누구나 돌릴 수 있다
+```
+
+역할 키와 실행 지갑은 `.keys/`에 생기며 저장소에 올리지 않는다.

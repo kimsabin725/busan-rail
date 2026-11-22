@@ -1,0 +1,190 @@
+use anchor_lang::prelude::*;
+
+#[account]
+#[derive(InitSpace)]
+pub struct Config {
+    pub issuer: Pubkey,
+    pub verifier: Pubkey,
+    /// Signs the issuance ceiling.
+    pub custodian: Pubkey,
+    pub reporter: Pubkey,
+    pub usdc_mint: Pubkey,
+    pub share_mint: Pubkey,
+    /// USDC base units (6 dp) per token unit.
+    pub unit_price: u64,
+    /// Issuance ceiling.
+    pub cap_units: u64,
+    pub issued_units: u64,
+    pub max_holders: u32,
+    pub max_units_per_holder: u64,
+    pub holder_count: u32,
+    /// Cumulative USDC distributed per unit, scaled by ACC_SCALE.
+    pub acc_per_unit: u128,
+    pub current_round: u32,
+    pub round_open: bool,
+    /// Money behind issued units, not yet withdrawn.
+    pub proceeds_available: u64,
+    pub asset_count: u32,
+    pub bump: u8,
+    pub share_mint_bump: u8,
+}
+
+#[account]
+#[derive(InitSpace)]
+pub struct Investor {
+    pub owner: Pubkey,
+    /// ISO 3166-1 numeric.
+    pub jurisdiction: u16,
+    pub eligible: bool,
+    pub units: u64,
+    pub last_acc: u128,
+    pub pending: u64,
+    pub claimed: u64,
+    pub bump: u8,
+}
+
+#[derive(AnchorSerialize, AnchorDeserialize, Clone, Copy, PartialEq, Eq, InitSpace, Debug)]
+pub enum OfferingStatus {
+    Open,
+    Succeeded,
+    Failed,
+}
+
+#[account]
+#[derive(InitSpace)]
+pub struct Offering {
+    pub round: u32,
+    pub target: u64,
+    pub deadline: i64,
+    pub raised: u64,
+    pub status: OfferingStatus,
+    /// When the outcome was fixed (0 while open).
+    pub closed_at: i64,
+    pub bump: u8,
+}
+
+#[account]
+#[derive(InitSpace)]
+pub struct Subscription {
+    pub round: u32,
+    pub owner: Pubkey,
+    pub amount: u64,
+    pub settled: bool,
+    pub bump: u8,
+}
+
+#[derive(AnchorSerialize, AnchorDeserialize, Clone, Copy, PartialEq, Eq, InitSpace, Debug)]
+pub enum AssetKind {
+    FixedIncome,
+    PerformanceLinked,
+}
+
+#[account]
+#[derive(InitSpace)]
+pub struct Asset {
+    pub id: u32,
+    #[max_len(32)]
+    pub name: String,
+    pub kind: AssetKind,
+    pub added_at: i64,
+    pub bump: u8,
+}
+
+#[account]
+#[derive(InitSpace)]
+pub struct Report {
+    pub asset_id: u32,
+    pub period: u32,
+    pub hash: [u8; 32],
+    pub submitted_at: i64,
+    pub bump: u8,
+}
+
+/// One per asset and period.
+#[account]
+#[derive(InitSpace)]
+pub struct DistributionRecord {
+    pub asset_id: u32,
+    pub period: u32,
+    pub amount: u64,
+    pub reported: bool,
+    pub bump: u8,
+}
+
+#[event]
+pub struct InvestorApproved {
+    pub owner: Pubkey,
+    pub jurisdiction: u16,
+}
+
+#[event]
+pub struct Subscribed {
+    pub round: u32,
+    pub owner: Pubkey,
+    pub amount_usdc: u64,
+    pub raised_usdc: u64,
+}
+
+#[event]
+pub struct OfferingClosed {
+    pub round: u32,
+    pub raised_usdc: u64,
+    pub target_usdc: u64,
+    pub succeeded: bool,
+}
+
+#[event]
+pub struct Refunded {
+    pub round: u32,
+    pub owner: Pubkey,
+    pub caller: Pubkey,
+    pub amount_usdc: u64,
+}
+
+#[event]
+pub struct HoldingsAttested {
+    pub custodian: Pubkey,
+    pub cap_units: u64,
+    pub issued_units: u64,
+}
+
+#[event]
+pub struct UnitsClaimed {
+    pub round: u32,
+    pub owner: Pubkey,
+    pub units: u64,
+    pub issued_units: u64,
+    pub cap_units: u64,
+}
+
+#[event]
+pub struct UnitsTransferred {
+    pub from: Pubkey,
+    pub to: Pubkey,
+    pub units: u64,
+    pub holder_count: u32,
+}
+
+#[event]
+pub struct ReportSubmitted {
+    pub asset_id: u32,
+    pub period: u32,
+    pub hash: [u8; 32],
+}
+
+#[event]
+pub struct Distributed {
+    pub asset_id: u32,
+    pub period: u32,
+    pub amount_usdc: u64,
+    /// false = a fixed-income asset paid without a report for the period ("unreported").
+    pub reported: bool,
+    pub report_hash: [u8; 32],
+    pub acc_per_unit: u128,
+}
+
+#[event]
+pub struct DistributionClaimed {
+    pub owner: Pubkey,
+    pub amount_usdc: u64,
+}
