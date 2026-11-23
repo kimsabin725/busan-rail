@@ -108,7 +108,6 @@ impl Env {
     }
 }
 
-/// Env without initialize.
 fn boot() -> Env {
     let pid = rail::id();
     let mut svm = LiteSVM::new();
@@ -127,9 +126,6 @@ fn boot() -> Env {
     e
 }
 
-// ============================ 1. first-audit findings, re-attacked ============================ //
-
-/// A1-high: every way a successful-round subscriber can be denied units; is the money ever the issuer's?
 #[test]
 fn v1_high_unissued_money_never_reaches_issuer() {
     let mut e = Env::new();
@@ -145,13 +141,11 @@ fn v1_high_unissued_money_never_reaches_issuer() {
     }
     let s = Env::funded(&mut e.svm);
     e.close_offering(&s, round).unwrap();
-    // custodian sets cap == issued (allowed), issuer tries everything
     e.attest(100).unwrap();
     for k in [&a, &b, &c, &d] {
         expect_err(e.claim_units(k, round), "CapExceeded");
     }
     expect_err(e.withdraw_proceeds(1), "ExceedsProceeds");
-    // cap for exactly one more subscriber; b claims; verifier revokes c; d hits max_holders later
     e.attest(350).unwrap();
     e.claim_units(&b, round).unwrap();
     e.revoke(&c.pubkey());
@@ -159,7 +153,6 @@ fn v1_high_unissued_money_never_reaches_issuer() {
     expect_err(e.withdraw_proceeds(250 * PRICE + 1), "ExceedsProceeds");
     e.withdraw_proceeds(250 * PRICE).unwrap();
     assert_eq!(vault(&e), 750 * PRICE, "three unsettled subscriptions fully backed");
-    // all three leave on their own (revoked c included)
     for k in [&a, &c, &d] {
         e.refund(k, round, &k.pubkey(), None).unwrap();
         assert_eq!(e.usdc_of(&k.pubkey()), 600 * PRICE - if k.pubkey() == a.pubkey() { 100 * PRICE } else { 0 });
@@ -168,8 +161,6 @@ fn v1_high_unissued_money_never_reaches_issuer() {
     assert_eq!(e.config().proceeds_available, 0);
 }
 
-/// A1-medium (self-fill): RESIDUAL. A shill fills the shortfall, closes, and leaves in ONE transaction;
-/// the round is "Succeeded" with raised == target although only 20% was real money.
 #[test]
 fn v2_selffill_flash_success_residual() {
     let mut e = Env::new();
@@ -183,15 +174,12 @@ fn v2_selffill_flash_success_residual() {
     let o = e.offering(round);
     assert_eq!((o.status, o.raised, o.target), (OfferingStatus::Succeeded, 500 * PRICE, 500 * PRICE));
     assert_eq!(vault(&e), 100 * PRICE, "but only 100 is actually there");
-    // The real investor, seeing Succeeded/raised==target, claims; the issuer is paid.
     e.attest(100).unwrap();
     e.claim_units(&real, round).unwrap();
     e.withdraw_proceeds(100 * PRICE).unwrap();
     assert_eq!(e.usdc_of(&e.issuer.pubkey()), 100 * PRICE);
-    // (The investor had to sign claim_units and could have refunded instead: hence residual, not high.)
 }
 
-/// A1-medium (holder-slot griefing): the receiver's signature is checked ON-CHAIN, not only by the client.
 #[test]
 fn v3_receiver_signature_enforced_on_chain() {
     let mut e = Env::new();
@@ -205,7 +193,6 @@ fn v3_receiver_signature_enforced_on_chain() {
         }
     }
     expect_err(e.send(&[ix], &[&a]), "AccountNotSigner");
-    // to_owner signs but to_investor / to_shares belong to someone else
     let x = e.investor(0, HK);
     let mut ix = e.transfer_ix(&a.pubkey(), &w.pubkey(), 1);
     let (winv, xinv) = (e.investor_pda(&w.pubkey()), e.investor_pda(&x.pubkey()));
@@ -225,7 +212,6 @@ fn v3_receiver_signature_enforced_on_chain() {
     let r = e.send(&[ix], &[&a, &w]);
     println!("to_shares substitution: {}", short(&r));
     assert!(r.is_err());
-    // from side: owner signs but passes another holder's investor/shares
     let mut ix = e.transfer_ix(&w.pubkey(), &x.pubkey(), 1);
     let (ainv, ash) = (e.investor_pda(&a.pubkey()), ata(&a.pubkey(), &e.shares, &t22::ID));
     for m in ix.accounts.iter_mut() {
@@ -241,7 +227,6 @@ fn v3_receiver_signature_enforced_on_chain() {
     assert_eq!(e.inv(&a.pubkey()).units, 100);
 }
 
-/// A1-medium (deadline): boundary and overflow.
 #[test]
 fn v4_deadline_bounds() {
     let mut e = Env::new();
@@ -261,7 +246,6 @@ fn v4_deadline_bounds() {
     expect_err(open(&mut e, now), "BadDeadline");
     expect_err(open(&mut e, i64::MIN), "BadDeadline");
     open(&mut e, now + MAX_OFFERING_SECS).unwrap();
-    // clock near i64::MAX: `now + MAX_OFFERING_SECS` overflows -> must fail, not wrap
     let mut e = Env::new();
     let mut c = e.svm.get_sysvar::<Clock>();
     c.unix_timestamp = i64::MAX - 10;
@@ -271,7 +255,6 @@ fn v4_deadline_bounds() {
     assert!(r.is_err());
 }
 
-/// A1-medium (reports / repeated distributions).
 #[test]
 fn v5_distribution_record_and_reports() {
     let mut e = Env::new();
@@ -281,42 +264,34 @@ fn v5_distribution_record_and_reports() {
     let solar = e.add_asset("solar", AssetKind::PerformanceLinked);
     let solar2 = e.add_asset("solar2", AssetKind::PerformanceLinked);
     let reporter = e.reporter.insecure_clone();
-    // pre-funding the record PDA does not block the distribution
     let rec = pda(&[DISTRIBUTION_SEED, &lease.to_le_bytes(), &1u32.to_le_bytes()], &e.pid);
     e.svm.airdrop(&rec, 5_000_000).unwrap();
     e.distribute(lease, 1, 100 * USDC).unwrap();
     let r = e.distribute(lease, 1, 100 * USDC);
     println!("second distribution same (asset, period): {}", short(&r));
     expect_err(r, "already in use");
-    // a record for (lease,1) neither blocks nor satisfies (solar,1)
     expect_err(e.distribute(solar, 1, 100 * USDC), "ReportRequired");
     e.submit_report_as(&reporter, solar, 1, [1u8; 32]).unwrap();
-    // report of (solar,1) offered for (solar2,1) and for (solar,2)
     let rp = e.report_pda(solar, 1);
     expect_err(e.distribute_with(solar2, 1, 100 * USDC, Some(rp)), "ConstraintSeeds");
     expect_err(e.distribute_with(solar, 2, 100 * USDC, Some(rp)), "ConstraintSeeds");
     expect_err(e.distribute_with(solar, 1, 100 * USDC, None), "ReportRequired");
-    // garbage account as report
     let r = e.distribute_with(solar, 2, 100 * USDC, Some(e.config));
     println!("config as report: {}", short(&r));
     assert!(r.is_err());
     e.distribute(solar, 1, 100 * USDC).unwrap();
     assert!(e.distribute(solar, 1, 100 * USDC).is_err());
     assert!(e.record(solar, 1).reported);
-    // INFO: fixed-income with an existing report can be recorded as "unreported" by omitting it
     e.submit_report_as(&reporter, lease, 2, [2u8; 32]).unwrap();
     e.distribute_with(lease, 2, 100 * USDC, None).unwrap();
     assert!(!e.record(lease, 2).reported, "issuer chose to hide an existing report");
-    // ACCEPTED LIMITATION: re-label. A fresh FixedIncome asset pays performance money with no report.
     let relabel = e.add_asset("solar (as lease)", AssetKind::FixedIncome);
     e.distribute(relabel, 1, 100 * USDC).unwrap();
-    // ... and unlimited periods on the same fixed-income asset
     for p in 100..105 {
         e.distribute(lease, p, USDC).unwrap();
     }
 }
 
-/// A1-low: role distinctness (all six pairs), jurisdiction 0, self transfer.
 #[test]
 fn v6_roles_jurisdiction_selftransfer() {
     for (i, j) in [(0, 1), (0, 2), (0, 3), (1, 2), (1, 3), (2, 3)] {
@@ -336,11 +311,9 @@ fn v6_roles_jurisdiction_selftransfer() {
     e.initialize_as(&issuer).unwrap();
     let w = e.wallet(0);
     expect_err(e.approve(&w.pubkey(), 0), "BadJurisdiction");
-    // re-approval with a blocked code after a valid approval must not flip state
     e.approve(&w.pubkey(), SG).unwrap();
     expect_err(e.approve(&w.pubkey(), KR), "BlockedJurisdiction");
     assert_eq!(e.inv(&w.pubkey()).jurisdiction, SG);
-    // self transfer
     let a = e.investor(10 * PRICE, SG);
     e.funded_round(&[(&a, 10)]);
     let r = e.transfer_units(&a, &a, 1);
@@ -349,9 +322,6 @@ fn v6_roles_jurisdiction_selftransfer() {
     assert_eq!((e.inv(&a.pubkey()).units, e.config().holder_count), (10, 1));
 }
 
-// ============================ 2. new attack surface ============================================ //
-
-/// Double-spend matrix on a subscription.
 #[test]
 fn n1_claim_refund_matrix() {
     let mut e = Env::new();
@@ -363,16 +333,13 @@ fn n1_claim_refund_matrix() {
     for k in [&a, &b, &c] {
         e.subscribe(k, round, 100 * PRICE).unwrap();
     }
-    // refund while Open: not even the subscriber
     expect_err(e.refund(&a, round, &a.pubkey(), None), "OfferingNotFailed");
     e.close_offering(&s, round).unwrap();
     let closed_at = e.offering(round).closed_at;
     assert_eq!(closed_at, e.now());
     e.attest(300).unwrap();
-    // a: claim, then refund (self, stranger, after grace) -> never
     e.claim_units(&a, round).unwrap();
     expect_err(e.refund(&a, round, &a.pubkey(), None), "AlreadySettled");
-    // claim+refund in one transaction
     let cl = Instruction::new_with_bytes(
         e.pid,
         &rail::instruction::ClaimUnits {}.data(),
@@ -393,14 +360,11 @@ fn n1_claim_refund_matrix() {
     expect_err(e.send(&[rf.clone(), cl.clone()], &[&c]), "AlreadySettled");
     expect_err(e.send(&[rf.clone(), rf.clone()], &[&c]), "AlreadySettled");
     assert_eq!(e.sub(round, &c.pubkey()).unwrap().settled, false);
-    // b: refund, then claim -> no free units; refund twice -> no
     e.refund(&b, round, &b.pubkey(), None).unwrap();
     expect_err(e.claim_units(&b, round), "AlreadySettled");
     expect_err(e.refund(&b, round, &b.pubkey(), None), "AlreadySettled");
-    // b's refund cannot be paid to the wrong subscription/round pairing
-    // grace boundary for strangers on c
     let now = e.now();
-    e.warp_secs(closed_at + REFUND_GRACE_SECS - now); // exactly closed_at + grace
+    e.warp_secs(closed_at + REFUND_GRACE_SECS - now);
     assert_eq!(e.now(), closed_at + REFUND_GRACE_SECS);
     expect_err(e.refund(&s, round, &c.pubkey(), None), "RefundNotAllowed");
     e.warp_secs(1);
@@ -414,13 +378,11 @@ fn n1_claim_refund_matrix() {
     assert_eq!(vault(&e), 0);
 }
 
-/// Subscription of round X cannot be settled against offering Y.
 #[test]
 fn n2_cross_round_substitution() {
     let mut e = Env::new();
     let a = e.investor(200 * PRICE, SG);
     let s = Env::funded(&mut e.svm);
-    // round 1 fails with a's 100; round 2 succeeds with a's 100
     let r1 = e.open_offering(500 * PRICE, 1).unwrap();
     e.subscribe(&a, r1, 100 * PRICE).unwrap();
     e.warp_secs(2 * 3600);
@@ -429,7 +391,6 @@ fn n2_cross_round_substitution() {
     e.subscribe(&a, r2, 100 * PRICE).unwrap();
     e.close_offering(&s, r2).unwrap();
     e.attest(1000).unwrap();
-    // claim round-1 (failed) subscription through the round-2 (succeeded) offering
     let cl = |e: &Env, off: u32, sub: u32| {
         Instruction::new_with_bytes(
             e.pid,
@@ -449,7 +410,6 @@ fn n2_cross_round_substitution() {
     };
     let ix = cl(&e, r2, r1);
     expect_err(e.send(&[ix], &[&a]), "ConstraintSeeds");
-    // stranger refunds the round-2 (succeeded, within grace) subscription through the failed offering
     let mut ix = e.refund_ix(&s.pubkey(), r1, &a.pubkey());
     let (s1, s2) = (e.sub_pda(r1, &a.pubkey()), e.sub_pda(r2, &a.pubkey()));
     for m in ix.accounts.iter_mut() {
@@ -467,9 +427,6 @@ fn n2_cross_round_substitution() {
     assert_eq!(vault(&e), 0);
 }
 
-/// NEW (medium, liveness): after the 14-day grace anyone can empty a successful round. The custodian's
-/// attestation follows the purchase of onshore units, which the issuer cannot fund from the locked
-/// subscriptions, so a late attestation is the normal case, not the exception.
 #[test]
 fn n3_stranger_voids_a_successful_round_after_grace() {
     let mut e = Env::new();
@@ -479,13 +436,11 @@ fn n3_stranger_voids_a_successful_round_after_grace() {
     let round = e.open_offering(500 * PRICE, 24).unwrap();
     e.subscribe(&a, round, 300 * PRICE).unwrap();
     e.subscribe(&b, round, 200 * PRICE).unwrap();
-    e.close_offering(&griefer, round).unwrap(); // early close: the clock starts now
-    // issuer has no access to the 500 to buy onshore units; custodian has nothing to attest yet
+    e.close_offering(&griefer, round).unwrap();
     expect_err(e.withdraw_proceeds(1), "ExceedsProceeds");
     e.warp_secs(REFUND_GRACE_SECS + 1);
     e.refund(&griefer, round, &a.pubkey(), None).unwrap();
     e.refund(&griefer, round, &b.pubkey(), None).unwrap();
-    // the attestation arrives on day 15: nobody is left
     e.attest(500).unwrap();
     expect_err(e.claim_units(&a, round), "AlreadySettled");
     expect_err(e.claim_units(&b, round), "AlreadySettled");
@@ -494,8 +449,6 @@ fn n3_stranger_voids_a_successful_round_after_grace() {
     assert_eq!(e.offering(round).status, OfferingStatus::Succeeded);
 }
 
-/// NEW (low): subscriptions are non-binding. Admitted wallets fill a round, shut real demand out
-/// (no oversubscription), close it early and leave at no cost.
 #[test]
 fn n4_squatters_consume_a_round_for_free() {
     let mut e = Env::new();
@@ -514,7 +467,6 @@ fn n4_squatters_consume_a_round_for_free() {
     assert_eq!(e.offering(round).status, OfferingStatus::Succeeded);
 }
 
-/// Per-holder pre-check bypasses: is the money always recoverable, is the limit ever exceeded?
 #[test]
 fn n5_holder_limit_bypass_attempts() {
     let mut e = Env::new();
@@ -522,21 +474,18 @@ fn n5_holder_limit_bypass_attempts() {
     let b = e.investor(600 * PRICE, HK);
     let s = Env::funded(&mut e.svm);
     e.funded_round(&[(&b, 100)]);
-    // (1) subscribe 600, then receive 100 by transfer before claiming
     let r2 = e.open_offering(600 * PRICE, 24).unwrap();
     e.subscribe(&a, r2, 600 * PRICE).unwrap();
     e.close_offering(&s, r2).unwrap();
     e.transfer_units(&b, &a, 100).unwrap();
     e.attest(5000).unwrap();
     expect_err(e.claim_units(&a, r2), "HolderLimitExceeded");
-    // (2) pre-check ignores unsettled subscriptions of earlier successful rounds
     let r3 = e.open_offering(500 * PRICE, 24).unwrap();
-    e.subscribe(&a, r3, 500 * PRICE).unwrap(); // 100 held + 600 pending (r2) + 500 pending (r3)
+    e.subscribe(&a, r3, 500 * PRICE).unwrap();
     e.close_offering(&s, r3).unwrap();
-    e.claim_units(&a, r3).unwrap(); // 600 held
+    e.claim_units(&a, r3).unwrap();
     expect_err(e.claim_units(&a, r2), "HolderLimitExceeded");
     assert_eq!(e.inv(&a.pubkey()).units, 600);
-    // move units out, claim again -> still bounded at each moment
     e.transfer_units(&a, &b, 600).unwrap();
     e.claim_units(&a, r2).unwrap();
     assert_eq!((e.inv(&a.pubkey()).units, e.inv(&b.pubkey()).units), (600, 600));
@@ -544,7 +493,6 @@ fn n5_holder_limit_bypass_attempts() {
     let cfg = e.config();
     assert_eq!((cfg.issued_units, cfg.holder_count, cfg.proceeds_available), (1200, 2, 1200 * PRICE));
     assert_eq!(vault(&e), 1200 * PRICE);
-    // (3) max_holders is not pre-checked at subscribe: the 4th wallet pays, cannot claim, gets out
     let c = e.investor(10 * PRICE, SG);
     let d = e.investor(10 * PRICE, SG);
     let r4 = e.open_offering(20 * PRICE, 24).unwrap();
@@ -557,7 +505,6 @@ fn n5_holder_limit_bypass_attempts() {
     assert_eq!(e.usdc_of(&d.pubkey()), 10 * PRICE);
 }
 
-/// Oversubscription ordering: the token transfer happens before the check; is anything left behind?
 #[test]
 fn n6_oversubscription_reverts_cleanly() {
     let mut e = Env::new();
@@ -568,7 +515,6 @@ fn n6_oversubscription_reverts_cleanly() {
     assert!(e.sub(round, &a.pubkey()).is_none());
     e.subscribe(&a, round, 100 * PRICE).unwrap();
     expect_err(e.subscribe(&a, round, PRICE), "Oversubscribed");
-    // deadline boundary: subscribe at exactly `deadline` is allowed, close is not (unless reached)
     let b = e.investor(600 * PRICE, SG);
     let s = Env::funded(&mut e.svm);
     e.close_offering(&s, round).unwrap();
@@ -581,7 +527,6 @@ fn n6_oversubscription_reverts_cleanly() {
     expect_err(e.subscribe(&b, r2, 100 * PRICE), "OfferingExpired");
     e.close_offering(&s, r2).unwrap();
     assert_eq!(e.offering(r2).status, OfferingStatus::Failed);
-    // closing twice / closing an old round does not reopen or flip anything
     expect_err(e.close_offering(&s, r2), "OfferingNotOpen");
     let r3 = e.open_offering(200 * PRICE, 1).unwrap();
     expect_err(e.close_offering(&s, round), "OfferingNotOpen");
@@ -589,7 +534,6 @@ fn n6_oversubscription_reverts_cleanly() {
     let _ = r3;
 }
 
-/// INFO: where refunds and withdrawals may land.
 #[test]
 fn n7_destinations() {
     let mut e = Env::new();
@@ -599,7 +543,6 @@ fn n7_destinations() {
     e.subscribe(&a, round, 100 * PRICE).unwrap();
     e.warp_secs(3601);
     e.close_offering(&s, round).unwrap();
-    // a stranger creates a NON-ATA token account owned by the subscriber and refunds into it
     let aux = Keypair::new();
     let rent = e.svm.minimum_balance_for_rent_exemption(165);
     let ixs = [
@@ -609,8 +552,6 @@ fn n7_destinations() {
     e.send(&ixs, &[&s, &aux]).unwrap();
     e.refund(&s, round, &a.pubkey(), Some(aux.pubkey())).unwrap();
     assert_eq!((e.usdc_of(&a.pubkey()), e.token_amount(&aux.pubkey())), (0, 100 * PRICE));
-    // refund into the vaults themselves is refused
-    // issuer withdraws proceeds INTO the subscription vault: accounting drops, money stays -> stuck surplus
     let b = e.investor(100 * PRICE, SG);
     e.funded_round(&[(&b, 100)]);
     let v = pda(&[USDC_VAULT_SEED], &e.pid);
@@ -622,7 +563,6 @@ fn n7_destinations() {
     }
 }
 
-/// Custodian / verifier / issuer trying to trap or squeeze investors: is any USDC lost?
 #[test]
 fn n8_trap_attempts() {
     let mut e = Env::new();
@@ -635,18 +575,15 @@ fn n8_trap_attempts() {
     e.close_offering(&s, round).unwrap();
     e.attest(300).unwrap();
     e.claim_units(&a, round).unwrap();
-    // custodian pins the cap at issued; verifier revokes b; they wait out the grace
     e.attest(300).unwrap();
     expect_err(e.attest(299), "CapBelowIssued");
     e.revoke(&b.pubkey());
     e.warp_secs(REFUND_GRACE_SECS * 10);
     expect_err(e.withdraw_proceeds(300 * PRICE + 1), "ExceedsProceeds");
     e.withdraw_proceeds(300 * PRICE).unwrap();
-    // b (revoked, no USDC ATA problems) still gets everything back, by anyone
     e.refund(&s, round, &b.pubkey(), None).unwrap();
     assert_eq!(e.usdc_of(&b.pubkey()), 300 * PRICE);
     assert_eq!(vault(&e), 0);
-    // a revoked HOLDER: keeps units, keeps distributions, can sell to an admitted wallet, cannot be burned
     e.revoke(&a.pubkey());
     let lease = e.add_asset("lease", AssetKind::FixedIncome);
     e.distribute(lease, 1, 300 * USDC).unwrap();
@@ -656,7 +593,6 @@ fn n8_trap_attempts() {
     assert_eq!((e.inv(&a.pubkey()).units, e.inv(&c.pubkey()).units, e.config().holder_count), (0, 300, 1));
 }
 
-/// Raw Token-2022 operations on the frozen share account by its owner.
 #[test]
 fn n9_frozen_account_escape_attempts() {
     let mut e = Env::new();
@@ -677,13 +613,10 @@ fn n9_frozen_account_escape_attempts() {
         println!("raw {name}: {}", short(&r));
         assert!(r.is_err(), "{name} must fail");
     }
-    // closing an EMPTY frozen account is possible; does it desync anything?
     let r = e.send(&[t22::instruction::close_account(&t22::ID, &bsh, &b.pubkey(), &b.pubkey(), &[]).unwrap()], &[&b]);
     println!("close empty frozen ATA: {}", short(&r));
     assert_eq!((e.shares_of(&a.pubkey()), e.supply(), e.config().issued_units), (100, 100, 100));
 }
-
-// ============================ 3. randomized multi-round invariants ============================= //
 
 struct Rng(u64);
 impl Rng {
@@ -708,7 +641,7 @@ fn fuzz(seed: u64, steps: usize) -> [u32; 14] {
     let stranger = Env::funded(&mut e.svm);
     let lease = e.add_asset("lease", AssetKind::FixedIncome);
     let mut period = 0u32;
-    let mut claimed_units = vec![0u64; n]; // units obtained through claim_units
+    let mut claimed_units = vec![0u64; n];
     let mut dist_recv = vec![0u64; n];
     let mut withdrawn = 0u64;
     let mut ok = [0u32; 14];
@@ -769,7 +702,6 @@ fn fuzz(seed: u64, steps: usize) -> [u32; 14] {
                 if rounds == 0 {
                     continue;
                 }
-                // prefer a round where this investor still has an unsettled subscription
                 let mut r = 1 + rng.below(rounds as u64) as u32;
                 if rng.below(4) != 0 {
                     for cand in 1..=rounds {
@@ -867,7 +799,6 @@ fn fuzz(seed: u64, steps: usize) -> [u32; 14] {
             ok[action] += 1;
         }
 
-        // ---------------- invariants ----------------
         let cfg = e.config();
         let mut sum_units = 0u64;
         let mut holders = 0u32;
@@ -890,7 +821,6 @@ fn fuzz(seed: u64, steps: usize) -> [u32; 14] {
                 }
             }
             unsettled_total += unsettled;
-            // the investor paid exactly unit_price per unit obtained from the program, nothing else is missing
             assert_eq!(e.usdc_of(&k.pubkey()) + unsettled + claimed_units[idx] * PRICE, START + dist_recv[idx], "investor {idx} conservation at step {step}");
         }
         assert_eq!(sum_units, cfg.issued_units, "sum units == issued");
@@ -913,12 +843,11 @@ fn fuzz(seed: u64, steps: usize) -> [u32; 14] {
         assert_eq!(open, cfg.round_open as u32);
     }
 
-    // ---------------- wind-down: everything unsettled goes home, issuer takes the rest ----------------
     e.warp_secs(MAX_OFFERING_SECS + REFUND_GRACE_SECS + 10);
     let cfg = e.config();
     if cfg.round_open {
         e.close_offering(&stranger, cfg.current_round).unwrap();
-        e.warp_secs(REFUND_GRACE_SECS + 1); // the grace clock starts at close, not at the deadline
+        e.warp_secs(REFUND_GRACE_SECS + 1);
     }
     for k in inv.iter() {
         for r in 1..=cfg.current_round {
@@ -947,7 +876,6 @@ fn fuzz_invariants() {
         }
     }
     println!("total ok per action: {total:?}");
-    // every action type must have succeeded many times, otherwise the run proves nothing
     for (i, t) in total.iter().enumerate() {
         assert!(*t >= 10, "action {i} barely exercised: {t}");
     }

@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>부산 RWA: 인프라 펀드 토큰화 · 안내</title>
+<style>
+@page { size: A4; margin: 0; }
+:root { --ink:#16202a; --sub:#566373; --line:#d9dee5; --navy:#0d3b5c; --sea:#e8f1f6; --ok:#1f7a4d; --no:#b3372f; --paper:#ffffff; }
+* { box-sizing: border-box; }
+html, body { margin:0; padding:0; background:var(--paper); color:var(--ink); font:10.6pt/1.7 "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif; word-break:keep-all; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+.page { width:210mm; height:297mm; padding:20mm 20mm 17mm; position:relative; page-break-after:always; overflow:hidden; }
+.page:last-child { page-break-after:auto; }
+.foot { position:absolute; left:20mm; right:20mm; bottom:10mm; display:flex; justify-content:space-between; font-size:8pt; color:var(--sub); border-top:0.5pt solid var(--line); padding-top:2.5mm; }
+.kicker { font-size:8.8pt; letter-spacing:.08em; color:var(--navy); font-weight:700; }
+h1 { font-size:30pt; line-height:1.25; margin:3mm 0 4mm; letter-spacing:-.01em; }
+h2 { font-size:15pt; line-height:1.4; margin:0 0 3mm; color:var(--navy); }
+h2.gap { margin-top:5.5mm; }
+p { margin:0 0 3mm; }
+.lede { font-size:12.6pt; line-height:1.7; color:#243241; margin-bottom:5mm; }
+.sub { color:var(--sub); font-size:9pt; }
+table { width:100%; border-collapse:collapse; font-size:9.6pt; line-height:1.55; margin:1.5mm 0 3mm; }
+th, td { text-align:left; vertical-align:top; padding:2.3mm 2.6mm; border-bottom:0.5pt solid var(--line); }
+th { font-weight:700; color:var(--navy); border-bottom:0.9pt solid var(--navy); white-space:nowrap; }
+td.n, th.n { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
+td.k { font-weight:700; white-space:nowrap; }
+tr.hl td { background:var(--sea); font-weight:600; }
+.three { display:grid; grid-template-columns:1fr 6mm 1fr 6mm 1fr; align-items:stretch; margin:4mm 0 3mm; }
+.box { border:0.6pt solid var(--line); border-radius:2.4mm; padding:4mm; font-size:9.4pt; line-height:1.55; }
+.box.on { background:var(--sea); border-color:var(--navy); }
+.box small { display:block; font-size:8pt; font-weight:700; color:var(--navy); letter-spacing:.04em; margin-bottom:1.2mm; }
+.box b { display:block; font-size:11pt; margin-bottom:1.4mm; }
+.arrow { display:flex; align-items:center; justify-content:center; color:var(--navy); font-size:12pt; }
+.what { border:0.8pt solid var(--navy); border-radius:2.6mm; padding:1.5mm 5mm; margin:1mm 0 0; }
+.what .row { display:grid; grid-template-columns:34mm 1fr; gap:4mm; padding:2.6mm 0; border-bottom:0.5pt solid var(--line); font-size:10.8pt; line-height:1.62; }
+.what .row:last-child { border-bottom:0; }
+.what b { color:var(--navy); }
+.chain { display:grid; grid-template-columns:1fr 5mm 1fr 5mm 1fr 5mm 1fr; align-items:stretch; margin:3mm 0 2.5mm; }
+.chain .box { padding:3.2mm; font-size:8.9pt; }
+.chain .box b { font-size:10.2pt; }
+.steps { counter-reset:s; margin:3mm 0 2mm; }
+.step { display:grid; grid-template-columns:9mm 1fr; gap:3mm; padding:2mm 0; border-bottom:0.5pt solid var(--line); }
+.step:last-child { border-bottom:0; }
+.step::before { counter-increment:s; content:counter(s); width:7.5mm; height:7.5mm; border-radius:50%; background:var(--navy); color:#fff; font-weight:700; font-size:9.6pt; display:flex; align-items:center; justify-content:center; margin-top:0.6mm; }
+.step b { display:block; }
+.step span { color:#3a4655; }
+.cards { display:grid; grid-template-columns:repeat(3, 1fr); gap:3.5mm; margin:3mm 0 4mm; }
+.card { border:0.6pt solid var(--line); border-radius:2.4mm; padding:4mm; }
+.card b { display:block; font-size:18pt; line-height:1.15; color:var(--navy); font-variant-numeric:tabular-nums; }
+.card span { font-size:8.8pt; color:var(--sub); line-height:1.45; display:block; margin-top:1.4mm; }
+.note { font-size:9pt; color:#3a4655; border-left:1.8pt solid var(--no); padding:2mm 0 2mm 3.5mm; margin:4mm 0 0; }
+.gloss { display:grid; grid-template-columns:1fr 1fr; gap:0 7mm; font-size:9pt; line-height:1.55; }
+.gloss div { padding:1.8mm 0; border-bottom:0.5pt solid var(--line); }
+.gloss b { color:var(--navy); }
+.src { font-size:7.9pt; color:var(--sub); line-height:1.55; }
+ol { margin:0 0 3mm; padding-left:5.5mm; } li { margin:1mm 0; }
+code { font:8.4pt ui-monospace, Menlo, monospace; word-break:break-all; }
+</style>
+</head>
+<body>
+
+<section class="page">
+  <div class="kicker">부산 RWA · 서비스 안내 · 2026년 11월</div>
+  <h1>부산 RWA: 인프라 펀드 토큰화</h1>
+  <p class="lede"><b>부산의 실물자산(RWA)을 담은 펀드를 토큰으로 쪼개서 해외 투자자에게 파는 서비스입니다.</b></p>
+
+  <div class="what">
+    <div class="row"><b>무엇을 파나</b><span>부산 선박 설비를 담은 펀드의 지분입니다. 토큰 1개가 1,000달러어치입니다.</span></div>
+    <div class="row"><b>누구에게 파나</b><span>해외 전문투자자에게만 팝니다. 한국 거주자는 살 수 없습니다.</span></div>
+    <div class="row"><b>투자자가 받는 것</b><span>선사가 내는 설비 리스료입니다. 가진 토큰 수대로 달러로 받습니다.</span></div>
+    <div class="row"><b>모은 돈의 쓰임</b><span>배에 다는 환경 설비를 삽니다. 한 대에 약 20억 원입니다.</span></div>
+    <div class="row"><b>왜 해외에서 파나</b><span>국내에서는 토큰증권이 2027년 2월부터 됩니다. 해외 투자자에게만 파는 것은 전자증권법 적용 대상이 아니라고 금융위원회가 2026년 8월에 답했습니다.</span></div>
+    <div class="row"><b>지금 상태</b><span>프로그램은 완성했고 시험용 네트워크에서 실제 거래 56건을 돌렸습니다. 펀드와 투자자는 아직 없습니다. 시범입니다.</span></div>
+  </div>
+
+  <h2 class="gap">돈이 가는 길</h2>
+  <div class="chain">
+    <div class="box"><small>① 해외</small><b>투자자</b>달러로 토큰을 삽니다.</div>
+    <div class="arrow">→</div>
+    <div class="box on"><small>② 솔라나</small><b>토큰</b>이번에 만든 프로그램이 발행하고 관리합니다.</div>
+    <div class="arrow">→</div>
+    <div class="box"><small>③ 해외</small><b>해외 펀드</b>모인 돈으로 한국 펀드 지분을 삽니다.</div>
+    <div class="arrow">→</div>
+    <div class="box"><small>④ 한국</small><b>부산 설비 펀드</b>설비를 사서 선사에 빌려줍니다.</div>
+  </div>
+  <p>리스료는 ④에서 ①로 거꾸로 돌아옵니다. 이번에 만든 것은 ②이고, ③과 ④는 설계입니다.</p>
+
+  <h2 class="gap">실물자산은 정확히 무엇인가</h2>
+  <p><b>배에 다는 환경 설비를 사서 선사에 빌려주고 받는 리스료입니다.</b> 펀드가 설비 값을 대고, 선사는 정해진 날에 정해진 금액을 냅니다. 설비가 얼마나 돌았는지와 상관없이 받는 돈입니다.</p>
+  <table>
+    <tr><th>설비</th><th>하는 일</th></tr>
+    <tr><td class="k">스크러버</td><td>배기가스의 황 성분을 씻어 냅니다. 부산 사업이 대상으로 삼은 설비이고 설치에 약 20억 원이 듭니다</td></tr>
+    <tr><td class="k">선박평형수처리설비</td><td>배의 균형을 잡는 바닷물을 정화해 내보냅니다</td></tr>
+    <tr><td class="k">육상 전원 설비</td><td>항구에 댄 배가 엔진을 끄고 육지 전기를 받아 씁니다</td></tr>
+    <tr><td class="k">연료 절감 장치</td><td>풍력 보조 추진 장치처럼 연료를 덜 쓰게 하는 설비입니다</td></tr>
+  </table>
+
+  <div class="foot"><span>부산 RWA: 인프라 펀드 토큰화</span><span>1 / 5</span></div>
+</section>
+
+<section class="page">
+  <div class="kicker">참여하는 곳이 얻는 것</div>
+  <h2>펀드가 300억 원이 되면 각자 이것을 얻습니다</h2>
+  <div class="cards">
+    <div class="card"><b>90억 원</b><span>부산 설비로 들어오는 해외 자금. 펀드의 30%를 해외 펀드가 산다고 가정했습니다</span></div>
+    <div class="card"><b>680만 달러</b><span>솔라나 위에 올라가는 부산 RWA</span></div>
+    <div class="card"><b>연 3억 원</b><span>국내 운용·판매·수탁이 나누는 펀드 보수. 비용을 포함해 연 1%를 가정했습니다</span></div>
+  </div>
+  <table>
+    <tr><th>자리</th><th>회사 예시</th><th>얻는 것</th></tr>
+    <tr><td class="k">부산</td><td>부산시, 부산항</td><td>해외 자금이 부산의 선박과 항만 설비로 들어옵니다. 부산에서 시험하던 사업이 실제 투자 상품으로 이어지고, 다음 단계는 부산항 인프라입니다</td></tr>
+    <tr><td class="k">국내 판매</td><td>DB증권</td><td>설비를 먼저 사 줄 곳이 생겨 부산 사업을 상품으로 낼 수 있습니다. 국내 전문투자자에게 팔 펀드가 생기고 판매 보수를 받습니다. 전문투자자 전용 사모펀드는 계열사 펀드 판매 한도(연 25%) 계산에서 빠집니다</td></tr>
+    <tr><td class="k">국내 운용</td><td>DB자산운용</td><td>해외 자금만큼 운용 자산이 늘어납니다. 300억 원 중 90억 원이 해외에서 옵니다</td></tr>
+    <tr><td class="k">설비 실적 보고</td><td>마리나체인</td><td>선박의 운항과 배출 데이터가 금융 상품의 보고 자료로 쓰입니다. 데이터를 쓰는 곳이 선사와 규제 기관에서 투자자로 넓어집니다</td></tr>
+    <tr class="hl"><td class="k">블록체인</td><td>솔라나</td><td>부산의 RWA가 솔라나에서 발행되고, 청약과 분배가 솔라나 위의 달러 스테이블코인으로 이뤄집니다. 한국 금융사의 토큰 발행이 채권과 단기금융펀드에서 실물자산으로 넓어지는 사례입니다</td></tr>
+    <tr><td class="k">해외 발행 회사</td><td>싱가포르의 인가 토큰화 사업자</td><td>한국의 RWA 상품을 자기 플랫폼에 올리고 발행과 유통 수익을 얻습니다</td></tr>
+    <tr><td class="k">선사</td><td>부산 소재 선사, 부산항 기항 선사</td><td>환경 규제에 맞출 설비 값을 한꺼번에 내지 않고 리스료로 나눠 냅니다</td></tr>
+    <tr><td class="k">해외 투자자</td><td>싱가포르, 홍콩의 전문투자자</td><td>한국 항만 설비의 리스료를 달러로 받습니다. 중간 가정에서 연 4.4%입니다</td></tr>
+  </table>
+  <p class="sub">회사는 예시이며 어느 회사와도 협의하지 않았습니다. 한국 회사는 해외 발행 회사를 고르지 않고 해외 쪽 비용과 수익에 관여하지 않습니다. 한국 회사와 해외 발행 회사가 사실상 한 몸이면 금융위의 답이 달라질 수 있기 때문입니다.</p>
+  <div class="foot"><span>부산 RWA: 인프라 펀드 토큰화</span><span>2 / 5</span></div>
+</section>
+
+<section class="page">
+  <div class="kicker">확장, 수익, 역할</div>
+  <h2>어떻게 키우나</h2>
+  <p>첫 편입 자산은 부산 사업의 스크러버 한 대입니다. 이 사업을 두고 업계에서는 설비를 누가 먼저 살지가 문제이고, 규모가 수백억 원은 되어야 사업성이 있다는 지적이 나왔습니다. 그래서 한 대에서 멈추지 않고 세 단계로 키웁니다.</p>
+  <table>
+    <tr><th>단계</th><th>담는 자산</th><th class="n">펀드 규모</th><th>근거</th></tr>
+    <tr><td class="k">1단계</td><td>부산 사업의 설비 한 대</td><td class="n">약 20억 원</td><td>구조를 실제로 돌려 보는 단계입니다</td></tr>
+    <tr class="hl"><td class="k">2단계</td><td>선사 한 곳이 가진 배 여러 척의 설비</td><td class="n">300억 원</td><td>2019년 정부 지원 사업은 168척에 대출 3,955억 원이었습니다. 현대상선은 19척에 1,533억 원을 썼습니다</td></tr>
+    <tr><td class="k">3단계</td><td>부산항 인프라</td><td class="n">그 이상</td><td>항만 도로의 대출을 갈아탈 때 빌려주는 쪽으로 들어가거나, 새 부두 사업에 투자자로 들어갑니다</td></tr>
+  </table>
+  <p class="sub">3단계의 선례: 부산항신항 제2배후도로는 2020년 대출을 갈아탈 때 맥쿼리인프라가 참여했고, 신항 남컨테이너 서측부두는 IBK자산운용이 우선협상 컨소시엄에 50%를 출자했습니다. 신항 수리조선단지(민간투자 1.5조 원)는 2027년 1분기까지 사업자를 정합니다.</p>
+
+  <h2 class="gap">해외 투자자가 받는 수익</h2>
+  <p>해외 펀드를 유지하는 데는 해마다 고정 비용이 듭니다. 그래서 설비 한 대가 아니라 선사 한 곳이 가진 배 여러 척의 설비를 묶습니다. 펀드의 목표 규모는 300억 원입니다.</p>
+  <table>
+    <tr><th>펀드 규모</th><th class="n">해외 투자자에게 돌아가는 돈 (연간)</th><th class="n">투자액 대비</th></tr>
+    <tr><td>20억 원 (설비 한 대)</td><td class="n">고정 비용에 못 미침</td><td class="n">–</td></tr>
+    <tr><td>50억 원</td><td class="n">1,025만 원</td><td class="n">0.7%</td></tr>
+    <tr class="hl"><td>300억 원 (목표)</td><td class="n">3억 9,275만 원</td><td class="n">4.4%</td></tr>
+  </table>
+  <p class="sub">리스 수익률 7%, 펀드 보수 1%, 해외 펀드 유지비 연 6,625만 원, 해외 펀드 지분 30%, 세금 15%로 계산했습니다. 모두 가정이며, 가정을 보수적으로 잡으면 300억 원에서 2.0%, 낙관적으로 잡으면 7.7%입니다.</p>
+  <h2 class="gap">자리마다 하는 일</h2>
+  <table>
+    <tr><td class="k">국내 운용과 판매</td><td>부산 설비 펀드를 운용하고 팝니다</td></tr>
+    <tr><td class="k">해외 발행 회사</td><td>해외 펀드를 세우고 토큰을 발행합니다</td></tr>
+    <tr><td class="k">수탁 기관</td><td>토큰 발행 한도에 서명합니다. 해외 펀드의 수탁은행이나 신탁회사가 맡습니다</td></tr>
+    <tr><td class="k">자격 확인</td><td>투자자의 거주지와 자격을 확인합니다</td></tr>
+    <tr><td class="k">설비 실적 보고</td><td>설비의 운항·실적 자료를 제출합니다</td></tr>
+  </table>
+  <div class="foot"><span>부산 RWA: 인프라 펀드 토큰화</span><span>3 / 5</span></div>
+</section>
+
+<section class="page">
+  <div class="kicker">작동 방식</div>
+  <h2>싱가포르 투자자 한 명을 따라가 봅니다</h2>
+  <div class="steps">
+    <div class="step"><div><b>자격을 확인받습니다</b><span>자격 확인 기관이 이 사람이 해외에 사는 전문투자자인지 확인하고 지갑을 승인합니다. 한국 거주자의 지갑은 승인되지 않습니다.</span></div></div>
+    <div class="step"><div><b>10만 달러를 청약합니다</b><span>달러 스테이블코인(USDC)으로 냅니다. 이 돈은 토큰을 발행하는 회사가 아니라 프로그램의 금고에 들어갑니다.</span></div></div>
+    <div class="step"><div><b>모집이 실패하면 전액 돌려받습니다</b><span>목표 금액이 차지 않으면 누구든 환불을 실행할 수 있고, 돈은 넣은 사람의 계좌로만 돌아갑니다. 발행 회사는 이 돈을 꺼낼 수 없습니다.</span></div></div>
+    <div class="step"><div><b>모집이 성공하면 토큰 100개를 받습니다</b><span>발행 회사와 별개인 수탁 기관이 "여기까지 발행해도 된다"는 한도에 서명해야 토큰이 나옵니다. 발행 회사는 토큰이 실제로 나간 만큼의 돈만 꺼내 한국 펀드 지분을 삽니다.</span></div></div>
+    <div class="step"><div><b>리스료가 들어올 때마다 분배받습니다</b><span>가진 토큰 수에 비례해 달러 스테이블코인으로 받습니다.</span></div></div>
+    <div class="step"><div><b>팔고 싶으면 승인된 다른 투자자에게 넘깁니다</b><span>보내는 쪽과 받는 쪽이 모두 서명해야 합니다. 승인되지 않은 지갑으로는 넘어가지 않습니다.</span></div></div>
+  </div>
+
+  <h2 class="gap">왜 블록체인이어야 하나</h2>
+  <table>
+    <tr><td class="k">돈이 발행 회사 손에 먼저 가지 않습니다</td><td>청약금은 금고에 있다가 토큰이 나간 만큼만 풀립니다. 장부만 쓰는 방식에서는 발행 회사를 믿어야 하는 부분입니다.</td></tr>
+    <tr><td class="k">규칙을 건너뛸 수 없습니다</td><td>금융위가 요구한 "해외 투자자에게만, 한국으로 되팔리지 않게"를 청약, 발행, 이전 때마다 프로그램이 확인합니다.</td></tr>
+    <tr><td class="k">국경을 넘는 결제가 간단합니다</td><td>청약과 분배가 달러 스테이블코인으로 이뤄집니다.</td></tr>
+  </table>
+
+  <h2 class="gap">이 문서에 나오는 말</h2>
+  <div class="gloss">
+    <div><b>RWA</b> 설비, 부동산 같은 실물자산을 블록체인 토큰으로 옮긴 것입니다.</div>
+    <div><b>토큰</b> 블록체인에 기록된 지분 단위입니다. 여기서는 해외 펀드의 지분입니다.</div>
+    <div><b>달러 스테이블코인 (USDC)</b> 1달러에 값을 맞춘 디지털 화폐입니다.</div>
+    <div><b>전문투자자</b> 금융회사처럼 법이 정한 자격을 갖춘 투자자입니다.</div>
+    <div><b>리스료</b> 설비를 빌려 쓰는 선사가 정해진 날에 내는 돈입니다.</div>
+    <div><b>시험용 네트워크</b> 실제 돈이 오가지 않는 연습용 망입니다.</div>
+  </div>
+
+  <div class="foot"><span>부산 RWA: 인프라 펀드 토큰화</span><span>4 / 5</span></div>
+</section>
+
+<section class="page">
+  <div class="kicker">지금까지 만든 것</div>
+  <h2>프로그램은 실제로 돌아갑니다</h2>
+  <p>솔라나의 시험용 네트워크에 프로그램을 올리고, 앞 장의 과정을 실제 거래로 돌렸습니다.</p>
+  <div class="cards">
+    <div class="card"><b>56건</b><span>시험용 네트워크에 남긴 실제 거래</span></div>
+    <div class="card"><b>19건</b><span>그중 막혀야 해서 막힌 거래</span></div>
+    <div class="card"><b>3회</b><span>독립 보안 점검. 찾은 결함은 고쳤고 마지막 점검에서 치명적인 결함은 없었습니다</span></div>
+  </div>
+  <p>막혀야 하는 거래가 실제로 막히는지도 확인했습니다.</p>
+  <table>
+    <tr><th>이런 시도를 하면</th><th>결과</th></tr>
+    <tr><td>거주지가 한국인 지갑을 승인하려 한다</td><td>거절</td></tr>
+    <tr><td>모집에 실패했는데 발행 회사가 청약금을 꺼내려 한다</td><td>거절. 청약금은 넣은 사람에게 돌아갑니다</td></tr>
+    <tr><td>수탁 기관의 서명 없이 토큰을 받으려 한다</td><td>거절</td></tr>
+    <tr><td>발행 회사가 토큰이 나간 것보다 많은 돈을 꺼내려 한다</td><td>거절</td></tr>
+    <tr><td>승인되지 않은 지갑으로 토큰을 보내려 한다</td><td>거절</td></tr>
+    <tr><td>같은 기간의 수익을 두 번 분배하려 한다</td><td>거절</td></tr>
+  </table>
+
+  <h2 class="gap">범위</h2>
+  <table>
+    <tr><td class="k">만든 것</td><td>토큰을 발행하고 관리하는 프로그램, 거래 기록을 보여 주는 화면, 펀드 설계 문서 다섯 종입니다</td></tr>
+    <tr><td class="k">범위 밖</td><td>펀드 설정과 인가, 해외 펀드 설립, 투자자 모집은 하지 않았습니다. 법률 자문을 받지 않았습니다</td></tr>
+    <tr><td class="k">시범 조건</td><td>솔라나의 시험용 네트워크와 시험용 달러 스테이블코인을 썼습니다. 역할별 열쇠는 모두 시범 운영자가 갖고 있습니다</td></tr>
+  </table>
+
+  <h2 class="gap">직접 확인하는 방법</h2>
+  <ol>
+    <li>저장소의 <code>app/index.html</code>을 브라우저로 엽니다. 현재 상태와 거래 기록이 나옵니다.</li>
+    <li><code>npm install &amp;&amp; node scripts/state.mjs</code>로 블록체인의 상태를 직접 읽습니다.</li>
+    <li><code>anchor build &amp;&amp; cargo test</code>로 테스트 16개를 돌립니다.</li>
+  </ol>
+  <p class="sub">프로그램 주소 (솔라나 시험용 네트워크): <code>G3QJ3KmrbY97mgg8t7SGwSYYz9MAQ9L7ARwMxBuh5tzk</code></p>
+
+  <p class="src" style="margin-top:5mm"><b>출처</b> 금융위원회 법령해석 회신문 260142 (2026-08-20) · CEO스코어데일리 2026-10-22, 금융포럼 발표 · 이투데이 2019-04-16, 친환경 설비 개량 이차보전 사업 · 해사신문 2019-03-21, 현대상선 스크러버 상생펀드 · 더파워뉴스 2026-03-16, 해양진흥공사 선사 조사 · 맥쿼리인프라 2025년 4분기 IR 자료 · 이투데이, 부산항 신항 수리조선단지 민간투자 제안 · 조세금융신문, 부산항 신항 남컨테이너 서측부두 우선협상대상자 선정 · 금융투자업규정 별표 12의2 · 한–싱가포르 조세조약 제10조</p>
+  <div class="foot"><span>부산 RWA: 인프라 펀드 토큰화</span><span>5 / 5</span></div>
+</section>
+</body>
+</html>

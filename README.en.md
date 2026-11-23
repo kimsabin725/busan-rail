@@ -1,4 +1,6 @@
-# busan-rail (working title)
+# Busan RWA: Infrastructure Fund Tokenization
+
+A service that puts Busan real-world assets (RWA) into a fund, splits the fund into tokens and sells them to offshore investors. The repository name busan-rail is a working title.
 
 A demonstration of an offshore token window for a Korean private fund. The fund is designed to start with a lease receivable on ship environmental-compliance equipment in Busan and grow toward fleet-level equipment receivables and Busan port infrastructure. An offshore fund buys units of that onshore fund and issues its own units as tokens on Solana, to offshore professional investors only.
 

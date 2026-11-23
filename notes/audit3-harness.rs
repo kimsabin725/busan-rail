@@ -18,7 +18,7 @@ use {
 };
 
 const USDC: u64 = 1_000_000;
-const PRICE: u64 = 1_000 * USDC; // 1,000 USDC per unit
+const PRICE: u64 = 1_000 * USDC;
 const MAX_HOLDERS: u32 = 3;
 const MAX_PER_HOLDER: u64 = 600;
 const SG: u16 = 702;
@@ -54,7 +54,6 @@ impl Env {
     fn send(&mut self, ixs: &[Instruction], signers: &[&Keypair]) -> Result<(), String> {
         let bh = self.svm.latest_blockhash();
         let msg = Message::new_with_blockhash(ixs, Some(&signers[0].pubkey()), &bh);
-        // A transaction that lacks a required signature never reaches the chain.
         let tx = match VersionedTransaction::try_new(VersionedMessage::Legacy(msg), signers) {
             Ok(tx) => tx,
             Err(err) => return Err(format!("MissingSignature {err:?}")),
@@ -78,7 +77,6 @@ impl Env {
         let verifier = Self::funded(&mut svm);
         let custodian = Self::funded(&mut svm);
         let reporter = Self::funded(&mut svm);
-        // LiteSVM loads programs with no upgrade authority; make `issuer` the upgrade authority.
         let pd = programdata(&pid);
         let mut acct = svm.get_account(&pd).unwrap();
         acct.data[12] = 1;
@@ -159,7 +157,6 @@ impl Env {
         pda(&[SUBSCRIPTION_SEED, &round.to_le_bytes(), w.as_ref()], &self.pid)
     }
 
-    /// A wallet with USDC and a (frozen) share account. Not yet admitted.
     fn wallet(&mut self, usdc: u64) -> Keypair {
         let k = Self::funded(&mut self.svm);
         self.fund_usdc(&k.pubkey(), usdc);
@@ -193,7 +190,6 @@ impl Env {
         self.send(&[ix], &[&v]).unwrap();
     }
 
-    /// Admitted offshore investor.
     fn investor(&mut self, usdc: u64, jurisdiction: u16) -> Keypair {
         let k = self.wallet(usdc);
         self.approve(&k.pubkey(), jurisdiction).unwrap();
@@ -337,8 +333,6 @@ impl Env {
         )
     }
 
-    /// The same transfer with the receiver not marked as a signer, so that the transaction
-    /// reaches the chain and the program itself has to refuse it.
     fn transfer_without_receiver_signature(&mut self, from: &Keypair, to: &Pubkey, units: u64) -> Result<(), String> {
         let mut ix = self.transfer_ix(&from.pubkey(), to, units);
         for meta in ix.accounts.iter_mut().filter(|m| m.pubkey == *to) {
@@ -347,7 +341,6 @@ impl Env {
         self.send(&[ix], &[from])
     }
 
-    /// Both sides sign.
     fn transfer_units(&mut self, from: &Keypair, to: &Keypair, units: u64) -> Result<(), String> {
         let ix = self.transfer_ix(&from.pubkey(), &to.pubkey(), units);
         if from.pubkey() == to.pubkey() {
@@ -458,7 +451,6 @@ impl Env {
         self.token_amount(&ata(w, &self.shares, &t22::ID))
     }
 
-    /// A successful round in which each (investor, units) subscribes and claims.
     fn funded_round(&mut self, subs: &[(&Keypair, u64)]) -> u32 {
         let total: u64 = subs.iter().map(|(_, u)| u * PRICE).sum();
         let round = self.open_offering(total, 24).unwrap();

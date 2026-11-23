@@ -60,7 +60,6 @@ impl Env {
             rail::accounts::ApproveInvestor { verifier: self.verifier.pubkey(), config: self.config, wallet: *w, investor: self.investor_pda(w), system_program: system_program::ID }.to_account_metas(None),
         )
     }
-    /// Successful round, closed, nothing claimed.
     fn closed_round(&mut self, subs: &[(&Keypair, u64)]) -> u32 {
         let total: u64 = subs.iter().map(|(_, u)| u * PRICE).sum();
         let round = self.open_offering(total, 24).unwrap();
@@ -73,16 +72,12 @@ impl Env {
     }
 }
 
-// ---------------------------------------------------------------------------------------------
-// 1. Trap attempts: eligible subscriber who cannot claim and does not sign.
-// ---------------------------------------------------------------------------------------------
 #[test]
 fn t1_eligible_nonsigning_subscriber_is_stuck_until_the_verifier_revokes() {
     let mut e = Env::new();
     let a = e.investor(300 * PRICE, SG);
     let s = Env::funded(&mut e.svm);
     let round = e.closed_round(&[(&a, 300)]);
-    // (a) cap never attested. Ten years later nobody but A can move the money.
     e.warp_secs(3650 * 24 * 3600);
     expect_err(e.claim_units(&a, round), "CapExceeded");
     expect_err(e.refund(&s, round, &a.pubkey(), None), "RefundNotAllowed");
@@ -94,7 +89,6 @@ fn t1_eligible_nonsigning_subscriber_is_stuck_until_the_verifier_revokes() {
     expect_err(e.refund(&verifier, round, &a.pubkey(), None), "RefundNotAllowed");
     expect_err(e.withdraw_proceeds(1), "ExceedsProceeds");
     assert_eq!(vault(&e), 300 * PRICE);
-    // The only third-party exit is the verifier revoking A.
     e.revoke(&a.pubkey());
     e.refund(&s, round, &a.pubkey(), None).unwrap();
     assert_eq!((vault(&e), e.usdc_of(&a.pubkey())), (0, 300 * PRICE));
@@ -113,15 +107,13 @@ fn t1b_holder_slots_full_and_per_holder_limit() {
     expect_err(e.claim_units(&late, round), "TooManyHolders");
     e.warp_secs(REFUND_GRACE_SECS * 3);
     expect_err(e.refund(&s, round, &late.pubkey(), None), "RefundNotAllowed");
-    // own exit always works
     e.refund(&late, round, &late.pubkey(), None).unwrap();
     assert_eq!(vault(&e), e.config().proceeds_available);
 
-    // per-holder limit: subscription across two rounds, both unclaimed, 400 + 400 > 600
     let mut e = Env::new();
     let a = e.investor(800 * PRICE, SG);
     let r1 = e.closed_round(&[(&a, 400)]);
-    let r2 = e.closed_round(&[(&a, 400)]); // subscribe only looks at issued units + this round
+    let r2 = e.closed_round(&[(&a, 400)]);
     e.attest(1_000).unwrap();
     e.claim_units(&a, r1).unwrap();
     expect_err(e.claim_units(&a, r2), "HolderLimitExceeded");
@@ -132,9 +124,6 @@ fn t1b_holder_slots_full_and_per_holder_limit() {
     assert_eq!(vault(&e), e.config().proceeds_available);
 }
 
-// ---------------------------------------------------------------------------------------------
-// 2. Grace boundary, revoke / re-approve, investor substitution.
-// ---------------------------------------------------------------------------------------------
 #[test]
 fn t2_grace_boundary_and_reapproval() {
     let mut e = Env::new();
@@ -145,22 +134,18 @@ fn t2_grace_boundary_and_reapproval() {
     let closed_at = e.offering(round).closed_at;
     assert_eq!(closed_at, e.now());
     e.revoke(&a.pubkey());
-    // revoked, but before the grace period: strangers still cannot
     expect_err(e.refund(&s, round, &a.pubkey(), None), "RefundNotAllowed");
-    e.warp_secs(REFUND_GRACE_SECS); // now == closed_at + grace exactly
+    e.warp_secs(REFUND_GRACE_SECS);
     assert_eq!(e.now(), closed_at + REFUND_GRACE_SECS);
     expect_err(e.refund(&s, round, &a.pubkey(), None), "RefundNotAllowed");
     e.warp_secs(1);
-    // re-approved just past the boundary: stranger refund is off again, A can claim again
     e.approve(&a.pubkey(), SG).unwrap();
     expect_err(e.refund(&s, round, &a.pubkey(), None), "RefundNotAllowed");
     e.revoke(&a.pubkey());
-    // substitution: A's subscription with B's (eligible) record, and B's subscription with A's (revoked) record
     let ix = e.refund_ix(&s.pubkey(), round, &b.pubkey(), &a.pubkey(), None);
     expect_err(e.send(&[ix], &[&s]), "ConstraintSeeds");
     let ix = e.refund_ix(&s.pubkey(), round, &a.pubkey(), &b.pubkey(), None);
     expect_err(e.send(&[ix], &[&s]), "ConstraintSeeds");
-    // B (eligible) is untouched; A goes home
     expect_err(e.refund(&s, round, &b.pubkey(), None), "RefundNotAllowed");
     let raised0 = e.offering(round).raised;
     e.refund(&s, round, &a.pubkey(), None).unwrap();
@@ -172,9 +157,6 @@ fn t2_grace_boundary_and_reapproval() {
     assert_eq!(vault(&e), 100 * PRICE);
 }
 
-// ---------------------------------------------------------------------------------------------
-// 3. Verifier force-out: revoke + refund + re-approve in ONE transaction after the grace period.
-// ---------------------------------------------------------------------------------------------
 #[test]
 fn t3_verifier_can_eject_any_unissued_subscriber_after_grace() {
     let mut e = Env::new();
@@ -182,13 +164,11 @@ fn t3_verifier_can_eject_any_unissued_subscriber_after_grace() {
     let b = e.investor(200 * PRICE, HK);
     let round = e.closed_round(&[(&a, 300), (&b, 200)]);
     let v = e.verifier.insecure_clone();
-    // before the grace period the same bundle fails
     let bundle = |e: &Env, w: &Pubkey| vec![e.revoke_ix(w), e.refund_ix(&v.pubkey(), round, w, w, None), e.approve_ix(w, SG)];
     let ixs = bundle(&e, &a.pubkey());
     expect_err(e.send(&ixs, &[&v]), "RefundNotAllowed");
     assert!(e.inv(&a.pubkey()).eligible, "bundle is atomic");
     e.warp_secs(REFUND_GRACE_SECS + 1);
-    // the custodian's attestation finally arrives; A is about to claim; the verifier front-runs
     e.attest(500).unwrap();
     let ixs = bundle(&e, &a.pubkey());
     let r = e.send(&ixs, &[&v]);
@@ -197,19 +177,14 @@ fn t3_verifier_can_eject_any_unissued_subscriber_after_grace() {
     assert!(e.inv(&a.pubkey()).eligible, "A looks as if nothing happened");
     expect_err(e.claim_units(&a, round), "AlreadySettled");
     assert_eq!(e.usdc_of(&a.pubkey()), 300 * PRICE);
-    // A cannot come back: the round is closed
     expect_err(e.subscribe(&a, round, 300 * PRICE), "OfferingNotOpen");
     let o = e.offering(round);
     assert_eq!((o.status, o.raised, o.target), (OfferingStatus::Succeeded, 200 * PRICE, 500 * PRICE));
-    // nobody gained money
     e.claim_units(&b, round).unwrap();
     assert_eq!(vault(&e), e.config().proceeds_available);
     assert_eq!(e.config().proceeds_available, 200 * PRICE);
 }
 
-// ---------------------------------------------------------------------------------------------
-// 4. `raised` after close: does lowering it change any behaviour?
-// ---------------------------------------------------------------------------------------------
 #[test]
 fn t4_raised_after_close_changes_nothing() {
     let mut e = Env::new();
@@ -220,21 +195,16 @@ fn t4_raised_after_close_changes_nothing() {
     e.refund(&a, r1, &a.pubkey(), None).unwrap();
     let o = e.offering(r1);
     assert_eq!((o.status, o.raised), (OfferingStatus::Succeeded, 100 * PRICE));
-    // status cannot be re-decided now that raised < target
     expect_err(e.close_offering(&s, r1), "OfferingNotOpen");
     e.warp_secs(MAX_OFFERING_SECS);
     expect_err(e.close_offering(&s, r1), "OfferingNotOpen");
-    // the freed room cannot be re-subscribed (by A, B or the issuer's shill)
     expect_err(e.subscribe(&a, r1, 100 * PRICE), "OfferingNotOpen");
     expect_err(e.subscribe(&b, r1, 100 * PRICE), "OfferingNotOpen");
-    // B still claims on the half-empty "successful" round
     e.attest(100).unwrap();
     e.claim_units(&b, r1).unwrap();
     e.refund(&b, r1, &b.pubkey(), None).map(|_| ()).expect_err("claimed then refund");
-    // a failed round does not touch raised
     let r2 = e.open_offering(500 * PRICE, 1).unwrap();
     e.subscribe(&a, r2, 100 * PRICE).unwrap();
-    // cannot close/refund an old round to flip config.round_open while r2 is open
     expect_err(e.close_offering(&s, r1), "OfferingNotOpen");
     assert!(e.config().round_open);
     e.warp_secs(3601);
@@ -244,9 +214,6 @@ fn t4_raised_after_close_changes_nothing() {
     assert_eq!(vault(&e), e.config().proceeds_available);
 }
 
-// ---------------------------------------------------------------------------------------------
-// 5. A stale, eligible, unclaimed subscription of an OLD round eats the cap attested for a NEW one.
-// ---------------------------------------------------------------------------------------------
 #[test]
 fn t5_stale_subscription_takes_cap_meant_for_a_later_round() {
     let mut e = Env::new();
@@ -255,25 +222,19 @@ fn t5_stale_subscription_takes_cap_meant_for_a_later_round() {
     let c = e.investor(300 * PRICE, SG);
     let s = Env::funded(&mut e.svm);
     let r1 = e.closed_round(&[(&a, 300), (&b, 200)]);
-    e.attest(300).unwrap(); // custodian holds 300 only
+    e.attest(300).unwrap();
     e.claim_units(&a, r1).unwrap();
     expect_err(e.claim_units(&b, r1), "CapExceeded");
-    // B neither claims nor refunds. A year passes. Nobody can clear B's subscription.
     e.warp_secs(365 * 24 * 3600);
     expect_err(e.refund(&s, r1, &b.pubkey(), None), "RefundNotAllowed");
-    // Round 2 for C; custodian attests +200 for it.
     let r2 = e.closed_round(&[(&c, 200)]);
     e.attest(500).unwrap();
-    // B takes the new cap with the year-old subscription.
     e.claim_units(&b, r1).unwrap();
     expect_err(e.claim_units(&c, r2), "CapExceeded");
     assert_eq!(e.config().issued_units, 500);
     assert_eq!(vault(&e), e.config().proceeds_available + 200 * PRICE);
 }
 
-// ---------------------------------------------------------------------------------------------
-// 6. Refund destination tricks by a stranger (accepted limitation: worse than described?).
-// ---------------------------------------------------------------------------------------------
 #[test]
 fn t6_stranger_made_destination_with_close_authority_and_delegate() {
     let mut e = Env::new();
@@ -283,7 +244,6 @@ fn t6_stranger_made_destination_with_close_authority_and_delegate() {
     e.subscribe(&a, round, 100 * PRICE).unwrap();
     e.warp_secs(3601);
     e.close_offering(&s, round).unwrap();
-    // stranger builds a token account it owns, delegates to itself, keeps close authority, then hands ownership to A
     let acct = Keypair::new();
     let rent = e.svm.minimum_balance_for_rent_exemption(165usize);
     let usdc = e.usdc;
@@ -299,7 +259,6 @@ fn t6_stranger_made_destination_with_close_authority_and_delegate() {
     println!("refund into stranger-made account: {}", short(&r));
     r.unwrap();
     assert_eq!(e.token_amount(&acct.pubkey()), 100 * PRICE);
-    // can the stranger pull it out?
     let dest = e.fund_usdc(&s.pubkey(), 0);
     let pull = spl::instruction::transfer(&spl::ID, &acct.pubkey(), &dest, &s.pubkey(), &[], 100 * PRICE).unwrap();
     let r1 = e.send(&[pull], &[&s]);
@@ -307,20 +266,15 @@ fn t6_stranger_made_destination_with_close_authority_and_delegate() {
     let r2 = e.send(&[close], &[&s]);
     println!("stranger delegate pull: {} / close: {}", short(&r1), short(&r2));
     assert!(r1.is_err() && r2.is_err());
-    // A can
     let home = ata(&a.pubkey(), &e.usdc, &spl::ID);
     let mv = spl::instruction::transfer(&spl::ID, &acct.pubkey(), &home, &a.pubkey(), &[], 100 * PRICE).unwrap();
     e.send(&[mv], &[&a]).unwrap();
     assert_eq!(e.usdc_of(&a.pubkey()), 100 * PRICE);
 }
 
-// ---------------------------------------------------------------------------------------------
-// 7. Misc: approve of the all-zero wallet re-initializes; distribution rounding; tiny deposits.
-// ---------------------------------------------------------------------------------------------
 #[test]
 fn t7_misc() {
     let mut e = Env::new();
-    // rounding: 3 holders with 1/1/1 of 3 units, deposit 10 base units -> each gets 3, 1 stays
     let h: Vec<Keypair> = (0..3).map(|_| e.investor(10 * PRICE, SG)).collect();
     e.funded_round(&[(&h[0], 1), (&h[1], 1), (&h[2], 1)]);
     let lease = e.add_asset("lease", AssetKind::FixedIncome);
@@ -331,10 +285,9 @@ fn t7_misc() {
         assert_eq!(e.usdc_of(&k.pubkey()) - b, 3);
     }
     assert_eq!(dvault(&e), 1);
-    // checkpoint splitting never pays more than one-shot accrual
-    e.distribute(lease, 2, 7).unwrap(); // 2.333 each
-    e.transfer_units(&h[0], &h[1], 1).unwrap(); // h0: pending 2, h1: pending 2, units 2
-    e.distribute(lease, 3, 7).unwrap(); // 2.333 per unit: h1 4 (floor 4.66), h2 total floor(4.666)=4
+    e.distribute(lease, 2, 7).unwrap();
+    e.transfer_units(&h[0], &h[1], 1).unwrap();
+    e.distribute(lease, 3, 7).unwrap();
     let mut paid = 0;
     for k in &h {
         let b = e.usdc_of(&k.pubkey());
@@ -345,9 +298,6 @@ fn t7_misc() {
     assert!(paid <= 14 && dvault(&e) == 1 + 14 - paid);
 }
 
-// ---------------------------------------------------------------------------------------------
-// 8. Randomized multi-round invariants with the new refund rule.
-// ---------------------------------------------------------------------------------------------
 struct Rng(u64);
 impl Rng {
     fn next(&mut self) -> u64 {
@@ -473,7 +423,6 @@ fn fuzz(seed: u64, steps: usize) -> [u32; NA] {
                 }
                 let mut r = 1 + rng.below(rounds as u64) as u32;
                 if action == 14 {
-                    // hunt for an unsettled subscription in a succeeded round and try as a stranger
                     for cand in 1..=rounds {
                         if e.sub(cand, &k.pubkey()).map(|s| !s.settled).unwrap_or(false) && e.offering(cand).status == OfferingStatus::Succeeded {
                             r = cand;
@@ -572,13 +521,12 @@ fn fuzz(seed: u64, steps: usize) -> [u32; NA] {
             ok[action] += 1;
         }
 
-        // ---------------- invariants ----------------
         let cfg = e.config();
         let mut sum_units = 0u64;
         let mut holders = 0u32;
         let mut owed_dist = 0u128;
         let mut unsettled_total = 0u64;
-        let mut kept = vec![0u64; cfg.current_round as usize + 1]; // per round: money not refunded
+        let mut kept = vec![0u64; cfg.current_round as usize + 1];
         let mut all = vec![0u64; cfg.current_round as usize + 1];
         for (idx, k) in inv.iter().enumerate() {
             let me = e.inv(&k.pubkey());
@@ -624,7 +572,6 @@ fn fuzz(seed: u64, steps: usize) -> [u32; NA] {
         assert_eq!(open, cfg.round_open as u32);
     }
 
-    // ---------------- wind-down ----------------
     e.warp_secs(MAX_OFFERING_SECS + REFUND_GRACE_SECS + 10);
     let cfg = e.config();
     if cfg.round_open {
