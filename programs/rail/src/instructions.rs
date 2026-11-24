@@ -42,13 +42,11 @@ fn vault_transfer<'info>(
     )
 }
 
-/// Distribution earned on `units` since the holder's last checkpoint.
 fn accrued(units: u64, acc: u128, last_acc: u128) -> Result<u64> {
     let delta = acc.checked_sub(last_acc).ok_or(error!(ErrorCode::Overflow))?;
     ((units as u128).checked_mul(delta).ok_or(error!(ErrorCode::Overflow))? / ACC_SCALE).try_into().map_err(|_| error!(ErrorCode::Overflow))
 }
 
-/// Book what a holder has earned so far, before their unit count changes.
 fn checkpoint(inv: &mut Investor, acc: u128) -> Result<()> {
     let owed = accrued(inv.units, acc, inv.last_acc)?;
     inv.pending = inv.pending.checked_add(owed).ok_or(error!(ErrorCode::Overflow))?;
@@ -72,7 +70,6 @@ fn freeze<'info>(t22: &Program<'info, Token2022>, account: AccountInfo<'info>, m
     ))
 }
 
-// Upgrade authority only. Share accounts stay frozen outside this program.
 #[derive(Accounts)]
 pub struct Initialize<'info> {
     #[account(mut)]
@@ -149,7 +146,6 @@ pub fn handle_initialize(
             &t22,
         )?;
     } else {
-        // Someone pre-funded the address to block create_account: top up, allocate, assign.
         if have < need {
             sys_transfer(CpiContext::new(sys, SysTransfer { from: ctx.accounts.issuer.to_account_info(), to: mint_ai.clone() }), need - have)?;
         }
@@ -165,7 +161,6 @@ pub fn handle_initialize(
     Ok(())
 }
 
-// Records the verifier's off-chain decision.
 #[derive(Accounts)]
 pub struct ApproveInvestor<'info> {
     #[account(mut, address = config.verifier @ ErrorCode::NotVerifier)]
@@ -243,7 +238,6 @@ pub fn handle_open_offering(ctx: Context<OpenOffering>, target: u64, deadline: i
     Ok(())
 }
 
-// USDC goes to the program vault, not to the issuer.
 #[derive(Accounts)]
 pub struct Subscribe<'info> {
     #[account(mut)]
@@ -301,7 +295,6 @@ pub fn handle_subscribe(ctx: Context<Subscribe>, amount: u64) -> Result<()> {
     Ok(())
 }
 
-// Anyone may close after the deadline.
 #[derive(Accounts)]
 pub struct CloseOffering<'info> {
     pub caller: Signer<'info>,
@@ -324,7 +317,6 @@ pub fn handle_close_offering(ctx: Context<CloseOffering>) -> Result<()> {
     Ok(())
 }
 
-// Refunds go only to the subscriber's own USDC account.
 #[derive(Accounts)]
 pub struct Refund<'info> {
     pub caller: Signer<'info>,
@@ -352,7 +344,6 @@ pub fn handle_refund(ctx: Context<Refund>) -> Result<()> {
         OfferingStatus::Succeeded => {
             let own = ctx.accounts.caller.key() == ctx.accounts.subscription.owner;
             let late = Clock::get()?.unix_timestamp > ctx.accounts.offering.closed_at.saturating_add(REFUND_GRACE_SECS);
-            // Third parties may refund only revoked subscribers, after the grace period.
             require!(own || (late && !ctx.accounts.investor.eligible), ErrorCode::RefundNotAllowed);
             let amount = ctx.accounts.subscription.amount;
             let o = &mut ctx.accounts.offering;
@@ -371,7 +362,6 @@ pub fn handle_refund(ctx: Context<Refund>) -> Result<()> {
     Ok(())
 }
 
-// Custodian only.
 #[derive(Accounts)]
 pub struct AttestHoldings<'info> {
     #[account(address = config.custodian @ ErrorCode::NotCustodian)]
@@ -388,7 +378,6 @@ pub fn handle_attest_holdings(ctx: Context<AttestHoldings>, cap_units: u64) -> R
     Ok(())
 }
 
-// Bounded by the ceiling, the holder count and the per-holder limit.
 #[derive(Accounts)]
 pub struct ClaimUnits<'info> {
     pub owner: Signer<'info>,
@@ -448,7 +437,6 @@ pub fn handle_claim_units(ctx: Context<ClaimUnits>) -> Result<()> {
     Ok(())
 }
 
-// Both sides sign; limits are re-checked.
 #[derive(Accounts)]
 pub struct TransferUnits<'info> {
     pub owner: Signer<'info>,
@@ -534,7 +522,6 @@ pub fn handle_add_asset(ctx: Context<AddAsset>, name: String, kind: AssetKind) -
     Ok(())
 }
 
-// Stores the hash of an off-chain report.
 #[derive(Accounts)]
 #[instruction(asset_id: u32, period: u32)]
 pub struct SubmitReport<'info> {
@@ -560,7 +547,6 @@ pub fn handle_submit_report(ctx: Context<SubmitReport>, asset_id: u32, period: u
     Ok(())
 }
 
-// Performance-linked assets need a report for the period.
 #[derive(Accounts)]
 #[instruction(asset_id: u32, period: u32)]
 pub struct DepositDistribution<'info> {
@@ -572,7 +558,6 @@ pub struct DepositDistribution<'info> {
     pub asset: Account<'info, Asset>,
     #[account(seeds = [REPORT_SEED, asset_id.to_le_bytes().as_ref(), period.to_le_bytes().as_ref()], bump = report.bump)]
     pub report: Option<Account<'info, Report>>,
-    /// One distribution per asset and period.
     #[account(init, payer = issuer, space = 8 + DistributionRecord::INIT_SPACE, seeds = [DISTRIBUTION_SEED, asset_id.to_le_bytes().as_ref(), period.to_le_bytes().as_ref()], bump)]
     pub record: Account<'info, DistributionRecord>,
     #[account(address = config.usdc_mint @ ErrorCode::ConfigMismatch)]
@@ -657,7 +642,6 @@ pub fn handle_claim_distribution(ctx: Context<ClaimDistribution>) -> Result<()> 
     Ok(())
 }
 
-// Only money behind issued units.
 #[derive(Accounts)]
 pub struct WithdrawProceeds<'info> {
     #[account(address = config.issuer @ ErrorCode::NotIssuer)]

@@ -1,4 +1,3 @@
-//! The rail end to end on LiteSVM: the six demo scenes and the transactions that must fail.
 
 use {
     anchor_lang::{
@@ -158,7 +157,6 @@ impl Env {
         pda(&[SUBSCRIPTION_SEED, &round.to_le_bytes(), w.as_ref()], &self.pid)
     }
 
-    /// A wallet with USDC and a (frozen) share account. Not yet admitted.
     fn wallet(&mut self, usdc: u64) -> Keypair {
         let k = Self::funded(&mut self.svm);
         self.fund_usdc(&k.pubkey(), usdc);
@@ -192,7 +190,6 @@ impl Env {
         self.send(&[ix], &[&v]).unwrap();
     }
 
-    /// Admitted offshore investor.
     fn investor(&mut self, usdc: u64, jurisdiction: u16) -> Keypair {
         let k = self.wallet(usdc);
         self.approve(&k.pubkey(), jurisdiction).unwrap();
@@ -336,7 +333,6 @@ impl Env {
         )
     }
 
-    /// Receiver not marked as signer, so the program itself must refuse.
     fn transfer_without_receiver_signature(&mut self, from: &Keypair, to: &Pubkey, units: u64) -> Result<(), String> {
         let mut ix = self.transfer_ix(&from.pubkey(), to, units);
         for meta in ix.accounts.iter_mut().filter(|m| m.pubkey == *to) {
@@ -345,7 +341,6 @@ impl Env {
         self.send(&[ix], &[from])
     }
 
-    /// Both sides sign.
     fn transfer_units(&mut self, from: &Keypair, to: &Keypair, units: u64) -> Result<(), String> {
         let ix = self.transfer_ix(&from.pubkey(), &to.pubkey(), units);
         if from.pubkey() == to.pubkey() {
@@ -456,7 +451,6 @@ impl Env {
         self.token_amount(&ata(w, &self.shares, &t22::ID))
     }
 
-    /// A successful round in which each (investor, units) subscribes and claims.
     fn funded_round(&mut self, subs: &[(&Keypair, u64)]) -> u32 {
         let total: u64 = subs.iter().map(|(_, u)| u * PRICE).sum();
         let round = self.open_offering(total, 24).unwrap();
@@ -562,7 +556,7 @@ fn scene4_units_move_only_between_admitted_wallets_within_the_limits() {
     let b = e.investor(0, HK);
     e.funded_round(&[(&a, 500)]);
     let raw = t22::instruction::transfer_checked(&t22::ID, &ata(&a.pubkey(), &e.shares, &t22::ID), &e.shares, &ata(&b.pubkey(), &e.shares, &t22::ID), &a.pubkey(), &[], 1, 0).unwrap();
-    expect_err(e.send(&[raw], &[&a]), "0x11"); // AccountFrozen
+    expect_err(e.send(&[raw], &[&a]), "0x11");
     let burn = t22::instruction::burn_checked(&t22::ID, &ata(&a.pubkey(), &e.shares, &t22::ID), &e.shares, &a.pubkey(), &[], 1, 0).unwrap();
     expect_err(e.send(&[burn], &[&a]), "0x11");
     e.transfer_units(&a, &b, 200).unwrap();
@@ -718,7 +712,6 @@ fn bad_inputs_are_refused() {
     expect_err(e.subscribe(&a, round, PRICE / 2), "BadAmount");
 }
 
-/// First audit: unissued money of a successful round goes home.
 #[test]
 fn audit1_unissued_subscribers_of_a_successful_round_get_their_money_back() {
     let mut e = Env::new();
@@ -747,7 +740,6 @@ fn audit1_unissued_subscribers_of_a_successful_round_get_their_money_back() {
     assert_eq!(e.config().proceeds_available, 0);
 }
 
-/// Second audit: a stranger cannot empty a successful round.
 #[test]
 fn audit2_strangers_cannot_empty_a_successful_round() {
     let mut e = Env::new();
@@ -769,7 +761,6 @@ fn audit2_strangers_cannot_empty_a_successful_round() {
     expect_err(e.withdraw_proceeds(1), "ExceedsProceeds");
 }
 
-/// First audit: no oversubscription; self-filling pays nothing.
 #[test]
 fn audit1_no_oversubscription_and_self_filling_does_not_pay() {
     let mut e = Env::new();
@@ -786,7 +777,6 @@ fn audit1_no_oversubscription_and_self_filling_does_not_pay() {
     assert_eq!(e.usdc_of(&real.pubkey()), 100 * PRICE);
 }
 
-/// First audit: holder slots, deadline cap, one distribution per period.
 #[test]
 fn audit1_slots_deadlines_and_single_distribution() {
     let mut e = Env::new();
@@ -806,7 +796,6 @@ fn audit1_slots_deadlines_and_single_distribution() {
     e.open_offering(PRICE, 90 * 24).unwrap();
 }
 
-/// First audit: distinct role keys, jurisdiction 0, earned distributions.
 #[test]
 fn audit1_roles_jurisdiction_and_earned_distributions() {
     let mut e = Env::new();
@@ -845,7 +834,6 @@ fn audit1_roles_jurisdiction_and_earned_distributions() {
     e2.initialize_as(&issuer).unwrap();
 }
 
-/// Third audit: edges of the refund rule.
 #[test]
 fn audit3_refund_rule_edges_and_round_figure() {
     let mut e = Env::new();

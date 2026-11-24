@@ -1,4 +1,3 @@
-// Builds app/index.html from the latest devnet run.
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -177,7 +176,6 @@ async function rpc(method, params) {
     const b = Uint8Array.from(atob(acc.value.data[0]), (c) => c.charCodeAt(0));
     const v = new DataView(b.buffer);
     const u64 = (o) => Number(v.getBigUint64(o, true));
-    // Config layout: 8-byte tag, six 32-byte keys, then the numbers below.
     const cap = u64(208), issued = u64(216), maxHolders = v.getUint32(224, true), holders = v.getUint32(236, true), round = v.getUint32(256, true), assets = v.getUint32(269, true);
     document.getElementById("n-issued").textContent = issued.toLocaleString() + " / " + cap.toLocaleString();
     document.getElementById("n-holders").textContent = holders + " / " + maxHolders;

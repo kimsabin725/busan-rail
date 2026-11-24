@@ -5,24 +5,19 @@ use anchor_lang::prelude::*;
 pub struct Config {
     pub issuer: Pubkey,
     pub verifier: Pubkey,
-    /// Signs the issuance ceiling.
     pub custodian: Pubkey,
     pub reporter: Pubkey,
     pub usdc_mint: Pubkey,
     pub share_mint: Pubkey,
-    /// USDC base units (6 dp) per token unit.
     pub unit_price: u64,
-    /// Issuance ceiling.
     pub cap_units: u64,
     pub issued_units: u64,
     pub max_holders: u32,
     pub max_units_per_holder: u64,
     pub holder_count: u32,
-    /// Cumulative USDC distributed per unit, scaled by ACC_SCALE.
     pub acc_per_unit: u128,
     pub current_round: u32,
     pub round_open: bool,
-    /// Money behind issued units, not yet withdrawn.
     pub proceeds_available: u64,
     pub asset_count: u32,
     pub bump: u8,
@@ -33,7 +28,6 @@ pub struct Config {
 #[derive(InitSpace)]
 pub struct Investor {
     pub owner: Pubkey,
-    /// ISO 3166-1 numeric.
     pub jurisdiction: u16,
     pub eligible: bool,
     pub units: u64,
@@ -58,7 +52,6 @@ pub struct Offering {
     pub deadline: i64,
     pub raised: u64,
     pub status: OfferingStatus,
-    /// When the outcome was fixed (0 while open).
     pub closed_at: i64,
     pub bump: u8,
 }
@@ -100,7 +93,6 @@ pub struct Report {
     pub bump: u8,
 }
 
-/// One per asset and period.
 #[account]
 #[derive(InitSpace)]
 pub struct DistributionRecord {
@@ -177,7 +169,6 @@ pub struct Distributed {
     pub asset_id: u32,
     pub period: u32,
     pub amount_usdc: u64,
-    /// false = a fixed-income asset paid without a report for the period ("unreported").
     pub reported: bool,
     pub report_hash: [u8; 32],
     pub acc_per_unit: u128,

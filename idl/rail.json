@@ -6,9 +6,6 @@
     "spec": "0.1.0",
     "description": "Offshore token rail for a Busan port infrastructure fund"
   },
-  "docs": [
-    "Offshore token rail for an onshore private fund."
-  ],
   "instructions": [
     {
       "name": "add_asset",
@@ -619,9 +616,6 @@
         },
         {
           "name": "record",
-          "docs": [
-            "One distribution per asset and period."
-          ],
           "writable": true,
           "pda": {
             "seeds": [
@@ -2149,9 +2143,6 @@
           },
           {
             "name": "custodian",
-            "docs": [
-              "Signs the issuance ceiling."
-            ],
             "type": "pubkey"
           },
           {
@@ -2168,16 +2159,10 @@
           },
           {
             "name": "unit_price",
-            "docs": [
-              "USDC base units (6 dp) per token unit."
-            ],
             "type": "u64"
           },
           {
             "name": "cap_units",
-            "docs": [
-              "Issuance ceiling."
-            ],
             "type": "u64"
           },
           {
@@ -2198,9 +2183,6 @@
           },
           {
             "name": "acc_per_unit",
-            "docs": [
-              "Cumulative USDC distributed per unit, scaled by ACC_SCALE."
-            ],
             "type": "u128"
           },
           {
@@ -2213,9 +2195,6 @@
           },
           {
             "name": "proceeds_available",
-            "docs": [
-              "Money behind issued units, not yet withdrawn."
-            ],
             "type": "u64"
           },
           {
@@ -2252,9 +2231,6 @@
           },
           {
             "name": "reported",
-            "docs": [
-              "false = a fixed-income asset paid without a report for the period (\"unreported\")."
-            ],
             "type": "bool"
           },
           {
@@ -2291,9 +2267,6 @@
     },
     {
       "name": "DistributionRecord",
-      "docs": [
-        "One per asset and period."
-      ],
       "type": {
         "kind": "struct",
         "fields": [
@@ -2351,9 +2324,6 @@
           },
           {
             "name": "jurisdiction",
-            "docs": [
-              "ISO 3166-1 numeric."
-            ],
             "type": "u16"
           },
           {
@@ -2430,9 +2400,6 @@
           },
           {
             "name": "closed_at",
-            "docs": [
-              "When the outcome was fixed (0 while open)."
-            ],
             "type": "i64"
           },
           {

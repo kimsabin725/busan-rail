@@ -1,4 +1,3 @@
-// Runs the six scenes on devnet and writes the transaction links to notes/.
 import * as anchor from "@anchor-lang/core";
 import { Connection, Keypair, PublicKey, SystemProgram, Transaction } from "@solana/web3.js";
 import {
@@ -68,7 +67,6 @@ const log = [];
 let scene = "준비";
 const link = (sig) => `https://explorer.solana.com/tx/${sig}?cluster=devnet`;
 
-// Resends only after the blockhash expired, so a step never runs twice.
 async function send(label, ixs, signers, expect = null) {
   await sleep(900);
   let res = null, sig = null;
@@ -139,7 +137,6 @@ async function main() {
   let n = 0;
   const mk = async (usdcAmount) => {
     const k = Keypair.generate();
-    // Kept so an interrupted run can be cleaned up.
     fs.writeFileSync(path.join(runDir, `${"ABCKXD"[n++]}.json`), JSON.stringify(Array.from(k.secretKey)), { mode: 0o600 });
     await send("투자자 지갑 준비 (수수료, 시험용 USDC)", [
       SystemProgram.transfer({ fromPubkey: issuer.publicKey, toPubkey: k.publicKey, lamports: 20_000_000 }),
@@ -171,7 +168,6 @@ async function main() {
   const deposit = (id, period, amount, withReport) => program.methods.depositDistribution(id, period, bn(amount)).accountsPartial({ issuer: issuer.publicKey, config, asset: assetPda(id), report: withReport ? reportPda(id, period) : null, record: recordPda(id, period), usdcMint: usdc, issuerUsdc: ata(issuer.publicKey), distVault, tokenProgram: TOKEN_PROGRAM_ID, systemProgram: SystemProgram.programId }).instruction();
   const claimDist = (k) => program.methods.claimDistribution().accountsPartial({ owner: k.publicKey, config, investor: investorPda(k.publicKey), usdcMint: usdc, ownerUsdc: ata(k.publicKey), distVault, tokenProgram: TOKEN_PROGRAM_ID }).instruction();
 
-  // Clean up after an interrupted run.
   let c0 = await cfg();
   if (c0.roundOpen) {
     const r = c0.currentRound;
@@ -253,7 +249,6 @@ async function main() {
   await send("자산 등록: 설비 리스 (고정 수익)", [await addAsset(lease, "equipment-lease", { fixedIncome: {} })], [issuer]);
   await send("자산 등록: 실적 연동 몫", [await addAsset(perf, "performance-linked", { performanceLinked: {} })], [issuer]);
   await send("실적 연동 자산을 보고 없이 분배 시도", [await deposit(perf, period, 3_000n * USDC, false)], [issuer], "ReportRequired");
-  // data.go.kr 15043388, February 2026 rows. That plant is not an asset of this fund.
   const rows = fs.readFileSync(path.join(ROOT, "data/kospo_busan-sinhang_solar_20130101-20260228.csv")).toString("latin1").split(/\r?\n/).filter((l) => l.startsWith("2026-02-"));
   if (rows.length !== 28) throw new Error("2026년 2월 발전 기록이 28일치가 아님");
   const hash = Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256", Buffer.from(rows.join("\n"), "latin1"))));

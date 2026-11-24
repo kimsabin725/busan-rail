@@ -1,4 +1,3 @@
-// Prints the on-chain state of the rail (read-only).
 import * as anchor from "@anchor-lang/core";
 import { Connection, Keypair, PublicKey } from "@solana/web3.js";
 import fs from "node:fs";

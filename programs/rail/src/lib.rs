@@ -11,7 +11,6 @@ pub use state::*;
 
 declare_id!("G3QJ3KmrbY97mgg8t7SGwSYYz9MAQ9L7ARwMxBuh5tzk");
 
-/// Offshore token rail for an onshore private fund.
 #[program]
 pub mod rail {
     use super::*;
