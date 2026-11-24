@@ -38,7 +38,8 @@ async function retry(fn) {
 const conn = new Connection(RPC, { commitment: "confirmed", disableRetryOnRateLimit: true });
 const anchorWallet = (fs.readFileSync(path.join(ROOT, "Anchor.toml"), "utf8").match(/^wallet\s*=\s*"([^"]+)"/m) ?? [])[1];
 const issuer = load(process.env.ISSUER_KEY ?? anchorWallet.replace(/^~/, os.homedir()));
-const verifier = load(path.join(KEYS, "verifier.json")), custodian = load(path.join(KEYS, "custodian.json"));
+const verifier = load(path.join(KEYS, "verifier.json")), custodian = load(path.join(KEYS, "custodian.json")), reporter = load(path.join(KEYS, "reporter.json"));
+const REPORT_FILE = "data/emsa_thetis-mrv_2025_v96_korean-operators.csv";
 const program = new anchor.Program(idl, new anchor.AnchorProvider(conn, new anchor.Wallet(issuer), { commitment: "confirmed" }));
 
 const pda = (...seeds) => PublicKey.findProgramAddressSync(seeds, PID)[0];
@@ -51,6 +52,7 @@ const investorPda = (w) => pda(Buffer.from("investor"), w.toBuffer());
 const offeringPda = (r) => pda(Buffer.from("offering"), u32(r));
 const subPda = (r, w) => pda(Buffer.from("sub"), u32(r), w.toBuffer());
 const assetPda = (id) => pda(Buffer.from("asset"), u32(id));
+const reportPda = (id, p) => pda(Buffer.from("report"), u32(id), u32(p));
 const recordPda = (id, p) => pda(Buffer.from("dist"), u32(id), u32(p));
 
 const latestFile = path.join(ROOT, "notes", "devnet-run-latest.json");
@@ -130,7 +132,7 @@ const attest = (cap) => program.methods.attestHoldings(bn(cap)).accountsPartial(
 const claim = (k, round) => program.methods.claimUnits().accountsPartial({ owner: k.publicKey, config, investor: investorPda(k.publicKey), offering: offeringPda(round), subscription: subPda(round, k.publicKey), shareMint, ownerShares: shareAta(k.publicKey), token2022Program: TOKEN_2022_PROGRAM_ID }).instruction();
 const withdraw = (amount) => program.methods.withdrawProceeds(bn(amount)).accountsPartial({ issuer: issuer.publicKey, config, usdcMint: usdc, usdcVault, to: ata(issuer.publicKey), tokenProgram: TOKEN_PROGRAM_ID }).instruction();
 const transfer = (from, to, units) => program.methods.transferUnits(bn(units)).accountsPartial({ owner: from, config, fromInvestor: investorPda(from), toOwner: to, toInvestor: investorPda(to), shareMint, fromShares: shareAta(from), toShares: shareAta(to), token2022Program: TOKEN_2022_PROGRAM_ID }).instruction();
-const deposit = (id, period, amount) => program.methods.depositDistribution(id, period, bn(amount)).accountsPartial({ issuer: issuer.publicKey, config, asset: assetPda(id), report: null, record: recordPda(id, period), usdcMint: usdc, issuerUsdc: ata(issuer.publicKey), distVault, tokenProgram: TOKEN_PROGRAM_ID, systemProgram: SystemProgram.programId }).instruction();
+const deposit = (id, period, amount, withReport = false) => program.methods.depositDistribution(id, period, bn(amount)).accountsPartial({ issuer: issuer.publicKey, config, asset: assetPda(id), report: withReport ? reportPda(id, period) : null, record: recordPda(id, period), usdcMint: usdc, issuerUsdc: ata(issuer.publicKey), distVault, tokenProgram: TOKEN_PROGRAM_ID, systemProgram: SystemProgram.programId }).instruction();
 const claimDist = (k) => program.methods.claimDistribution().accountsPartial({ owner: k.publicKey, config, investor: investorPda(k.publicKey), usdcMint: usdc, ownerUsdc: ata(k.publicKey), distVault, tokenProgram: TOKEN_PROGRAM_ID }).instruction();
 
 async function main() {
@@ -232,16 +234,36 @@ async function main() {
     if (fresh && (await unitsOf(poor.publicKey)) !== u0) throw new Error("무효가 된 거래에서 토큰이 넘어감");
   }
 
+  scene = "10 선박 실적 보고";
+  const SHIP = 4, YEAR = 2025;
+  const hash = Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256", fs.readFileSync(path.join(ROOT, REPORT_FILE)))));
+  const submit = (who) => program.methods.submitReport(SHIP, YEAR, hash).accountsPartial({ reporter: who.publicKey, config, asset: assetPda(SHIP), report: reportPda(SHIP, YEAR), systemProgram: SystemProgram.programId }).instruction();
+  await step("4호 자산 등록: 연료 절감 설비의 실적 연동 몫", async () => [await program.methods.addAsset("fuel-saving-performance", { performanceLinked: {} }).accountsPartial({ issuer: issuer.publicKey, config, asset: assetPda(SHIP), systemProgram: SystemProgram.programId }).instruction()], [issuer]);
+  await step("발행인이 실적 보고를 직접 제출하려는 시도", async () => [await submit(issuer)], [issuer], "NotReporter");
+  await step("선박 실적 보고 없이 분배 시도", async () => [await deposit(SHIP, YEAR, 4_980n * USDC)], [issuer], "ReportRequired");
+  await step("보고 기관이 선박 연료·배출 보고 자료의 해시 제출 (유럽 공개 배출 보고서 2025년분, 한국 선사 운항 선박 120척)", async () => [await submit(reporter)], [reporter]);
+  await step("실적 연동 몫 분배 4,980 USDC (보고 첨부)", async () => [await deposit(SHIP, YEAR, 4_980n * USDC, true)], [issuer]);
+  for (const [n, k, units] of [["A", A, 141n], ["D", D, 60n]]) {
+    const label = `${n}가 실적 연동 분배금 수령`;
+    const fresh = !prog[label]?.done;
+    const before = fresh ? await usdcOf(k.publicKey) : 0n;
+    await step(label, async () => [await claimDist(k)], [k]);
+    if (fresh) {
+      const got = (await usdcOf(k.publicKey)) - before, want = 10n * USDC * units;
+      if (got > want || want - got > 2n) throw new Error(`${n}의 분배금 ${got}이 보유 비율 값 ${want}과 다름`);
+    }
+  }
+
   const c = await cfg();
   if (c.issuedUnits.toString() !== "498" || c.capUnits.toString() !== "498" || c.holderCount !== 100) throw new Error(`끝 상태가 예상과 다름: ${c.issuedUnits}/${c.capUnits}, ${c.holderCount}명`);
-  const base = latest.log.filter((l) => !/^[789] /.test(l.scene) && l.label !== "자격 확인 기관 수수료 충전");
+  const base = latest.log.filter((l) => !/^(7|8|9|10) /.test(l.scene) && l.label !== "자격 확인 기관 수수료 충전");
   const all = [...base, ...log];
   const stamp = new Date().toISOString().replace(/[:.]/g, "-").slice(0, 19);
   const link = (sig) => `https://explorer.solana.com/tx/${sig}?cluster=devnet`;
   const out = [
     `# devnet 추가 실행 기록 ${stamp}`, "",
     `- 프로그램: \`${PID.toBase58()}\``,
-    `- 첫 실행(장면 1~6) 뒤에 같은 주소에서 장면 7, 8, 9를 이어서 돌렸습니다`,
+    `- 첫 실행(장면 1~6) 뒤에 같은 주소에서 장면 7~10을 이어서 돌렸습니다`,
     `- 실행 뒤 상태: 발행 ${c.issuedUnits} / 한도 ${c.capUnits} 단위, 보유자 ${c.holderCount}명 / 상한 ${c.maxHolders}명, 회차 ${c.currentRound}, 자산 ${c.assetCount}`, "",
     "| 장면 | 거래 | 결과 | 링크 |", "|---|---|---|---|",
     ...log.map((l) => `| ${l.scene} | ${l.label} | ${l.result} | [${l.sig.slice(0, 8)}](${link(l.sig)}) |`), "",

@@ -2544,6 +2544,48 @@
       "label": "대금이 모자란 매수자에게 토큰을 먼저 넘기려는 시도 (토큰 이전까지 무효)",
       "result": "거절 (insufficient)",
       "sig": "3pivaEyBYfy98ZtwnTie47RiY5Ve3CNiY921ZahKMGCAb4Neu72qmsYZorJh1upkcfS7ca5PfagkWH2WFwteN725"
+    },
+    {
+      "scene": "10 선박 실적 보고",
+      "label": "4호 자산 등록: 연료 절감 설비의 실적 연동 몫",
+      "result": "성공",
+      "sig": "4rtULHLG6S8iNQ8n1y3bDJoaneAMGVNY1BM8XxQ91bCFRX3qwWNuiazzbNwH5aS8NjBsArgTd6K6g4Va3Hc4cAn8"
+    },
+    {
+      "scene": "10 선박 실적 보고",
+      "label": "발행인이 실적 보고를 직접 제출하려는 시도",
+      "result": "거절 (NotReporter)",
+      "sig": "cNZ1EnBXzjZ534rnXC4QG1LqQUzUmQ7crWCRen4A6E5RrBKEY9VgXz4gytTxYGuVQjeb23yfpAu36NHAEpYBYES"
+    },
+    {
+      "scene": "10 선박 실적 보고",
+      "label": "선박 실적 보고 없이 분배 시도",
+      "result": "거절 (ReportRequired)",
+      "sig": "3gbmrZsTqSPrSF7jHBjsBykeEgTeUiLJfJK337urwDP2m5roF6Ein9svNb5hRKk2SGqZkf3YS2NTs4FPYCrSrCdz"
+    },
+    {
+      "scene": "10 선박 실적 보고",
+      "label": "보고 기관이 선박 연료·배출 보고 자료의 해시 제출 (유럽 공개 배출 보고서 2025년분, 한국 선사 운항 선박 120척)",
+      "result": "성공",
+      "sig": "3xggTyL5WipiWc24KDupnvZBziM6kyDuPwiRqs6vXJG9jw75ePoLEoVKoFhmhgfoMJyRs7TPUN3AFHYAA5gLqP2b"
+    },
+    {
+      "scene": "10 선박 실적 보고",
+      "label": "실적 연동 몫 분배 4,980 USDC (보고 첨부)",
+      "result": "성공",
+      "sig": "5xhqo97iKDBsbjafp5dFAztv2wtDqCPWjKXrCRrqL4HBoCPbrcWSPTF7mnKLKP26nfSZwCJtWXLsCXjDm1gujeow"
+    },
+    {
+      "scene": "10 선박 실적 보고",
+      "label": "A가 실적 연동 분배금 수령",
+      "result": "성공",
+      "sig": "5v7xBdW9ThxNcBM2GyA34jnCKBKHmotYFAQbPMAkHUcvc9dtChmt3tKRipQSvPqPYB88C5pqQjDvD9N4y754yKxX"
+    },
+    {
+      "scene": "10 선박 실적 보고",
+      "label": "D가 실적 연동 분배금 수령",
+      "result": "성공",
+      "sig": "2zkRY6eMHjpLszGA4wUZFCygYBTS4pdDNT8fFLeDM5gkh51yDKtAZSV8X6G6e2SJadGbn9WtadcvYFwbwjY7SYGT"
     }
   ],
   "got": {
