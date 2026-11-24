@@ -87,7 +87,7 @@ footer code { font-size:12px; word-break:break-all; }
     <div class="num"><b id="n-assets">–</b><span>등록된 자산</span></div>
   </section>
   <p class="note" id="live">체인에서 읽는 중입니다.</p>
-  <p class="warn">시범입니다. 실제 펀드와 실제 투자자는 없고, 발행인·자격 확인·수탁사·보고의 역할 키 넷은 모두 시범 운영자가 갖고 있습니다. <span id="runs">위 숫자는 아래 여섯 장면을 돌린 결과입니다.</span></p>
+  <p class="warn">시범입니다. 실제 펀드와 실제 투자자는 없고, 발행인·자격 확인·수탁사·보고의 역할 키 넷은 모두 시범 운영자가 갖고 있습니다. <span id="runs">위 숫자는 아래 여덟 장면을 돌린 결과입니다.</span></p>
 
   <h2>돈이 지나가는 길</h2>
   <p class="note">색이 있는 칸이 이 프로그램이 맡는 구간입니다. 나머지는 설계이고 체인 밖에서 일어납니다.</p>
@@ -113,7 +113,7 @@ footer code { font-size:12px; word-break:break-all; }
     </ol>
   </section>
 
-  <h2>여섯 장면</h2>
+  <h2>여덟 장면</h2>
   <p class="note">거절되어야 하는 거래도 체인에 실패로 남겼습니다. 링크를 누르면 탐색기에서 사유를 볼 수 있습니다.</p>
   <div id="scenes"></div>
 
@@ -130,8 +130,8 @@ const tx = (sig) => "https://explorer.solana.com/tx/" + sig + "?cluster=devnet";
 document.getElementById("pid").textContent = DATA.program;
 document.querySelectorAll("a[data-f]").forEach((a) => { const s = FLOW[a.dataset.f]; if (s) { a.href = tx(s); a.target = "_blank"; a.rel = "noopener"; } else a.remove(); });
 
-const reasons = { BlockedJurisdiction: "승인할 수 없는 거주지", NotVerifier: "자격 확인 기관이 아님", AccountNotInitialized: "승인 기록이 없는 지갑", ExceedsProceeds: "꺼낼 수 있는 돈이 없음", HolderLimitExceeded: "1인 보유 상한 초과", Oversubscribed: "목표 초과", CapExceeded: "수탁사 서명 한도 초과", NotCustodian: "수탁사가 아님", frozen: "동결된 계좌", ReportRequired: "실적 보고 없음", "already in use": "이미 분배한 기간", NotEligible: "자격이 취소된 지갑", ConstraintTokenOwner: "청약자의 계좌가 아님", RefundNotAllowed: "본인만 환불 가능" };
-const titles = { "1 자격": "자격을 확인받은 지갑만 들어옵니다", "2 무산 회차": "목표에 못 미치면 전액 돌아갑니다", "3 성사 회차": "수탁사가 서명한 한도 안에서만 발행됩니다", "4 이전": "승인된 지갑 사이에서만 옮겨집니다", "5 분배": "보유량대로 분배됩니다", "6 자격 취소": "자격이 취소된 지갑으로는 옮길 수 없고, 그 지갑이 넘기고 나갈 수는 있습니다" };
+const reasons = { BlockedJurisdiction: "승인할 수 없는 거주지", NotVerifier: "자격 확인 기관이 아님", AccountNotInitialized: "승인 기록이 없는 지갑", ExceedsProceeds: "꺼낼 수 있는 돈이 없음", HolderLimitExceeded: "1인 보유 상한 초과", Oversubscribed: "목표 초과", CapExceeded: "수탁사 서명 한도 초과", NotCustodian: "수탁사가 아님", frozen: "동결된 계좌", ReportRequired: "실적 보고 없음", "already in use": "이미 분배한 기간", NotEligible: "자격이 취소된 지갑", ConstraintTokenOwner: "청약자의 계좌가 아님", RefundNotAllowed: "본인만 환불 가능", TooManyHolders: "보유자 수 상한 도달", CapBelowIssued: "이미 발행된 양보다 낮은 한도" };
+const titles = { "1 자격": "자격을 확인받은 지갑만 들어옵니다", "2 무산 회차": "목표에 못 미치면 전액 돌아갑니다", "3 성사 회차": "수탁사가 서명한 한도 안에서만 발행됩니다", "4 이전": "승인된 지갑 사이에서만 옮겨집니다", "5 분배": "보유량대로 분배됩니다", "6 자격 취소": "자격이 취소된 지갑으로는 옮길 수 없고, 그 지갑이 넘기고 나갈 수는 있습니다", "7 자산 추가 편입": "자산을 더 담으면 수탁사가 한도를 올린 만큼만 더 발행됩니다", "8 보유자 상한": "보유자가 100명이 되면 101번째는 들어오지 못합니다" };
 const root = document.getElementById("scenes");
 for (const key of Object.keys(titles)) {
   const rows = DATA.log.filter((l) => l.scene === key);
@@ -145,11 +145,17 @@ for (const key of Object.keys(titles)) {
   small.textContent = "성공 " + (rows.length - no) + " · 거절 " + no;
   h.append(small);
   el.append(h);
+  const shown = [];
   for (const r of rows) {
+    const prev = shown[shown.length - 1];
+    if (r.group && prev && prev.group === r.group) { prev.n++; continue; }
+    shown.push({ ...r, n: 1 });
+  }
+  for (const r of shown) {
     const row = document.createElement("div");
     row.className = "row";
     const label = document.createElement("span");
-    label.textContent = r.label;
+    label.textContent = r.n > 1 ? r.group + " (같은 거래 " + r.n + "건, 링크는 첫 건)" : r.label;
     const pill = document.createElement("span");
     pill.className = "pill " + (r.result === "성공" ? "ok" : "no");
     const code = r.result.startsWith("거절") ? r.result.slice(r.result.indexOf("(") + 1, -1) : "";
@@ -181,7 +187,6 @@ async function rpc(method, params) {
     document.getElementById("n-holders").textContent = holders + " / " + maxHolders;
     document.getElementById("n-rounds").textContent = round;
     document.getElementById("n-assets").textContent = assets;
-    if (round > 2) document.getElementById("runs").textContent = "위 숫자는 여러 차례 시험 실행이 쌓인 값입니다.";
     const bal = async (k) => Number((await rpc("getTokenAccountBalance", [k, { commitment: "confirmed" }])).value.uiAmountString).toLocaleString();
     document.getElementById("v-usdc").textContent = await bal(DATA.usdcVault);
     document.getElementById("v-dist").textContent = await bal(DATA.distVault);

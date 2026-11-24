@@ -10,7 +10,7 @@
 
 - 솔라나 Anchor 프로그램 `programs/rail`: 명령 15개. LiteSVM 테스트 16개 통과.
 - 독립 점검을 세 번 받았다. 1차에서 높음 1건과 중간 4건을, 2차에서 중간 1건을 고쳤다. 3차에서는 치명·높음·중간이 없었고 낮음 2건은 한계로 적었다(`docs/DESIGN.md` 4절).
-- devnet에 배포했다(`G3QJ3KmrbY97mgg8t7SGwSYYz9MAQ9L7ARwMxBuh5tzk`). 여섯 장면을 실제 거래 56건으로 한 번 돌렸고 기록은 `notes/devnet-run-*.md`에 있다.
+- devnet에 배포했다(`G3QJ3KmrbY97mgg8t7SGwSYYz9MAQ9L7ARwMxBuh5tzk`). 여덟 장면을 실제 거래 373건으로 돌렸고 그중 23건은 거절되어야 해서 거절된 거래다. 장면 8은 보유자 상한 100명을 시험 지갑 98개로 채운 것이라 거래 301건이 여기서 나왔다. 기록은 `notes/devnet-run-*.md`에 있다.
 - 화면은 `app/index.html` 한 장이다. 거래 기록을 보여 주고 현재 상태를 devnet에서 읽는다.
 - 설계 문서: `docs/01-펀드개요.md`, `docs/02-조문대응표.md`, `docs/03-경제성.md`, `docs/04-자산취득경로비교.md`, `docs/05-동일인성점검표.md`.
 
@@ -41,7 +41,8 @@ anchor build && cargo test
 
 ```
 npm install
-ISSUER_KEY=<발행인 키 파일> node scripts/demo.mjs    # 여섯 장면. 발행인 키가 있어야 돈다. 제출용 주소에서는 다시 돌리지 않는다
+ISSUER_KEY=<발행인 키 파일> node scripts/demo.mjs    # 장면 1~6. 발행인 키가 있어야 돈다. 제출용 주소에서는 다시 돌리지 않는다
+ISSUER_KEY=<발행인 키 파일> node scripts/demo-more.mjs    # 장면 7~8. 장면 1~6 직후 상태에서 한 번만 돈다
 node scripts/build-screen.mjs   # 최근 실행으로 app/index.html 생성
 node scripts/state.mjs   # 체인 상태 읽기. 키 없이 누구나 돌릴 수 있다
 ```
