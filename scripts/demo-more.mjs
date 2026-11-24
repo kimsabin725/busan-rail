@@ -320,7 +320,7 @@ async function main() {
     ...log.map((l) => `| ${l.scene} | ${l.label} | ${l.result} | [${l.sig.slice(0, 8)}](${link(l.sig)}) |`), "",
   ].join("\n");
   fs.writeFileSync(path.join(ROOT, "notes", `devnet-run-${stamp}-more.md`), out);
-  fs.writeFileSync(latestFile, JSON.stringify({ ...latest, log: all }, null, 2));
+  fs.writeFileSync(latestFile, JSON.stringify({ ...latest, log: all, wallets: { A: A.publicKey.toBase58(), B: B.publicKey.toBase58(), D: D.publicKey.toBase58() } }, null, 2));
   console.log(`\n이번 실행 ${log.length}건 (거절 ${log.filter((l) => l.result !== "성공").length}건). 전체 ${all.length}건 (거절 ${all.filter((l) => l.result !== "성공").length}건).`);
 }
 

@@ -2664,5 +2664,10 @@
     "A": "5400000000",
     "B": "1800000000",
     "C": "1800000000"
+  },
+  "wallets": {
+    "A": "G3hgTr95e8EKbaeiapBq7xaERUHmaq2n6MF858WAbxei",
+    "B": "4rEbw2qCF6jvrLuzWqP62dUM19tAHNEhEgnoUsUfV6Qi",
+    "D": "8ojQsVPQFZu8NH7JgoZLeyJrZcQfiknJwT6idE2VYVT2"
   }
 }
