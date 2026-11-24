@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>부산 RWA: 인프라 펀드 토큰화 · 발표</title>
+<style>
+@page { size: 256mm 144mm; margin: 0; }
+:root { --ink:#16202a; --sub:#566373; --line:#d9dee5; --navy:#0d3b5c; --sea:#e8f1f6; --no:#b3372f; --ok:#1f7a4d; }
+* { box-sizing: border-box; }
+html, body { margin:0; padding:0; background:#fff; color:var(--ink); font:15pt/1.55 "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif; word-break:keep-all; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+.s { width:256mm; height:144mm; padding:12mm 15mm 11mm; position:relative; page-break-after:always; overflow:hidden; }
+.s:last-child { page-break-after:auto; }
+.k { font-size:10.5pt; letter-spacing:.08em; color:var(--navy); font-weight:700; }
+h1 { font-size:42pt; line-height:1.2; margin:20mm 0 7mm; letter-spacing:-.01em; }
+h2 { font-size:23pt; line-height:1.3; margin:1.5mm 0 5mm; color:var(--navy); letter-spacing:-.01em; }
+p { margin:0 0 4mm; }
+.lede { font-size:19pt; line-height:1.55; max-width:215mm; }
+.sub { color:var(--sub); font-size:11pt; line-height:1.5; }
+.foot { position:absolute; left:15mm; right:15mm; bottom:5mm; display:flex; justify-content:space-between; font-size:9pt; color:var(--sub); }
+.row { display:grid; gap:4mm; }
+.c2 { grid-template-columns:1fr 1fr; } .c3 { grid-template-columns:repeat(3,1fr); } .c4 { grid-template-columns:repeat(4,1fr); } .c5 { grid-template-columns:repeat(5,1fr); }
+.box { border:0.7pt solid var(--line); border-radius:3mm; padding:4mm; font-size:12.5pt; line-height:1.5; }
+.box.on { background:var(--sea); border-color:var(--navy); }
+.box small { display:block; font-size:9.5pt; font-weight:700; color:var(--navy); letter-spacing:.04em; margin-bottom:1.5mm; }
+.box b { display:block; font-size:15pt; margin-bottom:2mm; }
+.num b { font-size:30pt; line-height:1.1; color:var(--navy); font-variant-numeric:tabular-nums; }
+.num span { display:block; font-size:11pt; color:var(--sub); margin-top:2mm; line-height:1.4; }
+.chain { display:grid; grid-template-columns:1fr 6mm 1fr 6mm 1fr 6mm 1fr; align-items:stretch; margin:4mm 0 5mm; }
+.arrow { display:flex; align-items:center; justify-content:center; color:var(--navy); font-size:17pt; }
+table { width:100%; border-collapse:collapse; font-size:13pt; line-height:1.45; }
+th, td { text-align:left; vertical-align:top; padding:3mm 3.5mm; border-bottom:0.6pt solid var(--line); }
+th { color:var(--navy); border-bottom:1pt solid var(--navy); white-space:nowrap; }
+td.k2 { font-weight:700; white-space:nowrap; }
+td.n, th.n { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
+tr.hl td { background:var(--sea); font-weight:600; }
+.no { color:var(--no); font-weight:700; } .ok { color:var(--ok); font-weight:700; }
+code { font:11pt ui-monospace, Menlo, monospace; word-break:break-all; }
+</style>
+</head>
+<body>
+
+<section class="s">
+  <div class="k">부산 블록체인 해커톤 2026 · BUSAN RWA 트랙</div>
+  <h1>부산 RWA: 인프라 펀드 토큰화</h1>
+  <p class="lede"><b>부산의 실물자산(RWA)을 담은 펀드를 토큰으로 쪼개서 해외 투자자에게 파는 서비스입니다.</b></p>
+  <p class="lede" style="font-size:15pt;color:var(--sub);margin-top:8mm">프로그램은 솔라나 시험용 네트워크에서 실제 거래 394건으로 돌아갑니다. 펀드와 투자자는 아직 없습니다. 시범입니다.</p>
+  <div class="foot"><span>부산 RWA: 인프라 펀드 토큰화</span><span>1 / 10</span></div>
+</section>
+
+<section class="s">
+  <div class="k">문제</div>
+  <h2>부산의 선박 설비 사업에는 풀리지 않은 것이 세 가지 있습니다</h2>
+  <div class="row c3">
+    <div class="box"><small>하나</small><b>설비를 누가 먼저 사나</b>스크러버 한 대 설치에 약 20억 원이 듭니다. 설비를 먼저 사서 선사에 빌려줄 곳이 정해져야 사업이 시작됩니다.</div>
+    <div class="box"><small>둘</small><b>규모가 작습니다</b>업계에서는 발행 규모가 수백억 원은 되어야 사업성이 있다는 지적이 나왔습니다. 한 대로는 비용도 못 건집니다.</div>
+    <div class="box"><small>셋</small><b>국내 토큰증권은 2027년 2월부터</b>그 전에는 국내에서 토큰으로 팔 길이 없습니다.</div>
+  </div>
+  <p style="margin-top:8mm"><b>길은 하나 열려 있습니다.</b> 금융위원회는 2026년 8월, 해외 기관이 해외 투자자에게만 파는 토큰은 전자증권법 적용 대상이 아니라고 답했습니다(법령해석 회신 260142).</p>
+  <div class="foot"><span>출처: CEO스코어데일리 2026-10-22, 금융위원회 법령해석 회신 260142</span><span>2 / 10</span></div>
+</section>
+
+<section class="s">
+  <div class="k">해법</div>
+  <h2>펀드가 설비를 사고, 해외 자금이 토큰으로 그 펀드에 들어옵니다</h2>
+  <div class="chain">
+    <div class="box"><small>① 해외</small><b>투자자</b>싱가포르, 홍콩의 전문투자자가 달러로 토큰을 삽니다.</div>
+    <div class="arrow">→</div>
+    <div class="box on"><small>② 솔라나 · 이번에 만든 것</small><b>토큰</b>청약, 발행, 이전, 분배를 프로그램이 맡습니다.</div>
+    <div class="arrow">→</div>
+    <div class="box"><small>③ 해외</small><b>해외 펀드</b>모인 돈으로 한국 펀드 지분을 삽니다.</div>
+    <div class="arrow">→</div>
+    <div class="box"><small>④ 한국</small><b>부산 설비 펀드</b>설비를 사서 선사에 빌려주고 리스료를 받습니다.</div>
+  </div>
+  <p>리스료는 ④에서 ①로 거꾸로 돌아옵니다. ②는 실제로 돌아가고, ③과 ④는 설계입니다.</p>
+  <p class="sub">한국 회사는 국내 펀드의 운용과 판매만 맡습니다. 해외 쪽은 한국 회사와 무관한 해외 사업자가 엽니다. 금융위 회신의 전제가 그렇기 때문입니다.</p>
+  <div class="foot"><span>부산 RWA: 인프라 펀드 토큰화</span><span>3 / 10</span></div>
+</section>
+
+<section class="s">
+  <div class="k">자산과 확장</div>
+  <h2>설비 한 대에서 시작해 부산항 인프라까지 키웁니다</h2>
+  <table>
+    <tr><th>단계</th><th>담는 자산</th><th class="n">펀드 규모</th><th>근거</th></tr>
+    <tr><td class="k2">1단계</td><td>부산 사업의 스크러버 한 대</td><td class="n">약 20억 원</td><td>구조를 실제로 돌려 보는 단계입니다</td></tr>
+    <tr class="hl"><td class="k2">2단계</td><td>선사 한 곳이 가진 배 여러 척의 환경 설비</td><td class="n">300억 원</td><td>2019년 정부 지원 사업은 168척에 대출 3,955억 원이었습니다</td></tr>
+    <tr><td class="k2">3단계</td><td>부산항 인프라</td><td class="n">그 이상</td><td>항만 도로 대출의 재조달, 새 부두 사업의 재무적 투자</td></tr>
+  </table>
+  <p style="margin-top:7mm">자산을 더 담으면 수탁 기관이 한도를 올린 만큼만 추가로 발행됩니다. <b>이 과정은 시험용 네트워크에서 실제 거래로 돌렸습니다.</b></p>
+  <div class="foot"><span>출처: 이투데이 2019-04-16, 해사신문 2019-03-21, 맥쿼리인프라 2025년 4분기 IR 자료</span><span>4 / 10</span></div>
+</section>
+
+<section class="s">
+  <div class="k">참여하는 곳이 얻는 것 · 펀드 300억 원 기준, 회사는 예시</div>
+  <h2>부산, 국내 금융사, 솔라나가 각자 얻는 것이 있습니다</h2>
+  <div class="row c3" style="margin-bottom:5mm">
+    <div class="box num"><b>90억 원</b><span>부산 설비로 들어오는 해외 자금 (펀드의 30% 가정)</span></div>
+    <div class="box num"><b>680만 달러</b><span>솔라나에서 발행되는 토큰. 이 돈이 부산 설비 펀드로 들어갑니다</span></div>
+    <div class="box num"><b>연 3억 원</b><span>국내 운용·판매·수탁이 나누는 펀드 보수 (비용 포함 연 1% 가정)</span></div>
+  </div>
+  <table style="font-size:12pt">
+    <tr><td class="k2">부산</td><td>해외 자금이 부산의 선박과 항만 설비로 들어옵니다</td></tr>
+    <tr><td class="k2">국내 판매 (예: DB증권)</td><td>설비를 먼저 사 줄 곳이 생겨 부산 사업을 상품으로 낼 수 있습니다</td></tr>
+    <tr><td class="k2">설비 실적 보고 (예: 마리나체인)</td><td>선박의 운항 데이터가 분배액을 정합니다. 시범에서는 한국 선사 선박 120척의 공개 자료로 계산했습니다</td></tr>
+    <tr><td class="k2">솔라나</td><td>한국 금융사의 토큰 발행이 채권에서 실물자산으로 넓어집니다</td></tr>
+  </table>
+  <div class="foot"><span>회사는 예시이며 어느 회사와도 협의하지 않았습니다</span><span>5 / 10</span></div>
+</section>
+
+<section class="s">
+  <div class="k">지금까지 만든 것</div>
+  <h2>프로그램은 실제로 돌아갑니다</h2>
+  <div class="row c4" style="margin-bottom:6mm">
+    <div class="box num"><b>394건</b><span>시험용 네트워크의 실제 거래</span></div>
+    <div class="box num"><b>31건</b><span>막혀야 해서 막힌 거래</span></div>
+    <div class="box num"><b>100 / 100</b><span>보유자 수 상한까지 채워서 검증</span></div>
+    <div class="box num"><b>18개</b><span>자동 테스트. 독립 보안 점검 5회</span></div>
+  </div>
+  <table style="font-size:12pt">
+    <tr><td>한국 거주자의 지갑을 승인하려 한다</td><td class="no">거절</td><td>발행 회사가 토큰이 나간 것보다 많은 돈을 꺼내려 한다</td><td class="no">거절</td></tr>
+    <tr><td>모집에 실패했는데 발행 회사가 청약금을 꺼내려 한다</td><td class="no">거절</td><td>승인되지 않은 지갑으로 토큰을 보내려 한다</td><td class="no">거절</td></tr>
+    <tr><td>수탁 기관의 서명 없이 토큰을 받으려 한다</td><td class="no">거절</td><td>보유자 100명이 찬 뒤 101번째가 들어오려 한다</td><td class="no">거절</td></tr>
+  </table>
+  <p class="sub" style="margin-top:5mm">거래 394건 가운데 301건은 보유자 상한을 시험하려고 만든 지갑 98개의 거래입니다. 거래마다 탐색기 링크가 있어 누구나 열어 볼 수 있습니다.</p>
+  <div class="foot"><span>프로그램 주소 (솔라나 시험용 네트워크): G3QJ3KmrbY97mgg8t7SGwSYYz9MAQ9L7ARwMxBuh5tzk</span><span>6 / 10</span></div>
+</section>
+
+<section class="s">
+  <div class="k">왜 블록체인인가</div>
+  <h2>발행 회사를 믿지 않아도 되는 부분이 생깁니다</h2>
+  <table>
+    <tr><td class="k2">돈이 발행 회사 손에 먼저 가지 않습니다</td><td>청약금은 프로그램의 금고에 있다가 토큰이 나간 만큼만 풀립니다. 모집이 무산되면 누구든 환불을 실행할 수 있고, 돈은 넣은 사람에게만 돌아갑니다.</td></tr>
+    <tr><td class="k2">규칙을 건너뛸 수 없습니다</td><td>승인된 지갑인지를 청약, 발행, 이전 때마다 프로그램이 확인합니다. 거주지와 자격은 자격 확인 기관이 판정하고, 프로그램은 그 판정을 건너뛸 수 없게 합니다.</td></tr>
+    <tr><td class="k2">역할이 나뉘어 있습니다</td><td>발행 회사, 자격 확인 기관, 수탁 기관, 보고 기관의 열쇠가 달라야 하고, 남의 일을 대신 할 수 없습니다.</td></tr>
+    <tr><td class="k2">국경을 넘는 결제가 간단합니다</td><td>청약과 분배가 달러 스테이블코인으로 이뤄집니다.</td></tr>
+  </table>
+  <div class="foot"><span>부산 RWA: 인프라 펀드 토큰화</span><span>7 / 10</span></div>
+</section>
+
+<section class="s">
+  <div class="k">토큰으로 할 수 있는 것</div>
+  <h2>환매는 없습니다. 대신 토큰이 다음 금융의 재료가 됩니다</h2>
+  <div class="row c3">
+    <div class="box on"><small>돌렸습니다</small><b>팔고 나가기</b>토큰과 대금을 한 거래로 맞바꿉니다. 한쪽이 안 되면 둘 다 무효가 됩니다. 승인된 투자자끼리만 됩니다.</div>
+    <div class="box on"><small>돌렸습니다</small><b>맡기고 빌리기</b>토큰을 맡기고 다른 보유자에게서 달러를 빌립니다. 맡긴 토큰은 넘길 수 없고 분배금은 계속 받습니다. 갚으면 풀리고, 안 갚으면 기한 뒤 빌려준 쪽이 가져갑니다.</div>
+    <div class="box"><small>다음 단계</small><b>부산에서 쓰는 화폐로 받기</b>원화 스테이블코인이 나오면 분배 통화로 추가합니다. 부산은행이 2026년에 기술검증을 두 차례 했습니다.</div>
+  </div>
+  <p style="margin-top:7mm">솔라나의 대출 시장은 토큰화 펀드를 담보로 받기 시작했고, 국내 증권사는 담보 활용을 구상하는 단계입니다. 이 토큰은 승인된 투자자끼리만 움직이므로 그 시장에 바로 들어가지 않고, 같은 일을 프로그램 안에서 합니다.</p>
+  <p class="sub">설비는 바로 팔 수 없어서 수시 환매를 열지 않았습니다. 금융리스는 원금과 이자를 나눠 갚는 구조라, 분배금에 원금이 섞여 나오고 만기에 남는 원금이 없습니다.</p>
+  <div class="foot"><span>출처: The Block 2026-10-29, 이투데이 2026-10-01, 헤럴드경제 2026-07-05, 아시아경제 2026-06-22</span><span>8 / 10</span></div>
+</section>
+
+<section class="s">
+  <div class="k">숫자</div>
+  <h2>한 대로는 손실이고, 300억 원이면 연 1.2~7.5%입니다</h2>
+  <table>
+    <tr><th>펀드 규모</th><th class="n">보수적 가정</th><th class="n">중간 가정</th><th class="n">낙관적 가정</th></tr>
+    <tr><td>20억 원 (설비 한 대)</td><td class="n">손실</td><td class="n">손실</td><td class="n">손실</td></tr>
+    <tr><td>50억 원</td><td class="n">손실</td><td class="n">손실</td><td class="n">4.7%</td></tr>
+    <tr class="hl"><td>300억 원 (목표)</td><td class="n">1.2%</td><td class="n">3.9%</td><td class="n">7.5%</td></tr>
+  </table>
+  <p class="sub" style="margin-top:5mm">해외 펀드 투자액 대비 연 수익률입니다. 리스료는 원금과 이자를 6년간 나눠 받는 것으로 계산했습니다. 중간 가정은 리스 금리 7%, 펀드 보수 1%, 해외 펀드 유지비 연 6,625만 원, 해외 펀드 지분 30%, 세금 15%입니다. 모두 가정이고, 토큰화 플랫폼·법률·환전 비용은 넣지 않았습니다.</p>
+  <p style="margin-top:5mm">해외 펀드에는 해마다 고정 비용이 듭니다. 그래서 규모가 커야 하고, 프로그램에 자산을 더 담을 때마다 한도를 올리는 기능을 둔 이유도 그것입니다.</p>
+  <div class="foot"><span>계산은 저장소의 docs/03-경제성.md</span><span>9 / 10</span></div>
+</section>
+
+<section class="s">
+  <div class="k">범위와 다음</div>
+  <h2>만든 것은 토큰 프로그램이고, 펀드는 설계입니다</h2>
+  <div class="row c2">
+    <div class="box"><small>만든 것</small>토큰을 발행하고 관리하는 프로그램 (명령 19개)<br>거래 기록을 보여 주는 화면<br>펀드 설계 문서 다섯 종과 조문 대응표<br>선박 보고 자료를 체인의 값과 대조하는 도구</div>
+    <div class="box"><small>범위 밖</small>펀드 설정과 인가, 해외 펀드 설립, 투자자 모집<br>법률 자문<br>시험용 네트워크와 시험용 달러를 썼고, 역할별 열쇠는 모두 시범 운영자가 갖고 있습니다</div>
+  </div>
+  <p style="margin-top:7mm"><b>직접 확인하는 방법</b></p>
+  <p style="font-size:13pt">저장소의 <code>app/index.html</code>을 브라우저로 열면 현재 상태와 거래 기록이 나옵니다. <code>node scripts/state.mjs</code>로 체인 상태를, <code>node scripts/verify-report.mjs</code>로 선박 보고 자료를 대조합니다.</p>
+  <div class="foot"><span>부산 RWA: 인프라 펀드 토큰화</span><span>10 / 10</span></div>
+</section>
+</body>
+</html>

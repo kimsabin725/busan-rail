@@ -327,10 +327,96 @@ impl Env {
                 share_mint: self.shares,
                 from_shares: ata(from, &self.shares, &t22::ID),
                 to_shares: ata(to, &self.shares, &t22::ID),
+                from_pledge: self.pledge_pda(from),
                 token_2022_program: t22::ID,
             }
             .to_account_metas(None),
         )
+    }
+
+    fn pledge_pda(&self, w: &Pubkey) -> Pubkey {
+        pda(&[PLEDGE_SEED, w.as_ref()], &self.pid)
+    }
+
+    fn repay(&mut self, owner: &Keypair, lender: &Pubkey) -> Result<(), String> {
+        let ix = Instruction::new_with_bytes(
+            self.pid,
+            &rail::instruction::RepayPledge {}.data(),
+            rail::accounts::RepayPledge {
+                owner: owner.pubkey(),
+                config: self.config,
+                pledge: self.pledge_pda(&owner.pubkey()),
+                usdc_mint: self.usdc,
+                owner_usdc: ata(&owner.pubkey(), &self.usdc, &spl::ID),
+                lender_usdc: ata(lender, &self.usdc, &spl::ID),
+                token_program: spl::ID,
+            }
+            .to_account_metas(None),
+        );
+        self.send(&[ix], &[owner])
+    }
+
+    fn pledge(&mut self, owner: &Keypair, lender: &Keypair, units: u64, due: i64) -> Result<(), String> {
+        self.pledge_for(owner, lender, units, due, USDC, USDC)
+    }
+
+    fn pledge_for(&mut self, owner: &Keypair, lender: &Keypair, units: u64, due: i64, lent: u64, repay: u64) -> Result<(), String> {
+        let ix = Instruction::new_with_bytes(
+            self.pid,
+            &rail::instruction::PledgeUnits { units, due, lent, repay }.data(),
+            rail::accounts::PledgeUnits {
+                owner: owner.pubkey(),
+                config: self.config,
+                investor: self.investor_pda(&owner.pubkey()),
+                lender: lender.pubkey(),
+                lender_investor: self.investor_pda(&lender.pubkey()),
+                pledge: self.pledge_pda(&owner.pubkey()),
+                share_mint: self.shares,
+                owner_shares: ata(&owner.pubkey(), &self.shares, &t22::ID),
+                usdc_mint: self.usdc,
+                lender_usdc: ata(&lender.pubkey(), &self.usdc, &spl::ID),
+                owner_usdc: ata(&owner.pubkey(), &self.usdc, &spl::ID),
+                token_program: spl::ID,
+                token_2022_program: t22::ID,
+                system_program: system_program::ID,
+            }
+            .to_account_metas(None),
+        );
+        if owner.pubkey() == lender.pubkey() {
+            self.send(&[ix], &[owner])
+        } else {
+            self.send(&[ix], &[owner, lender])
+        }
+    }
+
+    fn release(&mut self, lender: &Keypair, owner: &Pubkey) -> Result<(), String> {
+        let ix = Instruction::new_with_bytes(
+            self.pid,
+            &rail::instruction::ReleasePledge {}.data(),
+            rail::accounts::ReleasePledge { caller: lender.pubkey(), pledge: self.pledge_pda(owner), owner: *owner }.to_account_metas(None),
+        );
+        self.send(&[ix], &[lender])
+    }
+
+    fn foreclose(&mut self, lender: &Keypair, owner: &Pubkey) -> Result<(), String> {
+        let ix = Instruction::new_with_bytes(
+            self.pid,
+            &rail::instruction::ForeclosePledge {}.data(),
+            rail::accounts::ForeclosePledge {
+                lender: lender.pubkey(),
+                config: self.config,
+                pledge: self.pledge_pda(owner),
+                owner: *owner,
+                from_investor: self.investor_pda(owner),
+                to_investor: self.investor_pda(&lender.pubkey()),
+                share_mint: self.shares,
+                from_shares: ata(owner, &self.shares, &t22::ID),
+                to_shares: ata(&lender.pubkey(), &self.shares, &t22::ID),
+                token_2022_program: t22::ID,
+            }
+            .to_account_metas(None),
+        );
+        self.send(&[ix], &[lender])
     }
 
     fn transfer_without_receiver_signature(&mut self, from: &Keypair, to: &Pubkey, units: u64) -> Result<(), String> {
@@ -887,3 +973,116 @@ fn audit3_refund_rule_edges_and_round_figure() {
     assert_eq!(e.offering(failed).raised, 100 * PRICE);
 }
 
+
+#[test]
+fn pledged_units_stay_put_until_released_or_foreclosed() {
+    let mut e = Env::new();
+    let a = e.investor(310 * PRICE, SG);
+    let b = e.investor(500 * PRICE, HK);
+    let c = e.investor(PRICE, SG);
+    e.funded_round(&[(&a, 300), (&b, 400)]);
+    let stranger = Env::funded(&mut e.svm);
+    let due = e.now() + 1_000;
+    expect_err(e.pledge(&a, &stranger, 200, due), "AccountNotInitialized");
+    expect_err(e.pledge(&a, &a, 200, due), "Constraint");
+    expect_err(e.pledge(&a, &c, 200, due), "LenderMustHold");
+    expect_err(e.pledge(&a, &b, 200, e.now() + MAX_PLEDGE_SECS + 1), "DeadlineTooFar");
+    expect_err(e.pledge(&a, &b, 301, due), "InsufficientUnits");
+    expect_err(e.pledge(&a, &b, 0, due), "BadAmount");
+    expect_err(e.pledge(&a, &b, 200, e.now()), "BadDeadline");
+    e.pledge(&a, &b, 200, due).unwrap();
+    expect_err(e.pledge(&a, &b, 50, due), "already in use");
+    expect_err(e.transfer_units(&a, &c, 101), "UnitsPledged");
+    let wrong = e.pledge_pda(&c.pubkey());
+    let mut ix = e.transfer_ix(&a.pubkey(), &c.pubkey(), 101);
+    for meta in ix.accounts.iter_mut().filter(|m| m.pubkey == e.pledge_pda(&a.pubkey())) {
+        meta.pubkey = wrong;
+    }
+    expect_err(e.send(&[ix], &[&a, &c]), "ConstraintSeeds");
+    let shares = ata(&a.pubkey(), &e.shares, &t22::ID);
+    let revoke = t22::instruction::revoke(&t22::ID, &shares, &a.pubkey(), &[]).unwrap();
+    expect_err(e.send(&[revoke], &[&a]), "0x11");
+    e.transfer_units(&a, &c, 100).unwrap();
+    expect_err(e.foreclose(&b, &a.pubkey()), "PledgeNotDue");
+    expect_err(e.foreclose(&c, &a.pubkey()), "NotLender");
+    expect_err(e.release(&c, &a.pubkey()), "NotLender");
+    expect_err(e.release(&a, &a.pubkey()), "NotLender");
+    e.release(&b, &a.pubkey()).unwrap();
+    e.transfer_units(&a, &c, 50).unwrap();
+    assert_eq!(e.inv(&a.pubkey()).units, 150);
+
+    let due = e.now() + 1_000;
+    e.pledge(&a, &b, 150, due).unwrap();
+    let lease = e.add_asset("lease", AssetKind::FixedIncome);
+    e.distribute(lease, 1, 700 * USDC).unwrap();
+    e.warp_secs(1_001);
+    e.revoke(&b.pubkey());
+    expect_err(e.foreclose(&b, &a.pubkey()), "NotEligible");
+    e.approve(&b.pubkey(), HK).unwrap();
+    e.foreclose(&b, &a.pubkey()).unwrap();
+    assert_eq!((e.inv(&a.pubkey()).units, e.inv(&b.pubkey()).units, e.config().holder_count), (0, 550, 2));
+    assert_eq!((e.shares_of(&a.pubkey()), e.shares_of(&b.pubkey())), (0, 550));
+    assert_eq!(e.token_state(&ata(&b.pubkey(), &e.shares, &t22::ID)), 2);
+    assert!(e.svm.get_account(&e.pledge_pda(&a.pubkey())).map_or(true, |x| x.data.is_empty()));
+    let before = e.usdc_of(&a.pubkey());
+    e.claim_distribution(&a).unwrap();
+    assert_eq!(e.usdc_of(&a.pubkey()) - before, 150 * USDC);
+    expect_err(e.foreclose(&b, &a.pubkey()), "AccountNotInitialized");
+
+    e.transfer_units(&b, &a, 50).unwrap();
+    let due = e.now() + 10;
+    expect_err(e.pledge(&c, &b, 150, due), "HolderLimitExceeded");
+    e.pledge(&c, &b, 100, due).unwrap();
+    e.transfer_units(&a, &b, 50).unwrap();
+    e.warp_secs(11);
+    expect_err(e.foreclose(&b, &c.pubkey()), "HolderLimitExceeded");
+    e.warp_secs(10 * MAX_PLEDGE_SECS);
+    expect_err(e.release(&c, &c.pubkey()), "NotLender");
+    expect_err(e.transfer_units(&c, &a, 51), "UnitsPledged");
+    let side = Keypair::new();
+    let rent = e.svm.minimum_balance_for_rent_exemption(165);
+    let make = anchor_lang::solana_program::system_instruction::create_account(&c.pubkey(), &side.pubkey(), rent, 165, &spl::ID);
+    let init = spl::instruction::initialize_account3(&spl::ID, &side.pubkey(), &e.usdc, &b.pubkey()).unwrap();
+    e.send(&[make, init], &[&c, &side]).unwrap();
+    let mut ix = Instruction::new_with_bytes(
+        e.pid,
+        &rail::instruction::RepayPledge {}.data(),
+        rail::accounts::RepayPledge {
+            owner: c.pubkey(),
+            config: e.config,
+            pledge: e.pledge_pda(&c.pubkey()),
+            usdc_mint: e.usdc,
+            owner_usdc: ata(&c.pubkey(), &e.usdc, &spl::ID),
+            lender_usdc: side.pubkey(),
+            token_program: spl::ID,
+        }
+        .to_account_metas(None),
+    );
+    expect_err(e.send(&[ix.clone()], &[&c]), "NotLender");
+    ix.accounts.iter_mut().filter(|m| m.pubkey == side.pubkey()).for_each(|m| m.pubkey = ata(&b.pubkey(), &e.usdc, &spl::ID));
+    e.send(&[ix], &[&c]).unwrap();
+    e.transfer_units(&c, &a, 51).unwrap();
+}
+
+#[test]
+fn a_pledge_carries_its_loan_and_repayment() {
+    let mut e = Env::new();
+    let a = e.investor(300 * PRICE, SG);
+    let b = e.investor(500 * PRICE, HK);
+    e.funded_round(&[(&a, 300), (&b, 400)]);
+    let due = e.now() + 1_000;
+    expect_err(e.pledge_for(&a, &b, 100, due, 0, 0), "BadAmount");
+    expect_err(e.pledge_for(&a, &b, 100, due, 50 * PRICE, 49 * PRICE), "BadAmount");
+    expect_err(e.pledge_for(&a, &b, 100, due, 101 * PRICE, 101 * PRICE), "0x1");
+    assert!(e.svm.get_account(&e.pledge_pda(&a.pubkey())).map_or(true, |x| x.data.is_empty()));
+    e.pledge_for(&a, &b, 100, due, 50 * PRICE, 51 * PRICE).unwrap();
+    assert_eq!((e.usdc_of(&a.pubkey()), e.usdc_of(&b.pubkey())), (50 * PRICE, 50 * PRICE));
+    let c = e.investor(0, SG);
+    expect_err(e.repay(&a, &c.pubkey()), "NotLender");
+    expect_err(e.repay(&a, &b.pubkey()), "0x1");
+    e.fund_usdc(&a.pubkey(), PRICE);
+    e.repay(&a, &b.pubkey()).unwrap();
+    assert_eq!((e.usdc_of(&a.pubkey()), e.usdc_of(&b.pubkey())), (0, 101 * PRICE));
+    e.transfer_units(&a, &b, 200).unwrap();
+    expect_err(e.repay(&a, &b.pubkey()), "AccountNotInitialized");
+}

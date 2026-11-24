@@ -95,6 +95,18 @@ pub struct Report {
 
 #[account]
 #[derive(InitSpace)]
+pub struct Pledge {
+    pub owner: Pubkey,
+    pub lender: Pubkey,
+    pub units: u64,
+    pub due: i64,
+    pub lent: u64,
+    pub repay: u64,
+    pub bump: u8,
+}
+
+#[account]
+#[derive(InitSpace)]
 pub struct DistributionRecord {
     pub asset_id: u32,
     pub period: u32,
@@ -162,6 +174,25 @@ pub struct ReportSubmitted {
     pub asset_id: u32,
     pub period: u32,
     pub hash: [u8; 32],
+}
+
+#[event]
+pub struct UnitsPledged {
+    pub owner: Pubkey,
+    pub lender: Pubkey,
+    pub units: u64,
+    pub due: i64,
+    pub lent_usdc: u64,
+    pub repay_usdc: u64,
+}
+
+#[event]
+pub struct PledgeEnded {
+    pub owner: Pubkey,
+    pub lender: Pubkey,
+    pub units: u64,
+    pub foreclosed: bool,
+    pub repaid_usdc: u64,
 }
 
 #[event]

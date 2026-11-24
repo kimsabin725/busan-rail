@@ -40,6 +40,7 @@ const anchorWallet = (fs.readFileSync(path.join(ROOT, "Anchor.toml"), "utf8").ma
 const issuer = load(process.env.ISSUER_KEY ?? anchorWallet.replace(/^~/, os.homedir()));
 const verifier = load(path.join(KEYS, "verifier.json")), custodian = load(path.join(KEYS, "custodian.json")), reporter = load(path.join(KEYS, "reporter.json"));
 const REPORT_FILE = "data/emsa_thetis-mrv_2025_v96_korean-operators.csv";
+const RATE_PER_HOUR = 0.02;
 const program = new anchor.Program(idl, new anchor.AnchorProvider(conn, new anchor.Wallet(issuer), { commitment: "confirmed" }));
 
 const pda = (...seeds) => PublicKey.findProgramAddressSync(seeds, PID)[0];
@@ -53,6 +54,7 @@ const offeringPda = (r) => pda(Buffer.from("offering"), u32(r));
 const subPda = (r, w) => pda(Buffer.from("sub"), u32(r), w.toBuffer());
 const assetPda = (id) => pda(Buffer.from("asset"), u32(id));
 const reportPda = (id, p) => pda(Buffer.from("report"), u32(id), u32(p));
+const pledgePda = (w) => pda(Buffer.from("pledge"), w.toBuffer());
 const recordPda = (id, p) => pda(Buffer.from("dist"), u32(id), u32(p));
 
 const latestFile = path.join(ROOT, "notes", "devnet-run-latest.json");
@@ -131,7 +133,7 @@ const close = (caller, round) => program.methods.closeOffering().accountsPartial
 const attest = (cap) => program.methods.attestHoldings(bn(cap)).accountsPartial({ custodian: custodian.publicKey, config }).instruction();
 const claim = (k, round) => program.methods.claimUnits().accountsPartial({ owner: k.publicKey, config, investor: investorPda(k.publicKey), offering: offeringPda(round), subscription: subPda(round, k.publicKey), shareMint, ownerShares: shareAta(k.publicKey), token2022Program: TOKEN_2022_PROGRAM_ID }).instruction();
 const withdraw = (amount) => program.methods.withdrawProceeds(bn(amount)).accountsPartial({ issuer: issuer.publicKey, config, usdcMint: usdc, usdcVault, to: ata(issuer.publicKey), tokenProgram: TOKEN_PROGRAM_ID }).instruction();
-const transfer = (from, to, units) => program.methods.transferUnits(bn(units)).accountsPartial({ owner: from, config, fromInvestor: investorPda(from), toOwner: to, toInvestor: investorPda(to), shareMint, fromShares: shareAta(from), toShares: shareAta(to), token2022Program: TOKEN_2022_PROGRAM_ID }).instruction();
+const transfer = (from, to, units) => program.methods.transferUnits(bn(units)).accountsPartial({ owner: from, config, fromInvestor: investorPda(from), toOwner: to, toInvestor: investorPda(to), shareMint, fromShares: shareAta(from), toShares: shareAta(to), fromPledge: pledgePda(from), token2022Program: TOKEN_2022_PROGRAM_ID }).instruction();
 const deposit = (id, period, amount, withReport = false) => program.methods.depositDistribution(id, period, bn(amount)).accountsPartial({ issuer: issuer.publicKey, config, asset: assetPda(id), report: withReport ? reportPda(id, period) : null, record: recordPda(id, period), usdcMint: usdc, issuerUsdc: ata(issuer.publicKey), distVault, tokenProgram: TOKEN_PROGRAM_ID, systemProgram: SystemProgram.programId }).instruction();
 const claimDist = (k) => program.methods.claimDistribution().accountsPartial({ owner: k.publicKey, config, investor: investorPda(k.publicKey), usdcMint: usdc, ownerUsdc: ata(k.publicKey), distVault, tokenProgram: TOKEN_PROGRAM_ID }).instruction();
 
@@ -254,16 +256,65 @@ async function main() {
     }
   }
 
+  scene = "11 담보";
+  const pledge = async (owner, lender, units, secs, lent, repay) => program.methods.pledgeUnits(bn(units), bn((await chainNow()) + secs), bn(lent), bn(repay)).accountsPartial({ owner, config, investor: investorPda(owner), lender, lenderInvestor: investorPda(lender), pledge: pledgePda(owner), shareMint, ownerShares: shareAta(owner), usdcMint: usdc, lenderUsdc: ata(lender), ownerUsdc: ata(owner), tokenProgram: TOKEN_PROGRAM_ID, token2022Program: TOKEN_2022_PROGRAM_ID, systemProgram: SystemProgram.programId }).instruction();
+  const repayIx = (owner, lender) => program.methods.repayPledge().accountsPartial({ owner, config, pledge: pledgePda(owner), usdcMint: usdc, ownerUsdc: ata(owner), lenderUsdc: ata(lender), tokenProgram: TOKEN_PROGRAM_ID }).instruction();
+  const release = (caller, owner) => program.methods.releasePledge().accountsPartial({ caller, pledge: pledgePda(owner), owner }).instruction();
+  const foreclose = (lender, owner) => program.methods.foreclosePledge().accountsPartial({ lender, config, pledge: pledgePda(owner), owner, fromInvestor: investorPda(owner), toInvestor: investorPda(lender), shareMint, fromShares: shareAta(owner), toShares: shareAta(lender), token2022Program: TOKEN_2022_PROGRAM_ID }).instruction();
+  await step("1인 상한이 꽉 찬 B가 대주로 80단위를 담보로 받으려는 시도", async () => [await pledge(A.publicKey, B.publicKey, 80n, 3600, 50n * PRICE, 50_500n * USDC)], [A, B], "HolderLimitExceeded");
+  {
+    const label = "A가 80단위를 담보로 잡히고 D에게서 3만 USDC를 빌림 (갚을 돈 3만 300 USDC)";
+    const fresh = !prog[label]?.done;
+    const a0 = fresh ? await usdcOf(A.publicKey) : 0n;
+    await step(label, async () => [await pledge(A.publicKey, D.publicKey, 80n, 3600, 30n * PRICE, 30_300n * USDC)], [A, D]);
+    if (fresh && (await usdcOf(A.publicKey)) - a0 !== 30n * PRICE) throw new Error("빌린 돈이 맞지 않음");
+  }
+  await step("담보로 잡힌 단위까지 넘기려는 시도", async () => [await transfer(A.publicKey, D.publicKey, 62n)], [A, D], "UnitsPledged");
+  await step("기한 전에 대주 D가 담보를 가져가려는 시도", async () => [await foreclose(D.publicKey, A.publicKey)], [D], "PledgeNotDue");
+  await step("제3자 B가 A의 담보를 풀려는 시도", async () => [await release(B.publicKey, A.publicKey)], [B], "NotLender");
+  await step("담보 중에 3호 자산 분배 4,980 USDC", async () => [await deposit(ASSET, 202604, 4_980n * USDC)], [issuer]);
+  {
+    const label = "담보를 잡힌 A가 분배금을 그대로 수령";
+    const fresh = !prog[label]?.done;
+    const before = fresh ? await usdcOf(A.publicKey) : 0n;
+    await step(label, async () => [await claimDist(A)], [A]);
+    if (fresh) {
+      const got = (await usdcOf(A.publicKey)) - before, want = 10n * USDC * 141n;
+      if (got > want || want - got > 2n) throw new Error(`A의 분배금 ${got}이 ${want}과 다름`);
+    }
+  }
+  {
+    const label = "A가 3만 300 USDC를 갚고 담보가 풀림";
+    const fresh = !prog[label]?.done;
+    const b0 = fresh ? await usdcOf(D.publicKey) : 0n;
+    await step(label, async () => [await repayIx(A.publicKey, D.publicKey)], [A]);
+    if (fresh && (await usdcOf(D.publicKey)) - b0 !== 30_300n * USDC) throw new Error("갚은 돈이 맞지 않음");
+  }
+  await step("D가 20단위를 담보로 잡히고 A에게서 1만 USDC를 빌림 (기한 40초)", async () => [await pledge(D.publicKey, A.publicKey, 20n, 40, 10n * PRICE, 10_100n * USDC)], [D, A]);
+  if (!prog["기한이 지나도 갚지 않아 대주 A가 담보 20단위를 가져감"]?.done) {
+    const p = await retry(() => program.account.pledge.fetch(pledgePda(D.publicKey)));
+    while ((await chainNow()) <= p.due.toNumber()) await sleep(4000);
+  }
+  await step("기한이 지나도 갚지 않아 대주 A가 담보 20단위를 가져감", async () => [await foreclose(A.publicKey, D.publicKey)], [A]);
+  if ((await unitsOf(A.publicKey)) !== 161n || (await unitsOf(D.publicKey)) !== 40n) throw new Error("담보 집행 뒤 보유량이 맞지 않음");
+
+  scene = "10 선박 실적 보고";
+  const CLOSE = 202512;
+  const hours = fs.readFileSync(path.join(ROOT, REPORT_FILE), "utf8").trim().split("\n").slice(1).reduce((t, l) => t + Number(l.split(",").at(-3)), 0);
+  const payout = BigInt(Math.round(hours * RATE_PER_HOUR * 1e6));
+  await step("보고 기관이 2025년 결산분 보고 자료의 해시 제출", async () => [await program.methods.submitReport(SHIP, CLOSE, hash).accountsPartial({ reporter: reporter.publicKey, config, asset: assetPda(SHIP), report: reportPda(SHIP, CLOSE), systemProgram: SystemProgram.programId }).instruction()], [reporter]);
+  await step(`보고 자료의 해상 시간 합계 ${Math.round(hours).toLocaleString("ko-KR")}시간에 시간당 ${RATE_PER_HOUR} USDC를 곱한 ${(Number(payout) / 1e6).toLocaleString("ko-KR")} USDC 분배`, async () => [await deposit(SHIP, CLOSE, payout, true)], [issuer]);
+
   const c = await cfg();
   if (c.issuedUnits.toString() !== "498" || c.capUnits.toString() !== "498" || c.holderCount !== 100) throw new Error(`끝 상태가 예상과 다름: ${c.issuedUnits}/${c.capUnits}, ${c.holderCount}명`);
-  const base = latest.log.filter((l) => !/^(7|8|9|10) /.test(l.scene) && l.label !== "자격 확인 기관 수수료 충전");
+  const base = latest.log.filter((l) => !/^(7|8|9|10|11) /.test(l.scene) && l.label !== "자격 확인 기관 수수료 충전");
   const all = [...base, ...log];
   const stamp = new Date().toISOString().replace(/[:.]/g, "-").slice(0, 19);
   const link = (sig) => `https://explorer.solana.com/tx/${sig}?cluster=devnet`;
   const out = [
     `# devnet 추가 실행 기록 ${stamp}`, "",
     `- 프로그램: \`${PID.toBase58()}\``,
-    `- 첫 실행(장면 1~6) 뒤에 같은 주소에서 장면 7~10을 이어서 돌렸습니다`,
+    `- 첫 실행(장면 1~6) 뒤에 같은 주소에서 장면 7~11을 이어서 돌렸습니다`,
     `- 실행 뒤 상태: 발행 ${c.issuedUnits} / 한도 ${c.capUnits} 단위, 보유자 ${c.holderCount}명 / 상한 ${c.maxHolders}명, 회차 ${c.currentRound}, 자산 ${c.assetCount}`, "",
     "| 장면 | 거래 | 결과 | 링크 |", "|---|---|---|---|",
     ...log.map((l) => `| ${l.scene} | ${l.label} | ${l.result} | [${l.sig.slice(0, 8)}](${link(l.sig)}) |`), "",

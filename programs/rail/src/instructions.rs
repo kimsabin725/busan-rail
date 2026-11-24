@@ -4,8 +4,9 @@ use anchor_lang::system_program::{
 };
 use anchor_lang::ProgramData;
 use anchor_spl::compat::spl_token_2022_interface::{extension::ExtensionType, state::AccountState};
+use anchor_spl::associated_token::get_associated_token_address;
 use anchor_spl::token::{self, Mint, Token, TokenAccount, TransferChecked};
-use anchor_spl::token_2022::{self, FreezeAccount, InitializeMint2, MintTo, ThawAccount, Token2022};
+use anchor_spl::token_2022::{self, Approve, FreezeAccount, InitializeMint2, MintTo, ThawAccount, Token2022};
 use anchor_spl::token_2022_extensions::default_account_state::{default_account_state_initialize, DefaultAccountStateInitialize};
 use anchor_spl::token_interface::{find_mint_account_size, Mint as MintIf, TokenAccount as TokenAccountIf};
 
@@ -68,6 +69,33 @@ fn freeze<'info>(t22: &Program<'info, Token2022>, account: AccountInfo<'info>, m
         FreezeAccount { account, mint, authority: config.to_account_info() },
         config_seeds!(config),
     ))
+}
+
+fn pledged_units(pledge: &AccountInfo) -> Result<u64> {
+    if pledge.owner != &crate::ID || pledge.data_is_empty() {
+        return Ok(0);
+    }
+    Ok(Pledge::try_deserialize(&mut &pledge.try_borrow_data()?[..])?.units)
+}
+
+fn move_units(cfg: &mut Config, from: &mut Investor, to: &mut Investor, units: u64, locked: u64) -> Result<()> {
+    require!(from.units >= units, ErrorCode::InsufficientUnits);
+    require!(from.units - units >= locked, ErrorCode::UnitsPledged);
+    let to_held = to.units.checked_add(units).ok_or(error!(ErrorCode::Overflow))?;
+    require!(to_held <= cfg.max_units_per_holder, ErrorCode::HolderLimitExceeded);
+    let leaves = from.units == units;
+    let joins = to.units == 0;
+    if joins && !leaves {
+        require!(cfg.holder_count < cfg.max_holders, ErrorCode::TooManyHolders);
+        cfg.holder_count += 1;
+    } else if leaves && !joins {
+        cfg.holder_count -= 1;
+    }
+    checkpoint(from, cfg.acc_per_unit)?;
+    checkpoint(to, cfg.acc_per_unit)?;
+    from.units -= units;
+    to.units = to_held;
+    Ok(())
 }
 
 #[derive(Accounts)]
@@ -454,31 +482,16 @@ pub struct TransferUnits<'info> {
     pub from_shares: InterfaceAccount<'info, TokenAccountIf>,
     #[account(mut, associated_token::mint = share_mint, associated_token::authority = to_investor.owner, associated_token::token_program = token_2022_program)]
     pub to_shares: InterfaceAccount<'info, TokenAccountIf>,
+    /// CHECK: address fixed by seeds; empty when the sender has no pledge.
+    #[account(seeds = [PLEDGE_SEED, owner.key().as_ref()], bump)]
+    pub from_pledge: UncheckedAccount<'info>,
     pub token_2022_program: Program<'info, Token2022>,
 }
 
 pub fn handle_transfer_units(ctx: Context<TransferUnits>, units: u64) -> Result<()> {
     require!(units > 0, ErrorCode::BadAmount);
-    {
-        let cfg = &mut ctx.accounts.config;
-        let from = &mut ctx.accounts.from_investor;
-        let to = &mut ctx.accounts.to_investor;
-        require!(from.units >= units, ErrorCode::InsufficientUnits);
-        let to_held = to.units.checked_add(units).ok_or(error!(ErrorCode::Overflow))?;
-        require!(to_held <= cfg.max_units_per_holder, ErrorCode::HolderLimitExceeded);
-        let leaves = from.units == units;
-        let joins = to.units == 0;
-        if joins && !leaves {
-            require!(cfg.holder_count < cfg.max_holders, ErrorCode::TooManyHolders);
-            cfg.holder_count += 1;
-        } else if leaves && !joins {
-            cfg.holder_count -= 1;
-        }
-        checkpoint(from, cfg.acc_per_unit)?;
-        checkpoint(to, cfg.acc_per_unit)?;
-        from.units -= units;
-        to.units = to_held;
-    }
+    let locked = pledged_units(&ctx.accounts.from_pledge)?;
+    move_units(&mut ctx.accounts.config, &mut ctx.accounts.from_investor, &mut ctx.accounts.to_investor, units, locked)?;
     let a = &ctx.accounts;
     let mint = a.share_mint.to_account_info();
     let (from_ai, to_ai) = (a.from_shares.to_account_info(), a.to_shares.to_account_info());
@@ -495,6 +508,167 @@ pub fn handle_transfer_units(ctx: Context<TransferUnits>, units: u64) -> Result<
     freeze(&a.token_2022_program, from_ai, mint.clone(), &a.config)?;
     freeze(&a.token_2022_program, to_ai, mint, &a.config)?;
     emit!(UnitsTransferred { from: a.owner.key(), to: a.to_investor.owner, units, holder_count: a.config.holder_count });
+    Ok(())
+}
+
+#[derive(Accounts)]
+pub struct PledgeUnits<'info> {
+    #[account(mut)]
+    pub owner: Signer<'info>,
+    #[account(seeds = [CONFIG_SEED], bump = config.bump)]
+    pub config: Account<'info, Config>,
+    #[account(seeds = [INVESTOR_SEED, owner.key().as_ref()], bump = investor.bump)]
+    pub investor: Account<'info, Investor>,
+    #[account(constraint = lender.key() != owner.key() @ ErrorCode::SameAccount)]
+    pub lender: Signer<'info>,
+    #[account(seeds = [INVESTOR_SEED, lender.key().as_ref()], bump = lender_investor.bump, constraint = lender_investor.eligible @ ErrorCode::NotEligible, constraint = lender_investor.units > 0 @ ErrorCode::LenderMustHold)]
+    pub lender_investor: Account<'info, Investor>,
+    #[account(init, payer = owner, space = 8 + Pledge::INIT_SPACE, seeds = [PLEDGE_SEED, owner.key().as_ref()], bump)]
+    pub pledge: Account<'info, Pledge>,
+    #[account(address = config.share_mint @ ErrorCode::ConfigMismatch, mint::token_program = token_2022_program)]
+    pub share_mint: InterfaceAccount<'info, MintIf>,
+    #[account(mut, associated_token::mint = share_mint, associated_token::authority = owner, associated_token::token_program = token_2022_program)]
+    pub owner_shares: InterfaceAccount<'info, TokenAccountIf>,
+    #[account(address = config.usdc_mint @ ErrorCode::ConfigMismatch)]
+    pub usdc_mint: Account<'info, Mint>,
+    #[account(mut, token::mint = usdc_mint, token::authority = lender)]
+    pub lender_usdc: Account<'info, TokenAccount>,
+    #[account(mut, token::mint = usdc_mint, token::authority = owner)]
+    pub owner_usdc: Account<'info, TokenAccount>,
+    pub token_program: Program<'info, Token>,
+    pub token_2022_program: Program<'info, Token2022>,
+    pub system_program: Program<'info, System>,
+}
+
+pub fn handle_pledge_units(ctx: Context<PledgeUnits>, units: u64, due: i64, lent: u64, repay: u64) -> Result<()> {
+    require!(units > 0 && lent > 0 && repay >= lent, ErrorCode::BadAmount);
+    require!(ctx.accounts.investor.units >= units, ErrorCode::InsufficientUnits);
+    let now = Clock::get()?.unix_timestamp;
+    require!(due > now, ErrorCode::BadDeadline);
+    require!(due <= now + MAX_PLEDGE_SECS, ErrorCode::DeadlineTooFar);
+    let lender_held = ctx.accounts.lender_investor.units.checked_add(units).ok_or(error!(ErrorCode::Overflow))?;
+    require!(lender_held <= ctx.accounts.config.max_units_per_holder, ErrorCode::HolderLimitExceeded);
+    let (owner, lender) = (ctx.accounts.owner.key(), ctx.accounts.lender.key());
+    let p = &mut ctx.accounts.pledge;
+    p.owner = owner;
+    p.lender = lender;
+    p.units = units;
+    p.due = due;
+    p.lent = lent;
+    p.repay = repay;
+    p.bump = ctx.bumps.pledge;
+    let a = &ctx.accounts;
+    let (acct, mint) = (a.owner_shares.to_account_info(), a.share_mint.to_account_info());
+    thaw(&a.token_2022_program, acct.clone(), mint.clone(), &a.config)?;
+    token_2022::approve(
+        CpiContext::new(a.token_2022_program.key(), Approve { to: acct.clone(), delegate: a.config.to_account_info(), authority: a.owner.to_account_info() }),
+        units,
+    )?;
+    freeze(&a.token_2022_program, acct, mint, &a.config)?;
+    token::transfer_checked(
+        CpiContext::new(
+            a.token_program.key(),
+            TransferChecked { from: a.lender_usdc.to_account_info(), mint: a.usdc_mint.to_account_info(), to: a.owner_usdc.to_account_info(), authority: a.lender.to_account_info() },
+        ),
+        lent,
+        a.usdc_mint.decimals,
+    )?;
+    emit!(UnitsPledged { owner, lender, units, due, lent_usdc: lent, repay_usdc: repay });
+    Ok(())
+}
+
+#[derive(Accounts)]
+pub struct ReleasePledge<'info> {
+    pub caller: Signer<'info>,
+    #[account(mut, close = owner, seeds = [PLEDGE_SEED, pledge.owner.as_ref()], bump = pledge.bump, has_one = owner)]
+    pub pledge: Account<'info, Pledge>,
+    /// CHECK: the pledgor's wallet; receives the rent back.
+    #[account(mut)]
+    pub owner: UncheckedAccount<'info>,
+}
+
+pub fn handle_release_pledge(ctx: Context<ReleasePledge>) -> Result<()> {
+    let p = &ctx.accounts.pledge;
+    require_keys_eq!(ctx.accounts.caller.key(), p.lender, ErrorCode::NotLender);
+    emit!(PledgeEnded { owner: p.owner, lender: p.lender, units: p.units, foreclosed: false, repaid_usdc: 0 });
+    Ok(())
+}
+
+#[derive(Accounts)]
+pub struct RepayPledge<'info> {
+    #[account(mut)]
+    pub owner: Signer<'info>,
+    #[account(seeds = [CONFIG_SEED], bump = config.bump)]
+    pub config: Account<'info, Config>,
+    #[account(mut, close = owner, seeds = [PLEDGE_SEED, owner.key().as_ref()], bump = pledge.bump, has_one = owner)]
+    pub pledge: Account<'info, Pledge>,
+    #[account(address = config.usdc_mint @ ErrorCode::ConfigMismatch)]
+    pub usdc_mint: Account<'info, Mint>,
+    #[account(mut, token::mint = usdc_mint, token::authority = owner)]
+    pub owner_usdc: Account<'info, TokenAccount>,
+    #[account(mut, token::mint = usdc_mint, constraint = lender_usdc.owner == pledge.lender @ ErrorCode::NotLender, constraint = lender_usdc.key() == get_associated_token_address(&pledge.lender, &usdc_mint.key()) @ ErrorCode::NotLender)]
+    pub lender_usdc: Account<'info, TokenAccount>,
+    pub token_program: Program<'info, Token>,
+}
+
+pub fn handle_repay_pledge(ctx: Context<RepayPledge>) -> Result<()> {
+    let a = &ctx.accounts;
+    token::transfer_checked(
+        CpiContext::new(
+            a.token_program.key(),
+            TransferChecked { from: a.owner_usdc.to_account_info(), mint: a.usdc_mint.to_account_info(), to: a.lender_usdc.to_account_info(), authority: a.owner.to_account_info() },
+        ),
+        a.pledge.repay,
+        a.usdc_mint.decimals,
+    )?;
+    emit!(PledgeEnded { owner: a.pledge.owner, lender: a.pledge.lender, units: a.pledge.units, foreclosed: false, repaid_usdc: a.pledge.repay });
+    Ok(())
+}
+
+#[derive(Accounts)]
+pub struct ForeclosePledge<'info> {
+    pub lender: Signer<'info>,
+    #[account(mut, seeds = [CONFIG_SEED], bump = config.bump)]
+    pub config: Account<'info, Config>,
+    #[account(mut, close = owner, seeds = [PLEDGE_SEED, pledge.owner.as_ref()], bump = pledge.bump, has_one = lender @ ErrorCode::NotLender, has_one = owner)]
+    pub pledge: Account<'info, Pledge>,
+    /// CHECK: the pledgor's wallet; receives the rent back.
+    #[account(mut)]
+    pub owner: UncheckedAccount<'info>,
+    #[account(mut, seeds = [INVESTOR_SEED, owner.key().as_ref()], bump = from_investor.bump)]
+    pub from_investor: Account<'info, Investor>,
+    #[account(mut, seeds = [INVESTOR_SEED, lender.key().as_ref()], bump = to_investor.bump, constraint = to_investor.eligible @ ErrorCode::NotEligible)]
+    pub to_investor: Account<'info, Investor>,
+    #[account(address = config.share_mint @ ErrorCode::ConfigMismatch, mint::token_program = token_2022_program)]
+    pub share_mint: InterfaceAccount<'info, MintIf>,
+    #[account(mut, associated_token::mint = share_mint, associated_token::authority = owner, associated_token::token_program = token_2022_program)]
+    pub from_shares: InterfaceAccount<'info, TokenAccountIf>,
+    #[account(mut, associated_token::mint = share_mint, associated_token::authority = lender, associated_token::token_program = token_2022_program)]
+    pub to_shares: InterfaceAccount<'info, TokenAccountIf>,
+    pub token_2022_program: Program<'info, Token2022>,
+}
+
+pub fn handle_foreclose_pledge(ctx: Context<ForeclosePledge>) -> Result<()> {
+    require!(Clock::get()?.unix_timestamp > ctx.accounts.pledge.due, ErrorCode::PledgeNotDue);
+    let units = ctx.accounts.pledge.units;
+    move_units(&mut ctx.accounts.config, &mut ctx.accounts.from_investor, &mut ctx.accounts.to_investor, units, 0)?;
+    let a = &ctx.accounts;
+    let mint = a.share_mint.to_account_info();
+    let (from_ai, to_ai) = (a.from_shares.to_account_info(), a.to_shares.to_account_info());
+    thaw(&a.token_2022_program, from_ai.clone(), mint.clone(), &a.config)?;
+    thaw(&a.token_2022_program, to_ai.clone(), mint.clone(), &a.config)?;
+    token_2022::transfer_checked(
+        CpiContext::new_with_signer(
+            a.token_2022_program.key(),
+            token_2022::TransferChecked { from: from_ai.clone(), mint: mint.clone(), to: to_ai.clone(), authority: a.config.to_account_info() },
+            config_seeds!(a.config),
+        ),
+        units,
+        0,
+    )?;
+    freeze(&a.token_2022_program, from_ai, mint.clone(), &a.config)?;
+    freeze(&a.token_2022_program, to_ai, mint, &a.config)?;
+    emit!(PledgeEnded { owner: a.pledge.owner, lender: a.pledge.lender, units, foreclosed: true, repaid_usdc: 0 });
     Ok(())
 }
 

@@ -70,4 +70,12 @@ pub enum ErrorCode {
     SameAccount,
     #[msg("Jurisdiction code is required")]
     BadJurisdiction,
+    #[msg("Pledged units cannot be moved")]
+    UnitsPledged,
+    #[msg("Only the lender may do this")]
+    NotLender,
+    #[msg("The pledge is not due yet")]
+    PledgeNotDue,
+    #[msg("The lender must already hold units")]
+    LenderMustHold,
 }

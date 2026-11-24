@@ -87,7 +87,7 @@ footer code { font-size:12px; word-break:break-all; }
     <div class="num"><b id="n-assets">–</b><span>등록된 자산</span></div>
   </section>
   <p class="note" id="live">체인에서 읽는 중입니다.</p>
-  <p class="warn">시범입니다. 실제 펀드와 실제 투자자는 없고, 발행인·자격 확인·수탁사·보고의 역할 키 넷은 모두 시범 운영자가 갖고 있습니다. <span id="runs">위 숫자는 아래 열 장면을 돌린 결과입니다.</span></p>
+  <p class="warn">시범입니다. 실제 펀드와 실제 투자자는 없고, 발행인·자격 확인·수탁사·보고의 역할 키 넷은 모두 시범 운영자가 갖고 있습니다. 아래의 투자자 A, B, C, D와 시험 지갑 98개도 이 시범이 만든 지갑입니다. <span id="runs">위 숫자는 아래 열한 장면을 돌린 결과입니다.</span></p>
 
   <h2>돈이 지나가는 길</h2>
   <p class="note">색이 있는 칸이 이 프로그램이 맡는 구간입니다. 나머지는 설계이고 체인 밖에서 일어납니다.</p>
@@ -113,7 +113,7 @@ footer code { font-size:12px; word-break:break-all; }
     </ol>
   </section>
 
-  <h2>열 장면</h2>
+  <h2>열한 장면</h2>
   <p class="note">거절되어야 하는 거래도 체인에 실패로 남겼습니다. 링크를 누르면 탐색기에서 사유를 볼 수 있습니다.</p>
   <div id="scenes"></div>
 
@@ -130,8 +130,8 @@ const tx = (sig) => "https://explorer.solana.com/tx/" + sig + "?cluster=devnet";
 document.getElementById("pid").textContent = DATA.program;
 document.querySelectorAll("a[data-f]").forEach((a) => { const s = FLOW[a.dataset.f]; if (s) { a.href = tx(s); a.target = "_blank"; a.rel = "noopener"; } else a.remove(); });
 
-const reasons = { BlockedJurisdiction: "승인할 수 없는 거주지", NotVerifier: "자격 확인 기관이 아님", AccountNotInitialized: "승인 기록이 없는 지갑", ExceedsProceeds: "꺼낼 수 있는 돈이 없음", HolderLimitExceeded: "1인 보유 상한 초과", Oversubscribed: "목표 초과", CapExceeded: "수탁사 서명 한도 초과", NotCustodian: "수탁사가 아님", frozen: "동결된 계좌", ReportRequired: "실적 보고 없음", "already in use": "이미 분배한 기간", NotEligible: "자격이 취소된 지갑", ConstraintTokenOwner: "청약자의 계좌가 아님", RefundNotAllowed: "본인만 환불 가능", TooManyHolders: "보유자 수 상한 도달", CapBelowIssued: "이미 발행된 양보다 낮은 한도", insufficient: "대금 부족", NotReporter: "보고 기관이 아님" };
-const titles = { "1 자격": "자격을 확인받은 지갑만 들어옵니다", "2 무산 회차": "목표에 못 미치면 전액 돌아갑니다", "3 성사 회차": "수탁사가 서명한 한도 안에서만 발행됩니다", "4 이전": "승인된 지갑 사이에서만 옮겨집니다", "5 분배": "보유량대로 분배됩니다", "6 자격 취소": "자격이 취소된 지갑으로는 옮길 수 없고, 그 지갑이 넘기고 나갈 수는 있습니다", "7 자산 추가 편입": "자산을 더 담으면 수탁사가 한도를 올린 만큼만 더 발행됩니다", "8 보유자 상한": "보유자가 100명이 되면 101번째는 들어오지 못합니다", "9 동시 교환": "토큰과 대금이 한 거래로 맞바뀌고, 한쪽이 안 되면 둘 다 무효입니다", "10 선박 실적 보고": "실적에 연동하는 몫은 선박 보고 자료가 체인에 고정된 뒤에만 분배됩니다" };
+const reasons = { BlockedJurisdiction: "승인할 수 없는 거주지", NotVerifier: "자격 확인 기관이 아님", AccountNotInitialized: "승인 기록이 없는 지갑", ExceedsProceeds: "꺼낼 수 있는 돈이 없음", HolderLimitExceeded: "1인 보유 상한 초과", Oversubscribed: "목표 초과", CapExceeded: "수탁사 서명 한도 초과", NotCustodian: "수탁사가 아님", frozen: "동결된 계좌", ReportRequired: "실적 보고 없음", "already in use": "이미 분배한 기간", NotEligible: "자격이 취소된 지갑", ConstraintTokenOwner: "청약자의 계좌가 아님", RefundNotAllowed: "본인만 환불 가능", TooManyHolders: "보유자 수 상한 도달", CapBelowIssued: "이미 발행된 양보다 낮은 한도", insufficient: "대금 부족", NotReporter: "보고 기관이 아님", UnitsPledged: "담보로 잡힌 단위", PledgeNotDue: "기한 전", NotLender: "대주가 아님" };
+const titles = { "1 자격": "자격을 확인받은 지갑만 들어옵니다", "2 무산 회차": "목표에 못 미치면 전액 돌아갑니다", "3 성사 회차": "수탁사가 서명한 한도 안에서만 발행됩니다", "4 이전": "승인된 지갑 사이에서만 옮겨집니다", "5 분배": "보유량대로 분배됩니다", "6 자격 취소": "자격이 취소된 지갑으로는 옮길 수 없고, 그 지갑이 넘기고 나갈 수는 있습니다", "7 자산 추가 편입": "자산을 더 담으면 수탁사가 한도를 올린 만큼만 더 발행됩니다", "8 보유자 상한": "보유자가 100명이 되면 101번째는 들어오지 못합니다", "9 동시 교환": "토큰과 대금이 한 거래로 맞바뀌고, 한쪽이 안 되면 둘 다 무효입니다", "10 선박 실적 보고": "실적에 연동하는 몫은 선박 보고 자료가 체인에 고정된 뒤에만 분배됩니다", "11 담보": "토큰을 팔지 않고 맡긴 채 달러를 빌립니다" };
 const root = document.getElementById("scenes");
 for (const key of Object.keys(titles)) {
   const rows = DATA.log.filter((l) => l.scene === key);
@@ -155,7 +155,8 @@ for (const key of Object.keys(titles)) {
     const row = document.createElement("div");
     row.className = "row";
     const label = document.createElement("span");
-    label.textContent = r.n > 1 ? r.group + " (같은 거래 " + r.n + "건, 링크는 첫 건)" : r.label;
+    const plain = (t) => t.replace(/투자자 (\\d\\d)/g, "시험 지갑 $1").replace("새 투자자의", "시험 지갑의").replace("101번째 투자자", "101번째 지갑").replace("새 투자자 D", "D");
+    label.textContent = plain(r.n > 1 ? r.group + " (같은 거래 " + r.n + "건, 링크는 첫 건)" : r.label);
     const pill = document.createElement("span");
     pill.className = "pill " + (r.result === "성공" ? "ok" : "no");
     const code = r.result.startsWith("거절") ? r.result.slice(r.result.indexOf("(") + 1, -1) : "";

@@ -22,7 +22,11 @@ pub const REPORT_SEED: &[u8] = b"report";
 #[constant]
 pub const DISTRIBUTION_SEED: &[u8] = b"dist";
 
+#[constant]
+pub const PLEDGE_SEED: &[u8] = b"pledge";
+
 pub const MAX_OFFERING_SECS: i64 = 90 * 24 * 3600;
+pub const MAX_PLEDGE_SECS: i64 = 365 * 24 * 3600;
 pub const REFUND_GRACE_SECS: i64 = 14 * 24 * 3600;
 
 pub const ACC_SCALE: u128 = 1_000_000_000_000;

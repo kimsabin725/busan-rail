@@ -2586,6 +2586,78 @@
       "label": "D가 실적 연동 분배금 수령",
       "result": "성공",
       "sig": "2zkRY6eMHjpLszGA4wUZFCygYBTS4pdDNT8fFLeDM5gkh51yDKtAZSV8X6G6e2SJadGbn9WtadcvYFwbwjY7SYGT"
+    },
+    {
+      "scene": "11 담보",
+      "label": "1인 상한이 꽉 찬 B가 대주로 80단위를 담보로 받으려는 시도",
+      "result": "거절 (HolderLimitExceeded)",
+      "sig": "3KWHA9Heh7Vw7UYdhsCbeRDQuYaDfzMxwAyheSRGXS9RY325tD5XqkCCciMBbDFtF5EVr4U66EAYbhgtniz9VXVr"
+    },
+    {
+      "scene": "11 담보",
+      "label": "A가 80단위를 담보로 잡히고 D에게서 3만 USDC를 빌림 (갚을 돈 3만 300 USDC)",
+      "result": "성공",
+      "sig": "3RzL7xkUamAwnZYR3pbPy2378yVHvX9RAb8qU7AftxmKQX91BxuLBUk9tSS2wfHQiLcR1RTFndDqqGjwsvqcCDn2"
+    },
+    {
+      "scene": "11 담보",
+      "label": "담보로 잡힌 단위까지 넘기려는 시도",
+      "result": "거절 (UnitsPledged)",
+      "sig": "2CUtcmgPZSsjZgGjoMbYZtnM3ik6nFgzZn2mVLQAHdieBQPhw11Fq1pr2gHEGzK9L6APALsYCXetP2Y8V6CXb74x"
+    },
+    {
+      "scene": "11 담보",
+      "label": "기한 전에 대주 D가 담보를 가져가려는 시도",
+      "result": "거절 (PledgeNotDue)",
+      "sig": "2dMTgSema7vBM1dSbsfcSCuTpM54jm4MfNeHGKYwDqeq9AxL6o9jhSsj8ZCPWwyPeQamyhuGs1mcjRpYFmaFqu8Z"
+    },
+    {
+      "scene": "11 담보",
+      "label": "제3자 B가 A의 담보를 풀려는 시도",
+      "result": "거절 (NotLender)",
+      "sig": "2AVLbmdLW129sJiBPjzV4nDf2SnptTCFMPFR1vhMboiokD6vMRLFMBGNxcisdFPmeo1UbR8VXyqMMS9Bq78kL4cc"
+    },
+    {
+      "scene": "11 담보",
+      "label": "담보 중에 3호 자산 분배 4,980 USDC",
+      "result": "성공",
+      "sig": "Aq7mqLtM1TfNp2vmFvoa8JRRU9AHhdDBGCjJZAY5QmQj6HQiZkDbub1qyMVqAZEBmBfFUGYeKzGBmmo2e6S6bgp"
+    },
+    {
+      "scene": "11 담보",
+      "label": "담보를 잡힌 A가 분배금을 그대로 수령",
+      "result": "성공",
+      "sig": "4xC4yHdKowHJs5CAJu5B3ddhxxWSDPLMaL4UZ1E11DqTRZdPae7MWBiFVBFHMcATjqsy2AfvDbaj8EawuS3Jhq3B"
+    },
+    {
+      "scene": "11 담보",
+      "label": "A가 3만 300 USDC를 갚고 담보가 풀림",
+      "result": "성공",
+      "sig": "4StiDe7tDUooBZMcdBgreBNsYs8uoBCDTG2yan2PcXw5mPrQD5H9KNCk3CKzzFeYKZ3zTqJREBsXB7guCQv3yENj"
+    },
+    {
+      "scene": "11 담보",
+      "label": "D가 20단위를 담보로 잡히고 A에게서 1만 USDC를 빌림 (기한 40초)",
+      "result": "성공",
+      "sig": "Hg3KctoiKi3yx6QNSc5RLtgk7eVuvckqJiZSvUV6dMiDHyjqPLZEnC61WswFLPHDbxQgwoBLNMYjQmjykogjcMD"
+    },
+    {
+      "scene": "11 담보",
+      "label": "기한이 지나도 갚지 않아 대주 A가 담보 20단위를 가져감",
+      "result": "성공",
+      "sig": "agr6GyuiMrEiUcVSCKAbYcAcoAcsWiDjLHVvqS3LW6Z1t3mN7ECvQXQUp12Nir9pi2LUNc9dretnSqLfNtcUSmB"
+    },
+    {
+      "scene": "10 선박 실적 보고",
+      "label": "보고 기관이 2025년 결산분 보고 자료의 해시 제출",
+      "result": "성공",
+      "sig": "359KqFkDyF9ttw56iyTnShriyTxcbw5ZFEuJob5x3YHm6dNbNVnPUvB6geKdvPuGjicod2FdTasy3iy5gHw6Td2Y"
+    },
+    {
+      "scene": "10 선박 실적 보고",
+      "label": "보고 자료의 해상 시간 합계 239,140시간에 시간당 0.02 USDC를 곱한 4,782.794 USDC 분배",
+      "result": "성공",
+      "sig": "5oJ3AUpvrtifEPcCMsM7sNyc3pWpDCXmUQFb7o9A9Tf79RnSjZQhexGVEsDj5s81UaTr3UKeMAD4jikNcZRPLtmF"
     }
   ],
   "got": {

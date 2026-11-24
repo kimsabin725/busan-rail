@@ -64,6 +64,22 @@ pub mod rail {
         instructions::handle_transfer_units(ctx, units)
     }
 
+    pub fn pledge_units(ctx: Context<PledgeUnits>, units: u64, due: i64, lent: u64, repay: u64) -> Result<()> {
+        instructions::handle_pledge_units(ctx, units, due, lent, repay)
+    }
+
+    pub fn repay_pledge(ctx: Context<RepayPledge>) -> Result<()> {
+        instructions::handle_repay_pledge(ctx)
+    }
+
+    pub fn release_pledge(ctx: Context<ReleasePledge>) -> Result<()> {
+        instructions::handle_release_pledge(ctx)
+    }
+
+    pub fn foreclose_pledge(ctx: Context<ForeclosePledge>) -> Result<()> {
+        instructions::handle_foreclose_pledge(ctx)
+    }
+
     pub fn add_asset(ctx: Context<AddAsset>, name: String, kind: AssetKind) -> Result<()> {
         instructions::handle_add_asset(ctx, name, kind)
     }
