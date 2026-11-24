@@ -2,7 +2,7 @@ import * as anchor from "@anchor-lang/core";
 import { Connection, Keypair, PublicKey, SystemProgram, Transaction } from "@solana/web3.js";
 import {
   TOKEN_PROGRAM_ID, TOKEN_2022_PROGRAM_ID, getAssociatedTokenAddressSync,
-  createAssociatedTokenAccountIdempotentInstruction, createMintToInstruction, getAccount,
+  createAssociatedTokenAccountIdempotentInstruction, createMintToInstruction, createTransferCheckedInstruction, getAccount,
 } from "@solana/spl-token";
 import fs from "node:fs";
 import path from "node:path";
@@ -68,7 +68,7 @@ let scene = "";
 function judge(label, res, expect) {
   const logs = res.meta?.logMessages ?? [];
   const failed = !!res.meta?.err;
-  const code = (logs.join("\n").match(/Error Code: (\w+)/) ?? [])[1] ?? (failed ? JSON.stringify(res.meta.err) : "");
+  const code = (logs.join("\n").match(/Error Code: (\w+)/) ?? [])[1] ?? (logs.find((l) => /insufficient|frozen/.test(l)) ?? (failed ? JSON.stringify(res.meta.err) : ""));
   if (expect === null && failed) throw new Error(`${label}: 성공해야 하는데 실패 (${code})\n${logs.slice(-6).join("\n")}`);
   if (expect !== null && !failed) throw new Error(`${label}: 실패해야 하는데 성공`);
   if (expect !== null && !String(code).includes(expect)) throw new Error(`${label}: 기대한 거절 사유 ${expect}, 실제 ${code}`);
@@ -206,16 +206,42 @@ async function main() {
   await step("빈 자리로 101번째 투자자가 1단위 수령", async () => [await claim(last, ROUND_B)], [last]);
   await step("발행인이 발행된 몫 9만 8천 USDC 인출", async () => [await withdraw(BigInt(NEW_HOLDERS) * PRICE)], [issuer]);
 
+  scene = "9 동시 교환";
+  const X = load(path.join(runs, first, "X.json")), poor = H[1];
+  const pay = (from, to, amount) => createTransferCheckedInstruction(ata(from), usdc, ata(to), from, amount, 6);
+  const unitsOf = async (w) => BigInt((await retry(() => program.account.investor.fetch(investorPda(w)))).units.toString());
+  {
+    const label = "A가 D에게 10단위를 넘기고 D가 1만 USDC를 치름 (한 거래)";
+    const fresh = !prog[label]?.done;
+    const a0 = fresh ? await usdcOf(A.publicKey) : 0n, d0 = fresh ? await unitsOf(D.publicKey) : 0n;
+    await step(label, async () => [await transfer(A.publicKey, D.publicKey, 10n), pay(D.publicKey, A.publicKey, 10n * PRICE)], [A, D]);
+    if (fresh && ((await usdcOf(A.publicKey)) - a0 !== 10n * PRICE || (await unitsOf(D.publicKey)) - d0 !== 10n)) throw new Error("교환 뒤 잔고가 맞지 않음");
+  }
+  {
+    const label = "미승인 지갑이 대금을 먼저 보내고 토큰을 받으려는 시도 (대금까지 무효)";
+    const fresh = !prog[label]?.done;
+    const x0 = fresh ? await usdcOf(X.publicKey) : 0n;
+    await step(label, async () => [pay(X.publicKey, A.publicKey, PRICE), await transfer(A.publicKey, X.publicKey, 1n)], [A, X], "AccountNotInitialized");
+    if (fresh && (await usdcOf(X.publicKey)) !== x0) throw new Error("무효가 된 거래에서 대금이 빠져나감");
+  }
+  {
+    const label = "대금이 모자란 매수자에게 토큰을 먼저 넘기려는 시도 (토큰 이전까지 무효)";
+    const fresh = !prog[label]?.done;
+    const u0 = fresh ? await unitsOf(poor.publicKey) : 0n;
+    await step(label, async () => [await transfer(A.publicKey, poor.publicKey, 10n), pay(poor.publicKey, A.publicKey, 10n * PRICE)], [A, poor], "insufficient");
+    if (fresh && (await unitsOf(poor.publicKey)) !== u0) throw new Error("무효가 된 거래에서 토큰이 넘어감");
+  }
+
   const c = await cfg();
   if (c.issuedUnits.toString() !== "498" || c.capUnits.toString() !== "498" || c.holderCount !== 100) throw new Error(`끝 상태가 예상과 다름: ${c.issuedUnits}/${c.capUnits}, ${c.holderCount}명`);
-  const base = latest.log.filter((l) => !/^[78] /.test(l.scene) && l.label !== "자격 확인 기관 수수료 충전");
+  const base = latest.log.filter((l) => !/^[789] /.test(l.scene) && l.label !== "자격 확인 기관 수수료 충전");
   const all = [...base, ...log];
   const stamp = new Date().toISOString().replace(/[:.]/g, "-").slice(0, 19);
   const link = (sig) => `https://explorer.solana.com/tx/${sig}?cluster=devnet`;
   const out = [
     `# devnet 추가 실행 기록 ${stamp}`, "",
     `- 프로그램: \`${PID.toBase58()}\``,
-    `- 첫 실행(장면 1~6) 뒤에 같은 주소에서 장면 7과 8을 이어서 돌렸습니다`,
+    `- 첫 실행(장면 1~6) 뒤에 같은 주소에서 장면 7, 8, 9를 이어서 돌렸습니다`,
     `- 실행 뒤 상태: 발행 ${c.issuedUnits} / 한도 ${c.capUnits} 단위, 보유자 ${c.holderCount}명 / 상한 ${c.maxHolders}명, 회차 ${c.currentRound}, 자산 ${c.assetCount}`, "",
     "| 장면 | 거래 | 결과 | 링크 |", "|---|---|---|---|",
     ...log.map((l) => `| ${l.scene} | ${l.label} | ${l.result} | [${l.sig.slice(0, 8)}](${link(l.sig)}) |`), "",

@@ -339,12 +339,6 @@
       "sig": "5kX9FDL2eNPSt1cJnJFxFeFNJgzbR6X6ssWQHsMaoyA1uLbTjYa1Cx8e4wmZabcwK1Z3yqrvF7Wxe5LsApR8fxWU"
     },
     {
-      "scene": "준비",
-      "label": "자격 확인 기관 수수료 충전",
-      "result": "성공",
-      "sig": "iFhd4o1UwtgruRMVbcvbBeQKQVPW3Jg9nEqxA2u8nWj2HqkgcksdVUzpRCEAomT2TZ1SVZLzxbaF71qDYXPYS8z"
-    },
-    {
       "scene": "7 자산 추가 편입",
       "label": "3호 자산 등록: 선대 설비 리스 (고정 수익)",
       "result": "성공",
@@ -2532,6 +2526,24 @@
       "label": "발행인이 발행된 몫 9만 8천 USDC 인출",
       "result": "성공",
       "sig": "4tCJ3JwsAvfZqxZtWCihLEEHKSCdNUzH7cQpQLg3etyBbvL92Wqvo4QyWnxGNfvsNwcGZAYKU31Kh3MqChrg6k3i"
+    },
+    {
+      "scene": "9 동시 교환",
+      "label": "A가 D에게 10단위를 넘기고 D가 1만 USDC를 치름 (한 거래)",
+      "result": "성공",
+      "sig": "nBN3w9M2thPJDAwECd2gTb6pswSrRP1PChxZ3TCQPTHUQ5v29kMCN4aeb7oyF6xfZtK9WcYtNP2HZhJ4dNGJh6H"
+    },
+    {
+      "scene": "9 동시 교환",
+      "label": "미승인 지갑이 대금을 먼저 보내고 토큰을 받으려는 시도 (대금까지 무효)",
+      "result": "거절 (AccountNotInitialized)",
+      "sig": "49DZydw9WnqewapE1fnCXZCeaQCN5KkoauY6T3Pic11WYmu914wvH1xyrw8fWEBm75oLdAo5aL2M9DUnQALvmWEr"
+    },
+    {
+      "scene": "9 동시 교환",
+      "label": "대금이 모자란 매수자에게 토큰을 먼저 넘기려는 시도 (토큰 이전까지 무효)",
+      "result": "거절 (insufficient)",
+      "sig": "3pivaEyBYfy98ZtwnTie47RiY5Ve3CNiY921ZahKMGCAb4Neu72qmsYZorJh1upkcfS7ca5PfagkWH2WFwteN725"
     }
   ],
   "got": {

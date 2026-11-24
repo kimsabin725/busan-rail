@@ -10,7 +10,7 @@ The structure follows the premises of Korea's Financial Services Commission inte
 
 - Anchor program `programs/rail`: 15 instructions, 16 LiteSVM tests.
 - Three independent reviews. The first found one high and four medium issues, the second one medium issue; all were fixed. The third found nothing above low; the two low findings are listed as known limits in `docs/DESIGN.md`.
-- Deployed on devnet: `G3QJ3KmrbY97mgg8t7SGwSYYz9MAQ9L7ARwMxBuh5tzk`. Eight scenes were run as 373 real transactions, 23 of which are rejections recorded on chain. Scene 8 fills the 100-holder limit with 98 test wallets and accounts for 301 of them. Links are in `notes/devnet-run-*.md`.
+- Deployed on devnet: `G3QJ3KmrbY97mgg8t7SGwSYYz9MAQ9L7ARwMxBuh5tzk`. Nine scenes were run as 375 real transactions, 25 of which are rejections recorded on chain. Scene 8 fills the 100-holder limit with 98 test wallets and accounts for 301 of them. Links are in `notes/devnet-run-*.md`.
 - One static page, `app/index.html`, shows the run and reads the live state from devnet.
 
 ## What the program enforces
