@@ -93,13 +93,13 @@ code { font:11pt ui-monospace, Menlo, monospace; word-break:break-all; }
   <div class="k">참여하는 곳이 얻는 것 · 펀드 300억 원 기준, 회사는 예시</div>
   <h2>부산, 국내 금융사, 솔라나가 각자 얻는 것이 있습니다</h2>
   <div class="row c3" style="margin-bottom:5mm">
-    <div class="box num"><b>90억 원</b><span>부산 설비로 들어오는 해외 자금 (펀드의 30% 가정)</span></div>
+    <div class="box num"><b>90억 원</b><span>부산 설비로 들어오는 해외 자금 (펀드의 후순위 30% 가정)</span></div>
     <div class="box num"><b>680만 달러</b><span>솔라나에서 발행되는 토큰. 이 돈이 부산 설비 펀드로 들어갑니다</span></div>
     <div class="box num"><b>연 3억 원</b><span>국내 운용·판매·수탁이 나누는 펀드 보수 (비용 포함 연 1% 가정)</span></div>
   </div>
   <table style="font-size:12pt">
     <tr><td class="k2">부산</td><td>해외 자금이 부산의 선박과 항만 설비로 들어옵니다</td></tr>
-    <tr><td class="k2">국내 판매 (예: DB증권)</td><td>설비를 먼저 사 줄 곳이 생겨 부산 사업을 상품으로 낼 수 있습니다</td></tr>
+    <tr><td class="k2">국내 판매 (예: DB증권)</td><td>설비를 먼저 사 줄 곳이 생기고, 해외 자금이 후순위로 받쳐 주는 선순위 펀드를 국내에 팝니다</td></tr>
     <tr><td class="k2">설비 실적 보고 (예: 마리나체인)</td><td>선박의 운항 데이터가 분배액을 정합니다. 시범에서는 한국 선사 선박 120척의 공개 자료로 계산했습니다</td></tr>
     <tr><td class="k2">솔라나</td><td>한국 금융사의 토큰 발행이 채권에서 실물자산으로 넓어집니다</td></tr>
   </table>
@@ -151,15 +151,15 @@ code { font:11pt ui-monospace, Menlo, monospace; word-break:break-all; }
 
 <section class="s">
   <div class="k">숫자</div>
-  <h2>한 대로는 손실이고, 300억 원이면 연 1.2~7.5%입니다</h2>
+  <h2>해외 몫을 후순위로 두면 중간 가정에서 연 5.9%입니다</h2>
   <table>
-    <tr><th>펀드 규모</th><th class="n">보수적 가정</th><th class="n">중간 가정</th><th class="n">낙관적 가정</th></tr>
-    <tr><td>20억 원 (설비 한 대)</td><td class="n">손실</td><td class="n">손실</td><td class="n">손실</td></tr>
-    <tr><td>50억 원</td><td class="n">손실</td><td class="n">손실</td><td class="n">4.7%</td></tr>
-    <tr class="hl"><td>300억 원 (목표)</td><td class="n">1.2%</td><td class="n">3.9%</td><td class="n">7.5%</td></tr>
+    <tr><th>펀드 300억 원에서 해외 몫 90억 원을</th><th class="n">보수적 가정</th><th class="n">중간 가정</th><th class="n">낙관적 가정</th></tr>
+    <tr><td>국내 투자자와 같은 순위로 둘 때</td><td class="n">1.2%</td><td class="n">3.9%</td><td class="n">7.5%</td></tr>
+    <tr class="hl"><td>후순위로 둘 때 (이 설계)</td><td class="n">1.6%</td><td class="n">5.9%</td><td class="n">14.5%</td></tr>
+    <tr><td>후순위이고 자산의 3%가 손실 날 때</td><td class="n">−1.3%</td><td class="n">3.5%</td><td class="n">12.7%</td></tr>
   </table>
-  <p class="sub" style="margin-top:5mm">해외 펀드 투자액 대비 연 수익률입니다. 리스료는 원금과 이자를 6년간 나눠 받는 것으로 계산했습니다. 중간 가정은 리스 금리 7%, 펀드 보수 1%, 해외 펀드 유지비 연 6,625만 원, 해외 펀드 지분 30%, 세금 15%입니다. 모두 가정이고, 토큰화 플랫폼·법률·환전 비용은 넣지 않았습니다.</p>
-  <p style="margin-top:5mm">해외 펀드에는 해마다 고정 비용이 듭니다. 그래서 규모가 커야 하고, 프로그램에 자산을 더 담을 때마다 한도를 올리는 기능을 둔 이유도 그것입니다.</p>
+  <p class="sub" style="margin-top:5mm">해외 펀드 투자액 대비 연 수익률입니다. 중간 가정은 리스 금리 7%, 선순위 수익 5%, 펀드 보수 1%, 해외 펀드 유지비 연 6,625만 원, 세금 15%입니다. 모두 가정이고, 토큰화 플랫폼·법률·환전 비용은 넣지 않았습니다. 설비 한 대(20억 원) 규모에서는 손실입니다.</p>
+  <p style="margin-top:5mm">국내 투자자는 정해진 수익을 먼저 받고, 해외 투자자는 손실을 먼저 지는 대신 남는 수익을 가져갑니다. 국내에는 더 안전한 선순위를, 해외에는 수익률이 높은 후순위를 파는 구조입니다. 견줄 숫자로 토큰화 달러 국채는 연 3%대입니다.</p>
   <div class="foot"><span>계산은 저장소의 docs/03-경제성.md</span><span>9 / 10</span></div>
 </section>
 
