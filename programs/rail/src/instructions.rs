@@ -606,7 +606,7 @@ pub struct RepayPledge<'info> {
     pub usdc_mint: Account<'info, Mint>,
     #[account(mut, token::mint = usdc_mint, token::authority = owner)]
     pub owner_usdc: Account<'info, TokenAccount>,
-    #[account(mut, token::mint = usdc_mint, constraint = lender_usdc.owner == pledge.lender @ ErrorCode::NotLender, constraint = lender_usdc.key() == get_associated_token_address(&pledge.lender, &usdc_mint.key()) @ ErrorCode::NotLender)]
+    #[account(mut, token::mint = usdc_mint, constraint = lender_usdc.key() == get_associated_token_address(&pledge.lender, &usdc_mint.key()) @ ErrorCode::NotLender)]
     pub lender_usdc: Account<'info, TokenAccount>,
     pub token_program: Program<'info, Token>,
 }

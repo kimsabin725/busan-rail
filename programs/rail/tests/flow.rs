@@ -1086,3 +1086,22 @@ fn a_pledge_carries_its_loan_and_repayment() {
     e.transfer_units(&a, &b, 200).unwrap();
     expect_err(e.repay(&a, &b.pubkey()), "AccountNotInitialized");
 }
+
+#[test]
+fn a_lender_cannot_block_repayment_by_handing_its_usdc_account_away() {
+    let mut e = Env::new();
+    let a = e.investor(301 * PRICE, SG);
+    let b = e.investor(500 * PRICE, HK);
+    e.funded_round(&[(&a, 300), (&b, 400)]);
+    let due = e.now() + 1_000;
+    e.pledge_for(&a, &b, 100, due, 50 * PRICE, 51 * PRICE).unwrap();
+    let other = Env::funded(&mut e.svm);
+    let b_usdc = ata(&b.pubkey(), &e.usdc, &spl::ID);
+    let hand = spl::instruction::set_authority(&spl::ID, &b_usdc, Some(&other.pubkey()), spl::instruction::AuthorityType::AccountOwner, &b.pubkey(), &[]).unwrap();
+    e.send(&[hand], &[&b]).unwrap();
+    e.repay(&a, &b.pubkey()).unwrap();
+    assert_eq!(e.token_amount(&b_usdc), 101 * PRICE);
+    e.warp_secs(1_001);
+    expect_err(e.foreclose(&b, &a.pubkey()), "AccountNotInitialized");
+    e.transfer_units(&a, &b, 200).unwrap();
+}
