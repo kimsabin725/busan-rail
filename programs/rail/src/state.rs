@@ -105,6 +105,17 @@ pub struct Pledge {
     pub bump: u8,
 }
 
+/// Open pledges in which this wallet is the lender. While it is above zero the
+/// wallet must keep one unit it can't move, so a foreclosure never needs a new
+/// holder slot.
+#[account]
+#[derive(InitSpace)]
+pub struct Lending {
+    pub lender: Pubkey,
+    pub open: u32,
+    pub bump: u8,
+}
+
 #[account]
 #[derive(InitSpace)]
 pub struct DistributionRecord {

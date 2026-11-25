@@ -328,6 +328,7 @@ impl Env {
                 from_shares: ata(from, &self.shares, &t22::ID),
                 to_shares: ata(to, &self.shares, &t22::ID),
                 from_pledge: self.pledge_pda(from),
+                from_lending: self.lending_pda(from),
                 token_2022_program: t22::ID,
             }
             .to_account_metas(None),
@@ -336,6 +337,10 @@ impl Env {
 
     fn pledge_pda(&self, w: &Pubkey) -> Pubkey {
         pda(&[PLEDGE_SEED, w.as_ref()], &self.pid)
+    }
+
+    fn lending_pda(&self, w: &Pubkey) -> Pubkey {
+        pda(&[LENDING_SEED, w.as_ref()], &self.pid)
     }
 
     fn repay(&mut self, owner: &Keypair, lender: &Pubkey) -> Result<(), String> {
@@ -349,6 +354,7 @@ impl Env {
                 usdc_mint: self.usdc,
                 owner_usdc: ata(&owner.pubkey(), &self.usdc, &spl::ID),
                 lender_usdc: ata(lender, &self.usdc, &spl::ID),
+                lending: self.lending_pda(&self.pledge_lender(&owner.pubkey())),
                 token_program: spl::ID,
             }
             .to_account_metas(None),
@@ -371,6 +377,9 @@ impl Env {
                 lender: lender.pubkey(),
                 lender_investor: self.investor_pda(&lender.pubkey()),
                 pledge: self.pledge_pda(&owner.pubkey()),
+                lending: self.lending_pda(&lender.pubkey()),
+                lender_pledge: self.pledge_pda(&lender.pubkey()),
+                owner_lending: self.lending_pda(&owner.pubkey()),
                 share_mint: self.shares,
                 owner_shares: ata(&owner.pubkey(), &self.shares, &t22::ID),
                 usdc_mint: self.usdc,
@@ -393,7 +402,7 @@ impl Env {
         let ix = Instruction::new_with_bytes(
             self.pid,
             &rail::instruction::ReleasePledge {}.data(),
-            rail::accounts::ReleasePledge { caller: lender.pubkey(), pledge: self.pledge_pda(owner), owner: *owner }.to_account_metas(None),
+            rail::accounts::ReleasePledge { caller: lender.pubkey(), pledge: self.pledge_pda(owner), owner: *owner, lending: self.lending_pda(&self.pledge_lender(owner)) }.to_account_metas(None),
         );
         self.send(&[ix], &[lender])
     }
@@ -412,6 +421,7 @@ impl Env {
                 share_mint: self.shares,
                 from_shares: ata(owner, &self.shares, &t22::ID),
                 to_shares: ata(&lender.pubkey(), &self.shares, &t22::ID),
+                lending: self.lending_pda(&self.pledge_lender(owner)),
                 token_2022_program: t22::ID,
             }
             .to_account_metas(None),
@@ -519,6 +529,14 @@ impl Env {
             rail::accounts::WithdrawProceeds { issuer: issuer.pubkey(), config: self.config, usdc_mint: self.usdc, usdc_vault: pda(&[USDC_VAULT_SEED], &self.pid), to, token_program: spl::ID }.to_account_metas(None),
         );
         self.send(&[ix], &[&issuer])
+    }
+
+    fn pledge_lender(&self, owner: &Pubkey) -> Pubkey {
+        self.svm.get_account(&self.pledge_pda(owner)).map(|a| Pledge::try_deserialize(&mut &a.data[..]).unwrap().lender).unwrap_or_default()
+    }
+
+    fn open_loans(&self, lender: &Pubkey) -> u32 {
+        self.svm.get_account(&self.lending_pda(lender)).map(|a| Lending::try_deserialize(&mut &a.data[..]).unwrap().open).unwrap_or(0)
     }
 
     fn token_amount(&self, acct: &Pubkey) -> u64 {
@@ -1054,6 +1072,7 @@ fn pledged_units_stay_put_until_released_or_foreclosed() {
             usdc_mint: e.usdc,
             owner_usdc: ata(&c.pubkey(), &e.usdc, &spl::ID),
             lender_usdc: side.pubkey(),
+            lending: e.lending_pda(&b.pubkey()),
             token_program: spl::ID,
         }
         .to_account_metas(None),
@@ -1104,4 +1123,86 @@ fn a_lender_cannot_block_repayment_by_handing_its_usdc_account_away() {
     e.warp_secs(1_001);
     expect_err(e.foreclose(&b, &a.pubkey()), "AccountNotInitialized");
     e.transfer_units(&a, &b, 200).unwrap();
+}
+
+#[test]
+fn a_lender_keeps_one_unit_so_foreclosure_needs_no_new_slot() {
+    let mut e = Env::new();
+    let a = e.investor(301 * PRICE, SG);
+    let b = e.investor(500 * PRICE, HK);
+    let c = e.investor(0, SG);
+    let d = e.investor(0, SG);
+    e.funded_round(&[(&a, 300), (&b, 400)]);
+    let due = e.now() + 100;
+    e.pledge_for(&a, &b, 100, due, 50 * PRICE, 51 * PRICE).unwrap();
+    assert_eq!(e.open_loans(&b.pubkey()), 1);
+    expect_err(e.transfer_units(&b, &c, 400), "LenderKeepsOne");
+    e.transfer_units(&b, &c, 399).unwrap();
+    expect_err(e.transfer_units(&a, &d, 1), "TooManyHolders");
+    e.warp_secs(101);
+    e.foreclose(&b, &a.pubkey()).unwrap();
+    assert_eq!(e.open_loans(&b.pubkey()), 0);
+    e.transfer_units(&b, &c, 101).unwrap();
+}
+
+#[test]
+fn a_lender_cannot_pledge_or_lend_its_last_unit() {
+    let mut e = Env::new();
+    let a = e.investor(400 * PRICE, SG);
+    let b = e.investor(500 * PRICE, HK);
+    let c = e.investor(0, SG);
+    e.funded_round(&[(&a, 300), (&b, 400)]);
+    let due = e.now() + 100;
+    e.pledge_for(&a, &b, 100, due, 50 * PRICE, 51 * PRICE).unwrap();
+    expect_err(e.pledge_for(&b, &a, 400, due, 10 * PRICE, 10 * PRICE), "LenderKeepsOne");
+    e.repay(&a, &b.pubkey()).unwrap();
+    assert_eq!(e.open_loans(&b.pubkey()), 0);
+    e.transfer_units(&b, &c, 100).unwrap();
+    e.pledge_for(&b, &a, 300, due, 10 * PRICE, 10 * PRICE).unwrap();
+    expect_err(e.pledge_for(&c, &b, 50, due, PRICE, PRICE), "LenderKeepsOne");
+    e.release(&a, &b.pubkey()).unwrap();
+    assert_eq!(e.open_loans(&a.pubkey()), 0);
+}
+
+#[test]
+fn a_revoked_wallet_cannot_borrow_against_its_units() {
+    let mut e = Env::new();
+    let a = e.investor(301 * PRICE, SG);
+    let b = e.investor(500 * PRICE, HK);
+    e.funded_round(&[(&a, 300), (&b, 400)]);
+    e.revoke(&a.pubkey());
+    let due = e.now() + 100;
+    expect_err(e.pledge_for(&a, &b, 100, due, 50 * PRICE, 51 * PRICE), "NotEligible");
+}
+
+#[test]
+fn repayment_goes_through_after_the_lender_closes_its_usdc_account() {
+    let mut e = Env::new();
+    let a = e.investor(301 * PRICE, SG);
+    let b = e.investor(500 * PRICE, HK);
+    e.funded_round(&[(&a, 300), (&b, 400)]);
+    let due = e.now() + 1_000;
+    e.pledge_for(&a, &b, 100, due, 100 * PRICE, 101 * PRICE).unwrap();
+    let b_usdc = ata(&b.pubkey(), &e.usdc, &spl::ID);
+    let close = spl::instruction::close_account(&spl::ID, &b_usdc, &b.pubkey(), &b.pubkey(), &[]).unwrap();
+    e.send(&[close], &[&b]).unwrap();
+    expect_err(e.repay(&a, &b.pubkey()), "AccountNotInitialized");
+    let mk = anchor_spl::associated_token::spl_associated_token_account::instruction::create_associated_token_account_idempotent(&a.pubkey(), &b.pubkey(), &e.usdc, &spl::ID);
+    let pay = Instruction::new_with_bytes(
+        e.pid,
+        &rail::instruction::RepayPledge {}.data(),
+        rail::accounts::RepayPledge {
+            owner: a.pubkey(),
+            config: e.config,
+            pledge: e.pledge_pda(&a.pubkey()),
+            usdc_mint: e.usdc,
+            owner_usdc: ata(&a.pubkey(), &e.usdc, &spl::ID),
+            lender_usdc: b_usdc,
+            lending: e.lending_pda(&b.pubkey()),
+            token_program: spl::ID,
+        }
+        .to_account_metas(None),
+    );
+    e.send(&[mk, pay], &[&a]).unwrap();
+    assert_eq!(e.token_amount(&b_usdc), 101 * PRICE);
 }

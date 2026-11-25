@@ -55,6 +55,7 @@ const subPda = (r, w) => pda(Buffer.from("sub"), u32(r), w.toBuffer());
 const assetPda = (id) => pda(Buffer.from("asset"), u32(id));
 const reportPda = (id, p) => pda(Buffer.from("report"), u32(id), u32(p));
 const pledgePda = (w) => pda(Buffer.from("pledge"), w.toBuffer());
+const lendingPda = (w) => pda(Buffer.from("lending"), w.toBuffer());
 const recordPda = (id, p) => pda(Buffer.from("dist"), u32(id), u32(p));
 
 const latestFile = path.join(ROOT, "notes", "devnet-run-latest.json");
@@ -133,7 +134,7 @@ const close = (caller, round) => program.methods.closeOffering().accountsPartial
 const attest = (cap) => program.methods.attestHoldings(bn(cap)).accountsPartial({ custodian: custodian.publicKey, config }).instruction();
 const claim = (k, round) => program.methods.claimUnits().accountsPartial({ owner: k.publicKey, config, investor: investorPda(k.publicKey), offering: offeringPda(round), subscription: subPda(round, k.publicKey), shareMint, ownerShares: shareAta(k.publicKey), token2022Program: TOKEN_2022_PROGRAM_ID }).instruction();
 const withdraw = (amount) => program.methods.withdrawProceeds(bn(amount)).accountsPartial({ issuer: issuer.publicKey, config, usdcMint: usdc, usdcVault, to: ata(issuer.publicKey), tokenProgram: TOKEN_PROGRAM_ID }).instruction();
-const transfer = (from, to, units) => program.methods.transferUnits(bn(units)).accountsPartial({ owner: from, config, fromInvestor: investorPda(from), toOwner: to, toInvestor: investorPda(to), shareMint, fromShares: shareAta(from), toShares: shareAta(to), fromPledge: pledgePda(from), token2022Program: TOKEN_2022_PROGRAM_ID }).instruction();
+const transfer = (from, to, units) => program.methods.transferUnits(bn(units)).accountsPartial({ owner: from, config, fromInvestor: investorPda(from), toOwner: to, toInvestor: investorPda(to), shareMint, fromShares: shareAta(from), toShares: shareAta(to), fromPledge: pledgePda(from), fromLending: lendingPda(from), token2022Program: TOKEN_2022_PROGRAM_ID }).instruction();
 const deposit = (id, period, amount, withReport = false) => program.methods.depositDistribution(id, period, bn(amount)).accountsPartial({ issuer: issuer.publicKey, config, asset: assetPda(id), report: withReport ? reportPda(id, period) : null, record: recordPda(id, period), usdcMint: usdc, issuerUsdc: ata(issuer.publicKey), distVault, tokenProgram: TOKEN_PROGRAM_ID, systemProgram: SystemProgram.programId }).instruction();
 const claimDist = (k) => program.methods.claimDistribution().accountsPartial({ owner: k.publicKey, config, investor: investorPda(k.publicKey), usdcMint: usdc, ownerUsdc: ata(k.publicKey), distVault, tokenProgram: TOKEN_PROGRAM_ID }).instruction();
 
@@ -257,10 +258,10 @@ async function main() {
   }
 
   scene = "11 담보";
-  const pledge = async (owner, lender, units, secs, lent, repay) => program.methods.pledgeUnits(bn(units), bn((await chainNow()) + secs), bn(lent), bn(repay)).accountsPartial({ owner, config, investor: investorPda(owner), lender, lenderInvestor: investorPda(lender), pledge: pledgePda(owner), shareMint, ownerShares: shareAta(owner), usdcMint: usdc, lenderUsdc: ata(lender), ownerUsdc: ata(owner), tokenProgram: TOKEN_PROGRAM_ID, token2022Program: TOKEN_2022_PROGRAM_ID, systemProgram: SystemProgram.programId }).instruction();
-  const repayIx = (owner, lender) => program.methods.repayPledge().accountsPartial({ owner, config, pledge: pledgePda(owner), usdcMint: usdc, ownerUsdc: ata(owner), lenderUsdc: ata(lender), tokenProgram: TOKEN_PROGRAM_ID }).instruction();
-  const release = (caller, owner) => program.methods.releasePledge().accountsPartial({ caller, pledge: pledgePda(owner), owner }).instruction();
-  const foreclose = (lender, owner) => program.methods.foreclosePledge().accountsPartial({ lender, config, pledge: pledgePda(owner), owner, fromInvestor: investorPda(owner), toInvestor: investorPda(lender), shareMint, fromShares: shareAta(owner), toShares: shareAta(lender), token2022Program: TOKEN_2022_PROGRAM_ID }).instruction();
+  const pledge = async (owner, lender, units, secs, lent, repay) => program.methods.pledgeUnits(bn(units), bn((await chainNow()) + secs), bn(lent), bn(repay)).accountsPartial({ owner, config, investor: investorPda(owner), lender, lenderInvestor: investorPda(lender), pledge: pledgePda(owner), lending: lendingPda(lender), lenderPledge: pledgePda(lender), ownerLending: lendingPda(owner), shareMint, ownerShares: shareAta(owner), usdcMint: usdc, lenderUsdc: ata(lender), ownerUsdc: ata(owner), tokenProgram: TOKEN_PROGRAM_ID, token2022Program: TOKEN_2022_PROGRAM_ID, systemProgram: SystemProgram.programId }).instruction();
+  const repayIx = (owner, lender) => program.methods.repayPledge().accountsPartial({ owner, config, pledge: pledgePda(owner), usdcMint: usdc, ownerUsdc: ata(owner), lenderUsdc: ata(lender), lending: lendingPda(lender), tokenProgram: TOKEN_PROGRAM_ID }).instruction();
+  const release = (caller, owner) => program.methods.releasePledge().accountsPartial({ caller, pledge: pledgePda(owner), owner, lending: lendingPda(caller) }).instruction();
+  const foreclose = (lender, owner) => program.methods.foreclosePledge().accountsPartial({ lender, config, pledge: pledgePda(owner), owner, fromInvestor: investorPda(owner), toInvestor: investorPda(lender), shareMint, fromShares: shareAta(owner), toShares: shareAta(lender), lending: lendingPda(lender), token2022Program: TOKEN_2022_PROGRAM_ID }).instruction();
   await step("1인 상한이 꽉 찬 B가 대주로 80단위를 담보로 받으려는 시도", async () => [await pledge(A.publicKey, B.publicKey, 80n, 3600, 50n * PRICE, 50_500n * USDC)], [A, B], "HolderLimitExceeded");
   {
     const label = "A가 80단위를 담보로 잡히고 D에게서 3만 USDC를 빌림 (갚을 돈 3만 300 USDC)";
@@ -287,7 +288,7 @@ async function main() {
     const label = "A가 3만 300 USDC를 갚고 담보가 풀림";
     const fresh = !prog[label]?.done;
     const b0 = fresh ? await usdcOf(D.publicKey) : 0n;
-    await step(label, async () => [await repayIx(A.publicKey, D.publicKey)], [A]);
+    await step(label, async () => [createAssociatedTokenAccountIdempotentInstruction(A.publicKey, ata(D.publicKey), D.publicKey, usdc), await repayIx(A.publicKey, D.publicKey)], [A]);
     if (fresh && (await usdcOf(D.publicKey)) - b0 !== 30_300n * USDC) throw new Error("갚은 돈이 맞지 않음");
   }
   await step("D가 20단위를 담보로 잡히고 A에게서 1만 USDC를 빌림 (기한 40초)", async () => [await pledge(D.publicKey, A.publicKey, 20n, 40, 10n * PRICE, 10_100n * USDC)], [D, A]);

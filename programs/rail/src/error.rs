@@ -78,4 +78,6 @@ pub enum ErrorCode {
     PledgeNotDue,
     #[msg("The lender must already hold units")]
     LenderMustHold,
+    #[msg("A wallet with open loans must keep one unit")]
+    LenderKeepsOne,
 }

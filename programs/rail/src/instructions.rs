@@ -78,6 +78,17 @@ fn pledged_units(pledge: &AccountInfo) -> Result<u64> {
     Ok(Pledge::try_deserialize(&mut &pledge.try_borrow_data()?[..])?.units)
 }
 
+fn open_loans(lending: &AccountInfo) -> Result<u64> {
+    if lending.owner != &crate::ID || lending.data_is_empty() {
+        return Ok(0);
+    }
+    Ok(Lending::try_deserialize(&mut &lending.try_borrow_data()?[..])?.open as u64)
+}
+
+fn close_loan(lending: &mut Lending) {
+    lending.open = lending.open.saturating_sub(1);
+}
+
 fn move_units(cfg: &mut Config, from: &mut Investor, to: &mut Investor, units: u64, locked: u64) -> Result<()> {
     require!(from.units >= units, ErrorCode::InsufficientUnits);
     require!(from.units - units >= locked, ErrorCode::UnitsPledged);
@@ -485,13 +496,19 @@ pub struct TransferUnits<'info> {
     /// CHECK: address fixed by seeds; empty when the sender has no pledge.
     #[account(seeds = [PLEDGE_SEED, owner.key().as_ref()], bump)]
     pub from_pledge: UncheckedAccount<'info>,
+    /// CHECK: address fixed by seeds; empty when the sender has never lent.
+    #[account(seeds = [LENDING_SEED, owner.key().as_ref()], bump)]
+    pub from_lending: UncheckedAccount<'info>,
     pub token_2022_program: Program<'info, Token2022>,
 }
 
 pub fn handle_transfer_units(ctx: Context<TransferUnits>, units: u64) -> Result<()> {
     require!(units > 0, ErrorCode::BadAmount);
-    let locked = pledged_units(&ctx.accounts.from_pledge)?;
-    move_units(&mut ctx.accounts.config, &mut ctx.accounts.from_investor, &mut ctx.accounts.to_investor, units, locked)?;
+    let pledged = pledged_units(&ctx.accounts.from_pledge)?;
+    let keep = if open_loans(&ctx.accounts.from_lending)? > 0 { 1 } else { 0 };
+    let from = &ctx.accounts.from_investor;
+    require!(keep == 0 || from.units < units || from.units - units >= pledged + keep, ErrorCode::LenderKeepsOne);
+    move_units(&mut ctx.accounts.config, &mut ctx.accounts.from_investor, &mut ctx.accounts.to_investor, units, pledged)?;
     let a = &ctx.accounts;
     let mint = a.share_mint.to_account_info();
     let (from_ai, to_ai) = (a.from_shares.to_account_info(), a.to_shares.to_account_info());
@@ -517,7 +534,7 @@ pub struct PledgeUnits<'info> {
     pub owner: Signer<'info>,
     #[account(seeds = [CONFIG_SEED], bump = config.bump)]
     pub config: Account<'info, Config>,
-    #[account(seeds = [INVESTOR_SEED, owner.key().as_ref()], bump = investor.bump)]
+    #[account(seeds = [INVESTOR_SEED, owner.key().as_ref()], bump = investor.bump, constraint = investor.eligible @ ErrorCode::NotEligible)]
     pub investor: Account<'info, Investor>,
     #[account(constraint = lender.key() != owner.key() @ ErrorCode::SameAccount)]
     pub lender: Signer<'info>,
@@ -525,6 +542,14 @@ pub struct PledgeUnits<'info> {
     pub lender_investor: Account<'info, Investor>,
     #[account(init, payer = owner, space = 8 + Pledge::INIT_SPACE, seeds = [PLEDGE_SEED, owner.key().as_ref()], bump)]
     pub pledge: Account<'info, Pledge>,
+    #[account(init_if_needed, payer = owner, space = 8 + Lending::INIT_SPACE, seeds = [LENDING_SEED, lender.key().as_ref()], bump)]
+    pub lending: Account<'info, Lending>,
+    /// CHECK: address fixed by seeds; empty when the lender has no pledge of its own.
+    #[account(seeds = [PLEDGE_SEED, lender.key().as_ref()], bump)]
+    pub lender_pledge: UncheckedAccount<'info>,
+    /// CHECK: address fixed by seeds; empty when the borrower has never lent.
+    #[account(seeds = [LENDING_SEED, owner.key().as_ref()], bump)]
+    pub owner_lending: UncheckedAccount<'info>,
     #[account(address = config.share_mint @ ErrorCode::ConfigMismatch, mint::token_program = token_2022_program)]
     pub share_mint: InterfaceAccount<'info, MintIf>,
     #[account(mut, associated_token::mint = share_mint, associated_token::authority = owner, associated_token::token_program = token_2022_program)]
@@ -543,6 +568,12 @@ pub struct PledgeUnits<'info> {
 pub fn handle_pledge_units(ctx: Context<PledgeUnits>, units: u64, due: i64, lent: u64, repay: u64) -> Result<()> {
     require!(units > 0 && lent > 0 && repay >= lent, ErrorCode::BadAmount);
     require!(ctx.accounts.investor.units >= units, ErrorCode::InsufficientUnits);
+    // Anyone with open loans keeps one unit outside every pledge, so taking
+    // a pledge never leaves a lender with zero units.
+    if open_loans(&ctx.accounts.owner_lending)? > 0 {
+        require!(ctx.accounts.investor.units > units, ErrorCode::LenderKeepsOne);
+    }
+    require!(ctx.accounts.lender_investor.units > pledged_units(&ctx.accounts.lender_pledge)?, ErrorCode::LenderKeepsOne);
     let now = Clock::get()?.unix_timestamp;
     require!(due > now, ErrorCode::BadDeadline);
     require!(due <= now + MAX_PLEDGE_SECS, ErrorCode::DeadlineTooFar);
@@ -557,6 +588,10 @@ pub fn handle_pledge_units(ctx: Context<PledgeUnits>, units: u64, due: i64, lent
     p.lent = lent;
     p.repay = repay;
     p.bump = ctx.bumps.pledge;
+    let l = &mut ctx.accounts.lending;
+    l.lender = lender;
+    l.open = l.open.checked_add(1).ok_or(error!(ErrorCode::Overflow))?;
+    l.bump = ctx.bumps.lending;
     let a = &ctx.accounts;
     let (acct, mint) = (a.owner_shares.to_account_info(), a.share_mint.to_account_info());
     thaw(&a.token_2022_program, acct.clone(), mint.clone(), &a.config)?;
@@ -585,11 +620,14 @@ pub struct ReleasePledge<'info> {
     /// CHECK: the pledgor's wallet; receives the rent back.
     #[account(mut)]
     pub owner: UncheckedAccount<'info>,
+    #[account(mut, seeds = [LENDING_SEED, pledge.lender.as_ref()], bump = lending.bump)]
+    pub lending: Account<'info, Lending>,
 }
 
 pub fn handle_release_pledge(ctx: Context<ReleasePledge>) -> Result<()> {
+    require_keys_eq!(ctx.accounts.caller.key(), ctx.accounts.pledge.lender, ErrorCode::NotLender);
+    close_loan(&mut ctx.accounts.lending);
     let p = &ctx.accounts.pledge;
-    require_keys_eq!(ctx.accounts.caller.key(), p.lender, ErrorCode::NotLender);
     emit!(PledgeEnded { owner: p.owner, lender: p.lender, units: p.units, foreclosed: false, repaid_usdc: 0 });
     Ok(())
 }
@@ -608,10 +646,13 @@ pub struct RepayPledge<'info> {
     pub owner_usdc: Account<'info, TokenAccount>,
     #[account(mut, token::mint = usdc_mint, constraint = lender_usdc.key() == get_associated_token_address(&pledge.lender, &usdc_mint.key()) @ ErrorCode::NotLender)]
     pub lender_usdc: Account<'info, TokenAccount>,
+    #[account(mut, seeds = [LENDING_SEED, pledge.lender.as_ref()], bump = lending.bump)]
+    pub lending: Account<'info, Lending>,
     pub token_program: Program<'info, Token>,
 }
 
 pub fn handle_repay_pledge(ctx: Context<RepayPledge>) -> Result<()> {
+    close_loan(&mut ctx.accounts.lending);
     let a = &ctx.accounts;
     token::transfer_checked(
         CpiContext::new(
@@ -645,12 +686,15 @@ pub struct ForeclosePledge<'info> {
     pub from_shares: InterfaceAccount<'info, TokenAccountIf>,
     #[account(mut, associated_token::mint = share_mint, associated_token::authority = lender, associated_token::token_program = token_2022_program)]
     pub to_shares: InterfaceAccount<'info, TokenAccountIf>,
+    #[account(mut, seeds = [LENDING_SEED, pledge.lender.as_ref()], bump = lending.bump)]
+    pub lending: Account<'info, Lending>,
     pub token_2022_program: Program<'info, Token2022>,
 }
 
 pub fn handle_foreclose_pledge(ctx: Context<ForeclosePledge>) -> Result<()> {
     require!(Clock::get()?.unix_timestamp > ctx.accounts.pledge.due, ErrorCode::PledgeNotDue);
     let units = ctx.accounts.pledge.units;
+    close_loan(&mut ctx.accounts.lending);
     move_units(&mut ctx.accounts.config, &mut ctx.accounts.from_investor, &mut ctx.accounts.to_investor, units, 0)?;
     let a = &ctx.accounts;
     let mint = a.share_mint.to_account_info();

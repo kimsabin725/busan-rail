@@ -931,6 +931,31 @@
           }
         },
         {
+          "name": "lending",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  108,
+                  101,
+                  110,
+                  100,
+                  105,
+                  110,
+                  103
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "pledge.lender",
+                "account": "Pledge"
+              }
+            ]
+          }
+        },
+        {
           "name": "token_2022_program",
           "address": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb"
         }
@@ -1262,6 +1287,75 @@
           }
         },
         {
+          "name": "lending",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  108,
+                  101,
+                  110,
+                  100,
+                  105,
+                  110,
+                  103
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "lender"
+              }
+            ]
+          }
+        },
+        {
+          "name": "lender_pledge",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  108,
+                  101,
+                  100,
+                  103,
+                  101
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "lender"
+              }
+            ]
+          }
+        },
+        {
+          "name": "owner_lending",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  108,
+                  101,
+                  110,
+                  100,
+                  105,
+                  110,
+                  103
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "owner"
+              }
+            ]
+          }
+        },
+        {
           "name": "share_mint"
         },
         {
@@ -1560,6 +1654,31 @@
           "relations": [
             "pledge"
           ]
+        },
+        {
+          "name": "lending",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  108,
+                  101,
+                  110,
+                  100,
+                  105,
+                  110,
+                  103
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "pledge.lender",
+                "account": "Pledge"
+              }
+            ]
+          }
         }
       ],
       "args": []
@@ -1636,6 +1755,31 @@
         {
           "name": "lender_usdc",
           "writable": true
+        },
+        {
+          "name": "lending",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  108,
+                  101,
+                  110,
+                  100,
+                  105,
+                  110,
+                  103
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "pledge.lender",
+                "account": "Pledge"
+              }
+            ]
+          }
         },
         {
           "name": "token_program",
@@ -2205,6 +2349,29 @@
           }
         },
         {
+          "name": "from_lending",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  108,
+                  101,
+                  110,
+                  100,
+                  105,
+                  110,
+                  103
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "owner"
+              }
+            ]
+          }
+        },
+        {
           "name": "token_2022_program",
           "address": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb"
         }
@@ -2346,6 +2513,19 @@
         116,
         26,
         196
+      ]
+    },
+    {
+      "name": "Lending",
+      "discriminator": [
+        135,
+        199,
+        82,
+        16,
+        249,
+        131,
+        182,
+        241
       ]
     },
     {
@@ -2749,6 +2929,11 @@
       "code": 6037,
       "name": "LenderMustHold",
       "msg": "The lender must already hold units"
+    },
+    {
+      "code": 6038,
+      "name": "LenderKeepsOne",
+      "msg": "A wallet with open loans must keep one unit"
     }
   ],
   "types": [
@@ -3035,6 +3220,31 @@
           {
             "name": "jurisdiction",
             "type": "u16"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Lending",
+      "docs": [
+        "Open pledges in which this wallet is the lender. While it is above zero the",
+        "wallet must keep one unit it can't move, so a foreclosure never needs a new",
+        "holder slot."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "lender",
+            "type": "pubkey"
+          },
+          {
+            "name": "open",
+            "type": "u32"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
           }
         ]
       }
@@ -3428,6 +3638,11 @@
       "name": "INVESTOR_SEED",
       "type": "bytes",
       "value": "[105, 110, 118, 101, 115, 116, 111, 114]"
+    },
+    {
+      "name": "LENDING_SEED",
+      "type": "bytes",
+      "value": "[108, 101, 110, 100, 105, 110, 103]"
     },
     {
       "name": "OFFERING_SEED",
