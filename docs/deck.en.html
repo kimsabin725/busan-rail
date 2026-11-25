@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Busan RWA: Infrastructure Fund Tokenization</title>
+<style>
+@page { size: 256mm 144mm; margin: 0; }
+:root { --ink:#16202a; --sub:#566373; --line:#d9dee5; --navy:#0d3b5c; --sea:#e8f1f6; --no:#b3372f; --ok:#1f7a4d; }
+* { box-sizing: border-box; }
+html, body { margin:0; padding:0; background:#fff; color:var(--ink); font:12.6pt/1.55 "Helvetica Neue", Helvetica, Arial, "Apple SD Gothic Neo", sans-serif; word-break:normal; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+.s { width:256mm; height:144mm; padding:12mm 15mm 11mm; position:relative; page-break-after:always; overflow:hidden; }
+.s:last-child { page-break-after:auto; }
+.k { font-size:8.8pt; letter-spacing:.08em; color:var(--navy); font-weight:700; }
+h1 { font-size:35.3pt; line-height:1.2; margin:20mm 0 7mm; letter-spacing:-.01em; }
+h2 { font-size:19.3pt; line-height:1.3; margin:1.5mm 0 5mm; color:var(--navy); letter-spacing:-.01em; }
+p { margin:0 0 4mm; }
+.lede { font-size:16pt; line-height:1.55; max-width:215mm; }
+.sub { color:var(--sub); font-size:9.2pt; line-height:1.5; }
+.foot { position:absolute; left:15mm; right:15mm; bottom:5mm; display:flex; justify-content:space-between; font-size:7.6pt; color:var(--sub); }
+.row { display:grid; gap:4mm; }
+.c2 { grid-template-columns:1fr 1fr; } .c3 { grid-template-columns:repeat(3,1fr); } .c4 { grid-template-columns:repeat(4,1fr); } .c5 { grid-template-columns:repeat(5,1fr); }
+.box { border:0.7pt solid var(--line); border-radius:3mm; padding:4mm; font-size:10.5pt; line-height:1.5; }
+.box.on { background:var(--sea); border-color:var(--navy); }
+.box small { display:block; font-size:8pt; font-weight:700; color:var(--navy); letter-spacing:.04em; margin-bottom:1.5mm; }
+.box b { display:block; font-size:12.6pt; margin-bottom:2mm; }
+.num b { font-size:25.2pt; line-height:1.1; color:var(--navy); font-variant-numeric:tabular-nums; }
+.num span { display:block; font-size:9.2pt; color:var(--sub); margin-top:2mm; line-height:1.4; }
+.chain { display:grid; grid-template-columns:1fr 6mm 1fr 6mm 1fr 6mm 1fr; align-items:stretch; margin:4mm 0 5mm; }
+.chain.c5 { grid-template-columns:1fr 4mm 1fr 4mm 1fr 4mm 1fr 4mm 1fr; }
+.chain.c5 .box { font-size:9.2pt; padding:3.2mm; }
+.chain.c5 .box b { font-size:11.3pt; }
+.arrow { display:flex; align-items:center; justify-content:center; color:var(--navy); font-size:14.3pt; }
+table { width:100%; border-collapse:collapse; font-size:10.9pt; line-height:1.45; }
+th, td { text-align:left; vertical-align:top; padding:3mm 3.5mm; border-bottom:0.6pt solid var(--line); }
+th { color:var(--navy); border-bottom:1pt solid var(--navy); white-space:nowrap; }
+td.k2 { font-weight:700; white-space:nowrap; }
+td.n, th.n { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
+tr.hl td { background:var(--sea); font-weight:600; }
+.no { color:var(--no); font-weight:700; } .ok { color:var(--ok); font-weight:700; }
+code { font:9.2pt ui-monospace, Menlo, monospace; word-break:break-all; }
+</style>
+</head>
+<body>
+
+<section class="s">
+  <div class="k">BUSAN BLOCKCHAIN HACKATHON 2026 · BUSAN RWA TRACK</div>
+  <h1>Busan RWA: Infrastructure Fund Tokenization</h1>
+  <p class="lede"><b>A service that lets offshore investors invest, through tokens, in a fund holding Busan real-world assets.</b></p>
+  <p class="lede" style="font-size:12.6pt;color:var(--sub);margin-top:8mm">An offshore SPC issues the tokens, only up to the cap signed by the SPC custodian. Performance-linked distributions are computed from public ship operation data. The token program has run 394 test transactions on Solana devnet. It is a demonstration: there is no fund and there are no investors yet.</p>
+  <div class="foot"><span>Busan RWA: Infrastructure Fund Tokenization</span><span>1 / 10</span></div>
+</section>
+
+<section class="s">
+  <div class="k">PROBLEM</div>
+  <h2>Three things hold back ship-equipment finance in Busan</h2>
+  <div class="row c3">
+    <div class="box"><small>ONE</small><b>Who funds the equipment first</b>Fitting a scrubber costs KRW 2–10 billion depending on ship size. The project starts only when someone pays for the equipment and leases it to the shipping company.</div>
+    <div class="box"><small>TWO</small><b>The size is small</b>Industry voices say an issue has to reach tens of billions of won to make business sense. One unit does not cover its own costs.</div>
+    <div class="box"><small>THREE</small><b>Korea's token-securities rules start in Feb 2027</b>The law takes effect on 4 February 2027. Until then there is no general route to sell token securities in Korea.</div>
+  </div>
+  <p style="margin-top:7mm"><b>An offshore structure does not have to wait.</b> In its August 2026 interpretation (No. 260142), Korea's Financial Services Commission judged that the Electronic Securities Act does not apply where an offshore institutional investor with no ties to Korean financial firms issues tokens, by private placement to offshore investors only, for securities of an offshore fund holding a Korean MMF, with resale into Korea fully blocked. We plan to seek a separate interpretation for a real-asset fund.</p>
+  <div class="foot"><span>Sources: CEO Score Daily 2026-10-22; Newstomato 2019 (scrubber cost); FSC interpretation No. 260142</span><span>2 / 10</span></div>
+</section>
+
+<section class="s">
+  <div class="k">SOLUTION</div>
+  <h2>Offshore investors reach the Busan equipment fund through an offshore SPC</h2>
+  <div class="chain c5">
+    <div class="box"><small>① OFFSHORE</small><b>Investors (LP)</b>Professional investors in Singapore and Hong Kong buy the tokens.</div>
+    <div class="arrow">→</div>
+    <div class="box on"><small>② SINGAPORE</small><b>Offshore SPC</b>A VCC sub-fund run by a separate manager. It issues its shares with the token program built here.</div>
+    <div class="arrow">→</div>
+    <div class="box"><small>③ KOREA</small><b>Securities firm</b>Converts the SPC's dollars to won and sells the Korean fund to the SPC.</div>
+    <div class="arrow">→</div>
+    <div class="box"><small>④ KOREA</small><b>Asset manager</b>Manages the Busan equipment fund.</div>
+    <div class="arrow">→</div>
+    <div class="box"><small>⑤ BUSAN</small><b>Ship equipment</b>Leased to shipping companies for lease payments.</div>
+  </div>
+  <p>The offshore SPC takes subscriptions, and lease payments flow back from ⑤ to ①. What actually runs is the token program; the SPC and the fund are a design.</p>
+  <p class="sub">The Korean securities firm and asset manager do not invest in the offshore SPC and take no fees from it. The SPC chooses the settlement currency; the demo used a dollar stablecoin.</p>
+  <div class="foot"><span>Busan RWA: Infrastructure Fund Tokenization</span><span>3 / 10</span></div>
+</section>
+
+<section class="s">
+  <div class="k">WHY BLOCKCHAIN</div>
+  <h2>Tokens are tied to the real asset, and less rests on trusting the manager</h2>
+  <table style="font-size:10.1pt">
+    <tr class="hl"><td class="k2">Tokens come out only up to<br>the custodian's signed cap</td><td>The SPC custodian must sign a cap that matches the Korean fund units the SPC holds. If the SPC manager tries to raise the cap itself, the program rejects it. On chain now: 498 issued, cap 498.</td></tr>
+    <tr class="hl"><td class="k2">The data behind a distribution<br>stays on chain</td><td>A performance-linked asset pays only after the reporter posts the hash of the operation data. Anyone can check the data file against the on-chain value.</td></tr>
+    <tr><td class="k2">Subscription money does not<br>go to the manager first</td><td>It sits in a program vault and is released only for tokens actually issued. If a round fails, anyone can trigger the refund, and it goes only to the subscriber.</td></tr>
+    <tr><td class="k2">Roles are split and rules<br>apply to every transaction</td><td>The SPC manager, tokenization partner, SPC custodian and reporter must hold different keys. The program checks admission and limits on every subscription, issuance and transfer.</td></tr>
+    <tr><td class="k2">Cross-border settlement<br>is simple</td><td>Subscriptions and distributions in a stablecoin cut out steps of international transfer.</td></tr>
+  </table>
+  <div class="foot"><span>Busan RWA: Infrastructure Fund Tokenization</span><span>4 / 10</span></div>
+</section>
+
+<section class="s">
+  <div class="k">ASSETS AND GROWTH</div>
+  <h2>From one piece of equipment to Busan port infrastructure</h2>
+  <table>
+    <tr><th>Stage</th><th>Assets</th><th class="n">Fund size</th><th>Basis</th></tr>
+    <tr><td class="k2">Stage 1</td><td>One scrubber from the Busan pilot project (not yet contracted)</td><td class="n">about KRW 2bn</td><td>Run the structure for real</td></tr>
+    <tr class="hl"><td class="k2">Stage 2</td><td>Environmental equipment across one shipping company's fleet</td><td class="n">KRW 30bn</td><td>Industry-wide, a 2019 government programme lent KRW 395.5bn for 168 ships</td></tr>
+    <tr><td class="k2">Stage 3</td><td>Busan port infrastructure</td><td class="n">larger</td><td>Refinancing of port road loans; financial investment in new terminal projects</td></tr>
+  </table>
+  <p style="margin-top:7mm">When more assets are added, more tokens are issued only as far as the SPC custodian raises the cap. <b>This was run as test transactions on devnet.</b></p>
+  <div class="foot"><span>Sources: Etoday 2019-04-16; Macquarie Korea Infrastructure Fund IR, Q4 2025</span><span>5 / 10</span></div>
+</section>
+
+<section class="s">
+  <div class="k">NUMBERS</div>
+  <h2>With the offshore share as a junior tranche, the mid case returns 5.9% a year</h2>
+  <table>
+    <tr><th>Annual return on the offshore share (KRW 9bn of a KRW 30bn fund)</th><th class="n">Conservative</th><th class="n">Mid</th><th class="n">Optimistic</th></tr>
+    <tr><td>Same rank as Korean investors</td><td class="n">1.2%</td><td class="n">3.9%</td><td class="n">7.5%</td></tr>
+    <tr class="hl"><td>Junior tranche (this design)</td><td class="n">1.6%</td><td class="n">5.9%</td><td class="n">14.5%</td></tr>
+    <tr><td>Junior, and 3% of the assets is not recovered at maturity</td><td class="n">−1.3%</td><td class="n">3.5%</td><td class="n">12.7%</td></tr>
+  </table>
+  <p class="sub" style="margin-top:5mm">Internal rate of return on the offshore SPC's investment; lease payments include principal and come back over six years. Lease rates are 5% / 7% / 10%. The mid case also assumes a 5% senior target return, a 1% Korean fund fee, KRW 66.25M a year to maintain the SPC, and 15% tax (Korea–Singapore tax treaty). Tokenization platform, legal and FX costs and exchange-rate moves are not included. At one unit (KRW 2bn) the structure loses money.</p>
+  <p style="margin-top:5mm">Korean investors receive the senior target return first. Offshore investors take losses first and keep what is left. The mid-case lease rate of 7% and senior return of 5% sit inside market ranges estimated from public sources (6–8%, 4–5.5%).</p>
+  <div class="foot"><span>Workings: docs/03-경제성.md (Korean) · Korea–Singapore tax treaty, Art. 10 · CEO Score Daily 2026-10-29 (loan rates)</span><span>6 / 10</span></div>
+</section>
+
+<section class="s">
+  <div class="k">WHAT EACH PARTY GAINS · AT A KRW 30BN FUND, COMPANIES ARE EXAMPLES</div>
+  <h2>Busan, Korean financial firms and Solana each gain something</h2>
+  <div class="row c3" style="margin-bottom:3mm">
+    <div class="box num"><b>KRW 9bn</b><span>Offshore money into Busan equipment (about USD 6.8M, assuming the junior 30% of the fund)</span></div>
+    <div class="box num"><b>6 years</b><span>The period over which lease payments are distributed, and the token's maturity (assumed)</span></div>
+    <div class="box num"><b>KRW 300M / yr</b><span>Korean fund fee shared by management, distribution and custody (1% a year incl. costs, assumed)</span></div>
+  </div>
+  <table style="font-size:10.1pt">
+    <tr><td class="k2">Busan</td><td>Offshore money flows into Busan's ship and port equipment</td></tr>
+    <tr><td class="k2">Korean distributor<br>(e.g. DB Securities)</td><td>The equipment gets a funder, and the senior fund is sold to Korean professional investors. The offshore SPC sets its own junior terms and subscribes</td></tr>
+    <tr><td class="k2">Equipment reporting<br>(e.g. Marina Chain)</td><td>A performance-linked asset pays only after the operation report is on chain. The demo uses public data on 120 ships run by Korean operators (not fund assets)</td></tr>
+    <tr><td class="k2">Solana</td><td>An offshore token backed by Korean real assets is issued and distributed on Solana</td></tr>
+  </table>
+  <div class="foot"><span>Companies are examples; nothing has been discussed with any of them</span><span>7 / 10</span></div>
+</section>
+
+<section class="s">
+  <div class="k">WHAT HAS BEEN BUILT</div>
+  <h2>The token program runs on devnet</h2>
+  <div class="row c4" style="margin-bottom:6mm">
+    <div class="box num on"><b style="white-space:nowrap;font-size:21.8pt">498 / 498</b><span>Issued / cap signed by the custodian</span></div>
+    <div class="box num on"><b style="font-size:21.8pt">120 ships</b><span>Ship operation data. Hash and payout match the chain</span></div>
+    <div class="box num"><b style="font-size:21.8pt">394</b><span>Test transactions. 31 were rejected, as they should be</span></div>
+    <div class="box num"><b style="font-size:21.8pt">23</b><span>Automated tests. 7 separate security reviews</span></div>
+  </div>
+  <table style="font-size:10.1pt">
+    <tr><td>Admit the wallet of a Korean resident</td><td class="no">Rejected</td><td>SPC manager withdraws more than was issued</td><td class="no">Rejected</td></tr>
+    <tr><td>SPC manager takes the money of a failed round</td><td class="no">Rejected</td><td>Send tokens to a wallet that is not admitted</td><td class="no">Rejected</td></tr>
+    <tr><td>Receive tokens without the custodian's signature</td><td class="no">Rejected</td><td>A 101st holder joins after 100 are in</td><td class="no">Rejected</td></tr>
+  </table>
+  <p class="sub" style="margin-top:5mm">Of the 394 transactions, 301 come from 98 wallets created to test the holder limit. Every transaction has an explorer link. The security reviews were run separately from the side that wrote the code; they are not an external audit.</p>
+  <div class="foot"><span>Program address (Solana devnet): G3QJ3KmrbY97mgg8t7SGwSYYz9MAQ9L7ARwMxBuh5tzk</span><span>8 / 10</span></div>
+</section>
+
+<section class="s">
+  <div class="k">THE PATH ON SOLANA</div>
+  <h2>Start among admitted investors, then become collateral in lending markets</h2>
+  <div class="row c3">
+    <div class="box on"><small>STAGE 1 · RUN ON DEVNET</small><b>Inside the program</b>Admitted investors swap tokens and payment in one transaction, and pledge tokens to borrow dollars (up to one year). Distributions keep coming while tokens are pledged.</div>
+    <div class="box"><small>STAGE 2</small><b>Permissioned lending markets</b>The base token is used as is. On a Kamino permissioned market, deposits, borrowing and liquidation are limited to admitted wallets.</div>
+    <div class="box"><small>STAGE 3</small><b>A claim token that moves between wallets</b>The offshore SPC holds the base token and issues a 1:1 claim token. The goal is listing on Kamino and Jupiter Lend.</div>
+  </div>
+  <p style="margin-top:4mm">The stage 3 approach is already in use. Backpack Securities' tokenized stocks, issued through Sunrise, are claims on an SPV, with identity checks when converting between account and token. Kamino takes home-equity loans, trade finance and tokenized stocks as collateral in asset-specific markets.</p>
+  <p class="sub">In stages 1 and 2 the base token moves only between admitted wallets. Stage 3 opens once a legal interpretation confirms a way to keep Korean residents out after transfer. There is no redemption on demand.</p>
+  <div class="foot"><span>Sources: Backpack Securities support docs; Kamino docs; Solana Compass 2026-07-31, 2026-10-28</span><span>9 / 10</span></div>
+</section>
+
+<section class="s">
+  <div class="k">SCOPE AND NEXT</div>
+  <h2>What is built is the token program; the fund and the SPC are a design</h2>
+  <div class="row c2">
+    <div class="box"><small>BUILT</small>A program that issues and manages the tokens (19 instructions)<br>A page that shows the transaction record<br>Five fund design documents, including a statute-by-statute table<br>A tool that checks ship report data against the chain</div>
+    <div class="box"><small>OUT OF SCOPE</small>Fund formation and licensing, setting up the offshore SPC, raising money<br>Legal advice<br>Devnet and a test dollar token were used; the demo operator holds every role key and the upgrade authority</div>
+  </div>
+  <p style="margin-top:7mm"><b>Check it yourself</b></p>
+  <p style="font-size:10.9pt">Open <code>app/index.en.html</code> from the repository in a browser to see the record, check the ship data against the chain, and try rejected transactions with a button. No wallet is needed. <code>node scripts/state.mjs</code> reads the chain state and <code>node scripts/verify-report.mjs</code> checks the ship report data.</p>
+  <div class="foot"><span>Busan RWA: Infrastructure Fund Tokenization</span><span>10 / 10</span></div>
+</section>
+</body>
+</html>
