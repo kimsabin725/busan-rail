@@ -207,7 +207,9 @@ async function tryIt(kind) {
   const show = (text, cls, code) => { out.innerHTML = ""; const s = document.createElement("span"); s.textContent = text; const p = document.createElement("span"); p.className = "pill " + cls; p.textContent = code; out.append(s, p); };
   logEl.textContent = "";
   const W = window.solanaWeb3;
-  if (!W || !KEYS) return show("체인을 읽지 못해 모의 실행을 할 수 없습니다.", "no", "연결 안 됨");
+  // 체인 읽기가 끝나기 전에 누르면 기다렸다가 실행한다(전에는 바로 "연결 안 됨"이 떴다)
+  if (!KEYS) { show("체인을 읽는 중입니다. 잠시 기다리면 실행합니다.", "", "읽는 중"); await READY; }
+  if (!W || !KEYS) return show("체인을 읽지 못해 모의 실행을 할 수 없습니다. 새로 고침해 보세요.", "no", "연결 안 됨");
   const pk = (s) => new W.PublicKey(s), PIDK = pk(DATA.program), enc = (s) => new TextEncoder().encode(s);
   const pdaOf = (...seeds) => W.PublicKey.findProgramAddressSync(seeds, PIDK)[0];
   const ataOf = (owner, mint, prog) => W.PublicKey.findProgramAddressSync([owner.toBytes(), pk(prog).toBytes(), mint.toBytes()], pk(ATA))[0];
@@ -252,7 +254,7 @@ async function rpc(method, params) {
   if (j.error) throw new Error(j.error.message);
   return j.result;
 }
-(async () => {
+const READY = (async () => {
   const live = document.getElementById("live");
   try {
     const acc = await rpc("getAccountInfo", [DATA.config, { encoding: "base64", commitment: "confirmed" }]);
