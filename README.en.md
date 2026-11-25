@@ -6,8 +6,6 @@ A demonstration of an offshore token window for a Korean private fund. The fund 
 
 The structure borrows the premises of Korea's Financial Services Commission interpretation No. 260142 (20 Aug 2026), which addressed a domestic money market fund bought by an offshore fund; applying it to a real-asset fund would need its own interpretation. Investors (LPs) buy tokens of an offshore SPC run by a separate GP; the SPC buys the Korean fund through a Korean securities firm, which converts USD to KRW. It is a demonstration: there is no real fund and there are no real investors.
 
-English materials: a six-page guide (`docs/guide.en.pdf`), a ten-slide deck (`docs/deck.en.pdf`) and the demo page (`app/index.en.html`). The design documents under `docs/` are in Korean.
-
 ## What runs today
 
 - Anchor program `programs/rail`: 19 instructions, 23 LiteSVM tests.
@@ -26,7 +24,7 @@ English materials: a six-page guide (`docs/guide.en.pdf`), a ten-slide deck (`do
 
 ## Check it without keys
 
-1. Open `app/index.en.html` in a browser (`app/index.html` is the Korean page). One button checks the embedded ship report data against the chain; six more simulate transactions against the devnet program, with no wallet.
+1. Open `app/index.html` in a browser.
 2. `npm install && node scripts/state.mjs` reads the on-chain state.
 3. `anchor build && cargo test` runs the 23 tests locally.
 

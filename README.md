@@ -21,7 +21,7 @@
 3. `anchor build && cargo test`로 테스트 23개를 로컬에서 돌린다. 네트워크와 키가 필요 없다.
 4. `node scripts/verify-report.mjs`로 `data/`의 선박 보고 자료 해시가 체인에 고정된 값과 같은지 대조한다.
 
-English: [README.en.md](README.en.md), `docs/guide.en.pdf`(안내), `docs/deck.en.pdf`(발표 자료), `app/index.en.html`(화면)
+English: [README.en.md](README.en.md)
 
 ## 빌드와 테스트
 
