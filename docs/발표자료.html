@@ -26,6 +26,9 @@ p { margin:0 0 4mm; }
 .num b { font-size:30pt; line-height:1.1; color:var(--navy); font-variant-numeric:tabular-nums; }
 .num span { display:block; font-size:11pt; color:var(--sub); margin-top:2mm; line-height:1.4; }
 .chain { display:grid; grid-template-columns:1fr 6mm 1fr 6mm 1fr 6mm 1fr; align-items:stretch; margin:4mm 0 5mm; }
+.chain.c5 { grid-template-columns:1fr 4mm 1fr 4mm 1fr 4mm 1fr 4mm 1fr; }
+.chain.c5 .box { font-size:11pt; padding:3.2mm; }
+.chain.c5 .box b { font-size:13.5pt; }
 .arrow { display:flex; align-items:center; justify-content:center; color:var(--navy); font-size:17pt; }
 table { width:100%; border-collapse:collapse; font-size:13pt; line-height:1.45; }
 th, td { text-align:left; vertical-align:top; padding:3mm 3.5mm; border-bottom:0.6pt solid var(--line); }
@@ -53,26 +56,28 @@ code { font:11pt ui-monospace, Menlo, monospace; word-break:break-all; }
   <div class="row c3">
     <div class="box"><small>하나</small><b>설비를 누가 먼저 사나</b>스크러버 한 대 설치에 약 20억 원이 듭니다. 설비를 먼저 사서 선사에 빌려줄 곳이 정해져야 사업이 시작됩니다.</div>
     <div class="box"><small>둘</small><b>규모가 작습니다</b>업계에서는 발행 규모가 수백억 원은 되어야 사업성이 있다는 지적이 나왔습니다. 한 대로는 비용도 못 건집니다.</div>
-    <div class="box"><small>셋</small><b>국내 토큰증권은 2027년 2월부터</b>그 전에는 국내에서 토큰으로 팔 길이 없습니다.</div>
+    <div class="box"><small>셋</small><b>국내 토큰증권은 2027년 봄부터</b>법 시행은 2월 4일이고, 인가를 거치면 실제 거래는 3~4월쯤입니다. 그 전에는 국내에서 토큰으로 팔 길이 없습니다.</div>
   </div>
-  <p style="margin-top:8mm"><b>길은 하나 열려 있습니다.</b> 금융위원회는 2026년 8월, 해외 기관이 해외 투자자에게만 파는 토큰은 전자증권법 적용 대상이 아니라고 답했습니다(법령해석 회신 260142).</p>
+  <p style="margin-top:8mm"><b>해외에는 길이 있습니다.</b> 금융위원회는 2026년 8월, 국내 MMF를 역외 펀드가 사서 해외 투자자에게만 토큰으로 파는 구조를 전자증권법 적용 대상이 아니라고 봤습니다(법령해석 회신 260142). 이 출품안은 같은 구조를 실물자산 펀드에 적용하는 설계이고, 적용 범위는 법령해석을 따로 받아 확정합니다.</p>
   <div class="foot"><span>출처: CEO스코어데일리 2026-10-22, 금융위원회 법령해석 회신 260142</span><span>2 / 10</span></div>
 </section>
 
 <section class="s">
   <div class="k">해법</div>
   <h2>펀드가 설비를 사고, 해외 자금이 토큰으로 그 펀드에 들어옵니다</h2>
-  <div class="chain">
-    <div class="box"><small>① 해외</small><b>투자자</b>싱가포르, 홍콩의 전문투자자가 달러로 토큰을 삽니다.</div>
+  <div class="chain c5">
+    <div class="box"><small>① 해외</small><b>투자자 (LP)</b>싱가포르, 홍콩의 전문투자자가 토큰을 삽니다.</div>
     <div class="arrow">→</div>
-    <div class="box on"><small>② 솔라나 · 이번에 만든 것</small><b>토큰</b>청약, 발행, 이전, 분배를 프로그램이 맡습니다.</div>
+    <div class="box on"><small>② 솔라나 · 이번에 만든 것</small><b>역외 SPC</b>별도 운용사(GP)가 운용하고, 지분을 토큰으로 발행합니다.</div>
     <div class="arrow">→</div>
-    <div class="box"><small>③ 해외</small><b>해외 펀드</b>모인 돈으로 한국 펀드 지분을 삽니다.</div>
+    <div class="box"><small>③ 한국</small><b>증권사</b>달러를 원화로 바꾸고 국내 펀드를 SPC에 팝니다.</div>
     <div class="arrow">→</div>
-    <div class="box"><small>④ 한국</small><b>부산 설비 펀드</b>설비를 사서 선사에 빌려주고 리스료를 받습니다.</div>
+    <div class="box"><small>④ 한국</small><b>운용사</b>부산 설비 펀드를 운용합니다.</div>
+    <div class="arrow">→</div>
+    <div class="box"><small>⑤ 부산</small><b>선박 설비</b>선사에 빌려주고 리스료를 받습니다.</div>
   </div>
-  <p>리스료는 ④에서 ①로 거꾸로 돌아옵니다. ②는 실제로 돌아가고, ③과 ④는 설계입니다.</p>
-  <p class="sub">한국 회사는 국내 펀드의 운용과 판매만 맡습니다. 해외 쪽은 한국 회사와 무관한 해외 사업자가 엽니다. 금융위 회신의 전제가 그렇기 때문입니다.</p>
+  <p>청약하는 곳은 역외 SPC이고, 리스료는 ⑤에서 ①로 거꾸로 돌아옵니다. ②의 토큰 프로그램은 실제로 돌아가고, 나머지는 설계입니다.</p>
+  <p class="sub">국내 증권사·운용사는 역외 SPC에 출자하지 않고 그 보수도 받지 않습니다. 역외 SPC는 싱가포르 VCC 하위펀드를 기본으로, 명의인이 보유하는 DR 방식을 대안으로 둡니다. 결제 통화는 SPC가 정하며 시범에서는 달러 스테이블코인을 썼습니다.</p>
   <div class="foot"><span>부산 RWA: 인프라 펀드 토큰화</span><span>3 / 10</span></div>
 </section>
 
@@ -137,16 +142,16 @@ code { font:11pt ui-monospace, Menlo, monospace; word-break:break-all; }
 </section>
 
 <section class="s">
-  <div class="k">토큰으로 할 수 있는 것</div>
-  <h2>환매는 없습니다. 대신 토큰이 다음 금융의 재료가 됩니다</h2>
+  <div class="k">솔라나에서 키우는 길</div>
+  <h2>승인된 투자자끼리 시작해, 대출 시장의 담보로 넓힙니다</h2>
   <div class="row c3">
-    <div class="box on"><small>돌렸습니다</small><b>팔고 나가기</b>토큰과 대금을 한 거래로 맞바꿉니다. 한쪽이 안 되면 둘 다 무효가 됩니다. 승인된 투자자끼리만 됩니다.</div>
-    <div class="box on"><small>돌렸습니다</small><b>맡기고 빌리기</b>토큰을 맡기고 다른 보유자에게서 달러를 빌립니다. 맡긴 토큰은 넘길 수 없고 분배금은 계속 받습니다. 갚으면 풀리고, 안 갚으면 기한 뒤 빌려준 쪽이 가져갑니다.</div>
-    <div class="box"><small>다음 단계</small><b>부산에서 쓰는 화폐로 받기</b>원화 스테이블코인이 나오면 분배 통화로 추가합니다. 부산은행이 2026년에 기술검증을 두 차례 했습니다.</div>
+    <div class="box on"><small>1단계 · 돌렸습니다</small><b>프로그램 안에서</b>승인된 투자자끼리 토큰과 대금을 맞바꾸고, 토큰을 맡겨 달러를 빌립니다. 맡긴 토큰은 넘길 수 없고 분배금은 계속 받습니다.</div>
+    <div class="box"><small>2단계</small><b>허용 목록이 있는 대출 시장</b>원토큰을 그대로 담보로 씁니다. 카미노는 사용자 허용 목록을 따로 강제하는 시장을 운영합니다.</div>
+    <div class="box"><small>3단계</small><b>누구나 옮기는 청구권 토큰</b>역외 SPC가 원토큰을 맡고 1:1 청구권 토큰을 내줍니다. 카미노·주피터 렌드의 담보와 유동성 공급에 씁니다.</div>
   </div>
-  <p style="margin-top:7mm">솔라나의 대출 시장은 토큰화 펀드를 담보로 받기 시작했고, 국내 증권사는 담보 활용을 구상하는 단계입니다. 이 토큰은 승인된 투자자끼리만 움직이므로 그 시장에 바로 들어가지 않고, 같은 일을 프로그램 안에서 합니다.</p>
-  <p class="sub">설비는 바로 팔 수 없어서 수시 환매를 열지 않았습니다. 금융리스는 원금과 이자를 나눠 갚는 구조라, 분배금에 원금이 섞여 나오고 만기에 남는 원금이 없습니다.</p>
-  <div class="foot"><span>출처: The Block 2026-10-29, 이투데이 2026-10-01, 헤럴드경제 2026-07-05, 아시아경제 2026-06-22</span><span>8 / 10</span></div>
+  <p style="margin-top:6mm">3단계는 선라이즈(Sunrise)의 길입니다. 백팩 증권은 SPV가 보유한 주식의 청구권을 솔라나 토큰으로 내주고, 계좌와 토큰 사이를 바꿀 때만 본인 확인을 받습니다. 카미노는 주택담보대출·자동차대출·무역금융·토큰화 주식을 자산별로 떼어 낸 시장에서 담보로 받고 있습니다.</p>
+  <p class="sub">한국 거주자는 어느 단계에서도 처음 사고 환매하는 자리에 들어오지 못합니다. 3단계에서는 발행 직후 이전 잠금(온도 USDY는 약 40일)과 대출 시장의 지역 차단을 더하고, 이 방식을 법령해석으로 확인한 뒤 엽니다. 설비는 바로 팔 수 없어서 수시 환매는 열지 않습니다.</p>
+  <div class="foot"><span>출처: Sunrise·Backpack Securities 문서, Solana Compass 2026-07-31·2026-10-28, The Block 2025-08-20</span><span>8 / 10</span></div>
 </section>
 
 <section class="s">
@@ -158,8 +163,8 @@ code { font:11pt ui-monospace, Menlo, monospace; word-break:break-all; }
     <tr class="hl"><td>후순위로 둘 때 (이 설계)</td><td class="n">1.6%</td><td class="n">5.9%</td><td class="n">14.5%</td></tr>
     <tr><td>후순위이고 자산의 3%가 손실 날 때</td><td class="n">−1.3%</td><td class="n">3.5%</td><td class="n">12.7%</td></tr>
   </table>
-  <p class="sub" style="margin-top:5mm">해외 펀드 투자액 대비 연 수익률입니다. 중간 가정은 리스 금리 7%, 선순위 수익 5%, 펀드 보수 1%, 해외 펀드 유지비 연 6,625만 원, 세금 15%입니다. 모두 가정이고, 토큰화 플랫폼·법률·환전 비용은 넣지 않았습니다. 설비 한 대(20억 원) 규모에서는 손실입니다.</p>
-  <p style="margin-top:5mm">국내 투자자는 정해진 수익을 먼저 받고, 해외 투자자는 손실을 먼저 지는 대신 남는 수익을 가져갑니다. 국내에는 더 안전한 선순위를, 해외에는 수익률이 높은 후순위를 파는 구조입니다. 견줄 숫자로 토큰화 달러 국채는 연 3%대입니다.</p>
+  <p class="sub" style="margin-top:5mm">해외 펀드 투자액 대비 연 수익률입니다. 중간 가정은 리스 금리 7%, 선순위 수익 5%, 펀드 보수 1%, 해외 펀드 유지비 연 6,625만 원, 세금 15%입니다. 모두 가정이며, 리스 금리와 선순위 수익은 공개된 선박 금융 조건의 범위(6~8%, 4~5.5%) 안입니다. 토큰화 플랫폼·법률·환전 비용은 넣지 않았습니다. 설비 한 대(20억 원) 규모에서는 손실입니다.</p>
+  <p style="margin-top:5mm">국내 투자자는 정해진 수익을 먼저 받고, 해외 투자자는 손실을 먼저 지는 대신 남는 수익을 가져갑니다. 견줄 숫자로 토큰화 달러 국채는 연 3%대, 해양진흥공사 선박 조각투자는 연 6~10%대로 보도됐습니다.</p>
   <div class="foot"><span>계산은 저장소의 docs/03-경제성.md</span><span>9 / 10</span></div>
 </section>
 

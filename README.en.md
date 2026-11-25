@@ -4,7 +4,7 @@ A service that puts Busan real-world assets (RWA) into a fund, splits the fund i
 
 A demonstration of an offshore token window for a Korean private fund. The fund is designed to start with a lease receivable on ship environmental-compliance equipment in Busan and grow toward fleet-level equipment receivables and Busan port infrastructure. An offshore fund buys units of that onshore fund and issues its own units as tokens on Solana, to offshore professional investors only.
 
-The structure follows the premises of Korea's Financial Services Commission interpretation No. 260142 (20 Aug 2026). It is a demonstration: there is no real fund and there are no real investors.
+The structure borrows the premises of Korea's Financial Services Commission interpretation No. 260142 (20 Aug 2026), which addressed a domestic money market fund bought by an offshore fund; applying it to a real-asset fund would need its own interpretation. Investors (LPs) buy tokens of an offshore SPC run by a separate GP; the SPC buys the Korean fund through a Korean securities firm, which converts USD to KRW. It is a demonstration: there is no real fund and there are no real investors.
 
 ## What runs today
 
