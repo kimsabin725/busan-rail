@@ -2743,7 +2743,7 @@
     {
       "code": 6000,
       "name": "NotIssuer",
-      "msg": "Only the offshore issuer may do this"
+      "msg": "Only the SPC manager (issuer key) may do this"
     },
     {
       "code": 6001,
@@ -2753,7 +2753,7 @@
     {
       "code": 6002,
       "name": "NotCustodian",
-      "msg": "Only the custodian may attest holdings"
+      "msg": "Only the SPC custodian may attest holdings"
     },
     {
       "code": 6003,

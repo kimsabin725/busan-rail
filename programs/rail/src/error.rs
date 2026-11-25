@@ -2,11 +2,11 @@ use anchor_lang::prelude::*;
 
 #[error_code]
 pub enum ErrorCode {
-    #[msg("Only the offshore issuer may do this")]
+    #[msg("Only the SPC manager (issuer key) may do this")]
     NotIssuer,
     #[msg("Only the eligibility verifier may do this")]
     NotVerifier,
-    #[msg("Only the custodian may attest holdings")]
+    #[msg("Only the SPC custodian may attest holdings")]
     NotCustodian,
     #[msg("Only the reporter may submit a report")]
     NotReporter,

@@ -12,7 +12,8 @@ const data = {
   config: pda("config"),
   usdcVault: pda("usdc-vault"),
   distVault: pda("dist-vault"),
-  log: run.log.filter((l) => l.scene !== "준비"),
+  // 화면 표시는 11/25 구조 용어로(기록 원본 라벨은 그대로 둔다)
+  log: run.log.filter((l) => l.scene !== "준비").map((l) => ({ ...l, label: l.label.replaceAll("수탁사", "SPC 수탁기관").replaceAll("발행인", "SPC 운용사") })),
   got: run.got,
   wallets: run.wallets,
 };
@@ -62,7 +63,7 @@ h2 { font-size:18px; margin:40px 0 4px; }
 .num { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:14px 16px; }
 .num b { display:block; font-size:26px; font-variant-numeric:tabular-nums; line-height:1.2; }
 .num span { font-size:13px; color:var(--sub); }
-.flow { display:grid; grid-template-columns:repeat(4, 1fr); gap:10px; align-items:stretch; }
+.flow { display:grid; grid-template-columns:repeat(5, 1fr); gap:10px; align-items:stretch; }
 .box { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:14px; position:relative; }
 .box.chain { background:var(--chain); border-color:var(--accent); }
 .box h3 { margin:0 0 4px; font-size:15px; }
@@ -89,40 +90,41 @@ footer code { font-size:12px; word-break:break-all; }
 </head>
 <body>
 <main>
-  <div class="tag">솔라나 devnet에서 실제 거래로 돌린 시범 · 시험용 USDC</div>
+  <div class="tag">솔라나 devnet에서 시험 거래로 돌린 시범 · 시험용 USDC</div>
   <h1>부산 RWA: 인프라 펀드 토큰화</h1>
-  <p class="lede">부산의 실물자산(RWA)을 담은 펀드를 토큰으로 쪼개서 해외 투자자에게 파는 서비스입니다. 자격을 확인받은 지갑만 청약하고, 목표에 못 미치면 전액 돌려주고, 수탁사가 서명한 한도 안에서만 발행하고, 승인된 지갑끼리만 옮기고, 보유량대로 분배합니다. 아래 숫자는 지금 체인에서 읽은 값입니다.</p>
+  <p class="lede">부산의 실물자산(RWA)을 담은 펀드에 해외 투자자가 토큰으로 투자하게 하는 서비스입니다. 토큰은 역외 SPC가 발행합니다. 이 프로그램은 자격을 확인받은 지갑만 청약하게 하고, 목표에 못 미치면 전액 돌려주고, SPC 수탁기관이 서명한 한도 안에서만 발행하고, 승인된 지갑끼리만 옮기고, 보유량대로 분배합니다. 아래 숫자는 지금 체인에서 읽은 값입니다.</p>
 
   <section class="nums" aria-label="현재 상태">
-    <div class="num"><b id="n-issued">–</b><span>발행량 / 수탁사 서명 한도 (단위)</span></div>
+    <div class="num"><b id="n-issued">–</b><span>발행량 / SPC 수탁 서명 한도 (단위)</span></div>
     <div class="num"><b id="n-holders">–</b><span>보유자 수 / 상한</span></div>
     <div class="num"><b id="n-rounds">–</b><span>청약 회차</span></div>
     <div class="num"><b id="n-assets">–</b><span>등록된 자산</span></div>
   </section>
   <p class="note" id="live">체인에서 읽는 중입니다.</p>
-  <p class="warn">시범입니다. 실제 펀드와 실제 투자자는 없고, 발행인·자격 확인·수탁사·보고의 역할 키 넷은 모두 시범 운영자가 갖고 있습니다. 아래의 투자자 A, B, C, D와 시험 지갑 98개도 이 시범이 만든 지갑입니다. <span id="runs">위 숫자는 아래 열한 장면을 돌린 결과입니다.</span></p>
+  <p class="warn">시범입니다. 실제 펀드와 실제 투자자는 없고, SPC 운용사(발행인)·자격 확인·SPC 수탁·보고의 역할 키 넷과 프로그램 업그레이드 권한은 모두 시범 운영자가 갖고 있습니다. 아래의 투자자 A, B, C, D와 시험 지갑 98개도 이 시범이 만든 지갑입니다. <span id="runs">위 숫자는 아래 열한 장면을 돌린 결과입니다.</span></p>
 
   <h2>돈이 지나가는 길</h2>
   <p class="note">색이 있는 칸이 이 프로그램이 맡는 구간입니다. 나머지는 설계이고 체인 밖에서 일어납니다.</p>
   <section class="flow">
-    <div class="box"><span class="where">해외</span><h3>전문투자자</h3><p>자격 확인 기관이 승인한 지갑. 한국 거주자는 승인되지 않습니다.</p></div>
-    <div class="box chain"><span class="where">솔라나</span><h3>역외 펀드의 토큰</h3><p>청약 금고, 한도 안 발행, 승인된 이전, 분배.</p></div>
-    <div class="box"><span class="where">역외 → 국내</span><h3>부산 사모펀드 지분</h3><p>역외 펀드가 원화로 바꿔 국내 펀드 지분을 삽니다. 전문투자자 전용.</p></div>
-    <div class="box"><span class="where">부산</span><h3>선박 설비 채권</h3><p>설계상 첫 편입 자산. 부산 실증이 대상으로 삼은 선박 환경규제 대응 설비(설치비 약 20억 원)의 리스 수익.</p></div>
+    <div class="box"><span class="where">해외</span><h3>투자자 (LP)</h3><p>자격 확인 기관이 승인한 지갑. 한국 거주자는 승인되지 않습니다.</p></div>
+    <div class="box chain"><span class="where">싱가포르 · 솔라나</span><h3>역외 SPC의 토큰</h3><p>VCC 하위펀드(설계). 청약 금고, 한도 안 발행, 승인된 이전, 분배는 이 프로그램이 맡습니다.</p></div>
+    <div class="box"><span class="where">한국</span><h3>증권사</h3><p>SPC가 보낸 달러를 원화로 바꾸고 국내 펀드를 SPC에 팝니다.</p></div>
+    <div class="box"><span class="where">한국</span><h3>운용사</h3><p>부산 설비 펀드를 운용합니다. 전문투자자 전용 사모펀드.</p></div>
+    <div class="box"><span class="where">부산</span><h3>선박 설비</h3><p>설계상 첫 편입 자산. 부산 실증 사업의 선박 환경 설비(약 20억 원, 계약 전) 리스료.</p></div>
   </section>
   <section class="steps">
     <ol><strong>들어올 때</strong>
-      <li>USDC로 청약, 돈은 금고에 <a data-f="subscribe">거래</a></li>
-      <li>수탁사가 발행 한도에 서명 <a data-f="attest">거래</a></li>
+      <li>역외 SPC에 청약(시범은 USDC), 돈은 금고에 <a data-f="subscribe">거래</a></li>
+      <li>SPC 수탁기관이 발행 한도에 서명 <a data-f="attest">거래</a></li>
       <li>투자자가 토큰 수령 <a data-f="claim">거래</a></li>
-      <li>발행인은 발행된 몫만 인출 <a data-f="withdraw">거래</a></li>
-      <li class="off">역외 펀드가 국내 펀드 지분 매입 (체인 밖)</li>
+      <li>SPC 운용사는 발행된 몫만 인출 <a data-f="withdraw">거래</a></li>
+      <li class="off">증권사에서 원화로 바꿔 국내 펀드 지분 매입 (체인 밖)</li>
     </ol>
     <ol><strong>나갈 때</strong>
       <li class="off">리스료가 국내 펀드로 (체인 밖)</li>
-      <li class="off">결산 분배와 원천징수, 원화를 USDC로 환전 (체인 밖)</li>
-      <li>발행인이 분배금을 금고에 넣음 <a data-f="deposit">거래</a></li>
-      <li>보유량대로 USDC 수령 <a data-f="payout">거래</a></li>
+      <li class="off">결산 분배와 원천징수, 증권사에서 달러로 바꿔 SPC로 (체인 밖)</li>
+      <li>SPC 운용사가 분배금을 금고에 넣음 <a data-f="deposit">거래</a></li>
+      <li>보유량대로 수령(시범은 USDC) <a data-f="payout">거래</a></li>
     </ol>
   </section>
 
@@ -130,8 +132,8 @@ footer code { font-size:12px; word-break:break-all; }
   <p class="note">버튼을 누르면 지금 devnet에 올라가 있는 프로그램에 거래를 모의 실행합니다. 지갑도 수수료도 필요 없고 체인의 상태는 바뀌지 않습니다. 결과와 사유는 프로그램이 돌려준 그대로입니다.</p>
   <section class="try">
     <button data-try="kr">한국 거주 지갑을 승인해 본다</button>
-    <button data-try="take">발행 회사가 금고에서 1 USDC를 꺼내 본다</button>
-    <button data-try="attest">발행 회사가 발행 한도를 직접 올려 본다</button>
+    <button data-try="take">SPC 운용사가 금고에서 1 USDC를 꺼내 본다</button>
+    <button data-try="attest">SPC 운용사가 발행 한도를 직접 올려 본다</button>
     <button data-try="limit">1인 상한이 찬 B에게 1단위를 보내 본다</button>
     <button data-try="ok">승인된 A가 승인된 D에게 1단위를 보내 본다</button>
     <div class="mine"><input id="mine" placeholder="솔라나 지갑 주소를 붙여 넣으세요" spellcheck="false"><button data-try="mine">이 주소로 1단위를 보내 본다</button></div>
@@ -158,8 +160,8 @@ const tx = (sig) => "https://explorer.solana.com/tx/" + sig + "?cluster=devnet";
 document.getElementById("pid").textContent = DATA.program;
 document.querySelectorAll("a[data-f]").forEach((a) => { const s = FLOW[a.dataset.f]; if (s) { a.href = tx(s); a.target = "_blank"; a.rel = "noopener"; } else a.remove(); });
 
-const reasons = { BlockedJurisdiction: "승인할 수 없는 거주지", NotVerifier: "자격 확인 기관이 아님", AccountNotInitialized: "승인 기록이 없는 지갑", ExceedsProceeds: "꺼낼 수 있는 돈이 없음", HolderLimitExceeded: "1인 보유 상한 초과", Oversubscribed: "목표 초과", CapExceeded: "수탁사 서명 한도 초과", NotCustodian: "수탁사가 아님", frozen: "동결된 계좌", ReportRequired: "실적 보고 없음", "already in use": "이미 분배한 기간", NotEligible: "자격이 취소된 지갑", ConstraintTokenOwner: "청약자의 계좌가 아님", RefundNotAllowed: "본인만 환불 가능", TooManyHolders: "보유자 수 상한 도달", CapBelowIssued: "이미 발행된 양보다 낮은 한도", insufficient: "대금 부족", NotReporter: "보고 기관이 아님", UnitsPledged: "담보로 잡힌 단위", PledgeNotDue: "기한 전", NotLender: "대주가 아님" };
-const titles = { "1 자격": "자격을 확인받은 지갑만 들어옵니다", "2 무산 회차": "목표에 못 미치면 전액 돌아갑니다", "3 성사 회차": "수탁사가 서명한 한도 안에서만 발행됩니다", "4 이전": "승인된 지갑 사이에서만 옮겨집니다", "5 분배": "보유량대로 분배됩니다", "6 자격 취소": "자격이 취소된 지갑으로는 옮길 수 없고, 그 지갑이 넘기고 나갈 수는 있습니다", "7 자산 추가 편입": "자산을 더 담으면 수탁사가 한도를 올린 만큼만 더 발행됩니다", "8 보유자 상한": "보유자가 100명이 되면 101번째는 들어오지 못합니다", "9 동시 교환": "토큰과 대금이 한 거래로 맞바뀌고, 한쪽이 안 되면 둘 다 무효입니다", "10 선박 실적 보고": "실적에 연동하는 몫은 선박 보고 자료가 체인에 고정된 뒤에만 분배됩니다", "11 담보": "토큰을 팔지 않고 맡긴 채 달러를 빌립니다" };
+const reasons = { BlockedJurisdiction: "승인할 수 없는 거주지", NotVerifier: "자격 확인 기관이 아님", AccountNotInitialized: "승인 기록이 없는 지갑", ExceedsProceeds: "꺼낼 수 있는 돈이 없음", HolderLimitExceeded: "1인 보유 상한 초과", Oversubscribed: "목표 초과", CapExceeded: "SPC 수탁 서명 한도 초과", NotCustodian: "SPC 수탁기관이 아님", frozen: "동결된 계좌", ReportRequired: "실적 보고 없음", "already in use": "이미 분배한 기간", NotEligible: "자격이 취소된 지갑", ConstraintTokenOwner: "청약자의 계좌가 아님", RefundNotAllowed: "본인만 환불 가능", TooManyHolders: "보유자 수 상한 도달", CapBelowIssued: "이미 발행된 양보다 낮은 한도", insufficient: "대금 부족", NotReporter: "보고 기관이 아님", UnitsPledged: "담보로 잡힌 단위", PledgeNotDue: "기한 전", NotLender: "대주가 아님" };
+const titles = { "1 자격": "자격을 확인받은 지갑만 들어옵니다", "2 무산 회차": "목표에 못 미치면 전액 돌아갑니다", "3 성사 회차": "SPC 수탁기관이 서명한 한도 안에서만 발행됩니다", "4 이전": "승인된 지갑 사이에서만 옮겨집니다", "5 분배": "보유량대로 분배됩니다", "6 자격 취소": "자격이 취소된 지갑으로는 옮길 수 없고, 그 지갑이 넘기고 나갈 수는 있습니다", "7 자산 추가 편입": "자산을 더 담으면 SPC 수탁기관이 한도를 올린 만큼만 더 발행됩니다", "8 보유자 상한": "보유자가 100명이 되면 101번째는 들어오지 못합니다", "9 동시 교환": "토큰과 대금이 한 거래로 맞바뀌고, 한쪽이 안 되면 둘 다 무효입니다", "10 선박 실적 보고": "실적에 연동하는 몫은 선박 보고 자료가 체인에 고정된 뒤에만 분배됩니다", "11 담보": "토큰을 팔지 않고 맡긴 채 달러를 빌립니다" };
 const root = document.getElementById("scenes");
 for (const key of Object.keys(titles)) {
   const rows = DATA.log.filter((l) => l.scene === key);
@@ -215,8 +217,8 @@ async function tryIt(kind) {
   let name, args, acc, payer, title;
   const transferTo = (to) => { name = "transfer_units"; args = num(1, 8); payer = A; acc = { owner: A, config, from_investor: inv(A), to_owner: to, to_investor: inv(to), share_mint: KEYS.shares, from_shares: ataOf(A, KEYS.shares, T22), to_shares: ataOf(to, KEYS.shares, T22), from_pledge: pdaOf(enc("pledge"), A.toBytes()), from_lending: pdaOf(enc("lending"), A.toBytes()), token_2022_program: pk(T22) }; };
   if (kind === "kr") { const w = W.Keypair.generate().publicKey; name = "approve_investor"; args = num(410, 2); payer = KEYS.verifier; title = "한국 거주(코드 410) 지갑 승인"; acc = { verifier: KEYS.verifier, config, wallet: w, investor: inv(w), system_program: pk(SYS) }; }
-  else if (kind === "take") { name = "withdraw_proceeds"; args = num(1000000, 8); payer = KEYS.issuer; title = "발행 회사의 1 USDC 인출"; acc = { issuer: KEYS.issuer, config, usdc_mint: KEYS.usdc, usdc_vault: pk(DATA.usdcVault), to: ataOf(KEYS.issuer, KEYS.usdc, TOK), token_program: pk(TOK) }; }
-  else if (kind === "attest") { name = "attest_holdings"; args = num(1000, 8); payer = KEYS.issuer; title = "발행 회사의 한도 서명"; acc = { custodian: KEYS.issuer, config }; }
+  else if (kind === "take") { name = "withdraw_proceeds"; args = num(1000000, 8); payer = KEYS.issuer; title = "SPC 운용사의 1 USDC 인출"; acc = { issuer: KEYS.issuer, config, usdc_mint: KEYS.usdc, usdc_vault: pk(DATA.usdcVault), to: ataOf(KEYS.issuer, KEYS.usdc, TOK), token_program: pk(TOK) }; }
+  else if (kind === "attest") { name = "attest_holdings"; args = num(1000, 8); payer = KEYS.issuer; title = "SPC 운용사의 한도 서명"; acc = { custodian: KEYS.issuer, config }; }
   else if (kind === "limit") { transferTo(B); title = "A → B 1단위 이전"; }
   else if (kind === "ok") { transferTo(D); title = "A → D 1단위 이전"; }
   else {
