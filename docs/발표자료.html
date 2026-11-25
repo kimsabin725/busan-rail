@@ -46,7 +46,7 @@ code { font:11pt ui-monospace, Menlo, monospace; word-break:break-all; }
   <div class="k">부산 블록체인 해커톤 2026 · BUSAN RWA 트랙</div>
   <h1>부산 RWA: 인프라 펀드 토큰화</h1>
   <p class="lede"><b>부산의 실물자산(RWA)을 담은 펀드에 해외 투자자가 토큰으로 투자하게 하는 서비스입니다.</b></p>
-  <p class="lede" style="font-size:15pt;color:var(--sub);margin-top:8mm">토큰은 해외 법인(역외 SPC)이 발행합니다. 토큰 프로그램은 솔라나 시험용 네트워크에서 시험 거래 394건으로 돌렸고, 펀드와 투자자는 아직 없는 시범입니다.</p>
+  <p class="lede" style="font-size:15pt;color:var(--sub);margin-top:8mm">토큰은 해외 법인(역외 SPC)이 발행하고, SPC 수탁기관이 서명한 한도까지만 나옵니다. 실적에 연동하는 분배금은 공개된 선박 운항 자료에서 계산합니다. 토큰 프로그램은 솔라나 시험용 네트워크에서 시험 거래 394건으로 돌렸고, 펀드와 투자자는 아직 없는 시범입니다.</p>
   <div class="foot"><span>부산 RWA: 인프라 펀드 토큰화</span><span>1 / 10</span></div>
 </section>
 
@@ -83,11 +83,12 @@ code { font:11pt ui-monospace, Menlo, monospace; word-break:break-all; }
 
 <section class="s">
   <div class="k">왜 블록체인인가</div>
-  <h2>운용사를 믿어야 하는 부분이 줄어듭니다</h2>
-  <table>
+  <h2>토큰이 실물에 묶이고, 운용사를 믿어야 하는 부분이 줄어듭니다</h2>
+  <table style="font-size:12pt">
+    <tr class="hl"><td class="k2">토큰은 수탁기관이 서명한 만큼만 나옵니다</td><td>SPC 수탁기관이 SPC가 가진 국내 펀드 지분에 맞춰 한도에 서명해야 발행됩니다. SPC 운용사가 한도를 직접 올리면 거절됩니다. 지금 체인은 발행 498, 한도 498입니다.</td></tr>
+    <tr class="hl"><td class="k2">분배의 근거 자료가 체인에 남습니다</td><td>보고 기관이 운항 자료의 해시를 올려야 실적 연동 자산의 분배가 풀립니다. 누구나 자료 파일을 체인의 값과 대조할 수 있습니다.</td></tr>
     <tr><td class="k2">청약금이 운용사 손에 먼저 가지 않습니다</td><td>청약금은 프로그램의 금고에 있다가 토큰이 나간 만큼만 풀립니다. 모집이 무산되면 누구든 환불을 실행할 수 있고, 돈은 넣은 사람에게만 돌아갑니다.</td></tr>
-    <tr><td class="k2">정한 규칙을 거래마다 적용합니다</td><td>토큰화 파트너가 정한 규칙(승인된 지갑인지, 상한을 넘는지)을 청약, 발행, 이전 때마다 프로그램이 확인합니다. 규칙을 바꾸는 업그레이드 권한은 여러 자리가 함께 쥐도록 둡니다.</td></tr>
-    <tr><td class="k2">역할이 나뉘어 있습니다</td><td>SPC 운용사, 토큰화 파트너, SPC 수탁기관, 보고 기관의 열쇠가 달라야 하고, 남의 일을 대신 할 수 없습니다.</td></tr>
+    <tr><td class="k2">역할이 나뉘고 규칙은 거래마다 적용됩니다</td><td>SPC 운용사, 토큰화 파트너, SPC 수탁기관, 보고 기관의 열쇠가 달라야 합니다. 승인된 지갑인지, 상한을 넘는지는 청약, 발행, 이전 때마다 프로그램이 확인합니다.</td></tr>
     <tr><td class="k2">국경을 넘는 결제가 간단합니다</td><td>청약과 분배를 스테이블코인으로 하면 해외 송금 단계가 줄어듭니다.</td></tr>
   </table>
   <div class="foot"><span>부산 RWA: 인프라 펀드 토큰화</span><span>4 / 10</span></div>
@@ -141,10 +142,10 @@ code { font:11pt ui-monospace, Menlo, monospace; word-break:break-all; }
   <div class="k">지금까지 만든 것</div>
   <h2>토큰 프로그램은 시험용 네트워크에서 돌아갑니다</h2>
   <div class="row c4" style="margin-bottom:6mm">
-    <div class="box num"><b>394건</b><span>시험용 네트워크의 시험 거래</span></div>
-    <div class="box num"><b>31건</b><span>막혀야 할 거래가 막힌 건수</span></div>
-    <div class="box num"><b>100 / 100</b><span>보유자 수 상한까지 채워서 검증</span></div>
-    <div class="box num"><b>23개</b><span>자동 테스트. 분리 보안 검토 7회</span></div>
+    <div class="box num on"><b style="white-space:nowrap;font-size:26pt">498 / 498</b><span>발행량 / 수탁기관이 서명한 한도</span></div>
+    <div class="box num on"><b style="font-size:26pt">120척</b><span>선박 운항 자료. 해시와 분배액이 체인의 값과 일치</span></div>
+    <div class="box num"><b style="font-size:26pt">394건</b><span>시험 거래. 31건은 막혀야 해서 막힌 거래</span></div>
+    <div class="box num"><b style="font-size:26pt">23개</b><span>자동 테스트. 분리 보안 검토 7회</span></div>
   </div>
   <table style="font-size:12pt">
     <tr><td>한국 거주자의 지갑을 승인하려 한다</td><td class="no">거절</td><td>SPC 운용사가 토큰이 나간 것보다 많은 돈을 꺼내려 한다</td><td class="no">거절</td></tr>
@@ -176,7 +177,7 @@ code { font:11pt ui-monospace, Menlo, monospace; word-break:break-all; }
     <div class="box"><small>범위 밖</small>펀드 설정과 인가, 역외 SPC 설립, 투자자 모집<br>법률 자문<br>시험용 네트워크와 시험용 달러를 썼고, 역할별 열쇠와 업그레이드 권한은 모두 시범 운영자가 갖고 있습니다</div>
   </div>
   <p style="margin-top:7mm"><b>직접 확인하는 방법</b></p>
-  <p style="font-size:13pt">저장소의 <code>app/index.html</code>을 브라우저로 열면 거래 기록이 나오고, 버튼을 눌러 거절되는 거래를 직접 시험할 수 있습니다. 지갑은 필요 없습니다. <code>node scripts/state.mjs</code>로 체인 상태를, <code>node scripts/verify-report.mjs</code>로 선박 보고 자료를 대조합니다.</p>
+  <p style="font-size:13pt">저장소의 <code>app/index.html</code>을 브라우저로 열면 거래 기록이 나오고, 버튼을 눌러 선박 자료를 체인의 값과 대조하고 거절되는 거래를 직접 시험할 수 있습니다. 지갑은 필요 없습니다. <code>node scripts/state.mjs</code>로 체인 상태를, <code>node scripts/verify-report.mjs</code>로 선박 보고 자료를 대조합니다.</p>
   <div class="foot"><span>부산 RWA: 인프라 펀드 토큰화</span><span>10 / 10</span></div>
 </section>
 </body>

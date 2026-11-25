@@ -65,7 +65,7 @@ code { font:8.4pt ui-monospace, Menlo, monospace; word-break:break-all; }
 <section class="page">
   <div class="kicker">부산 RWA · 서비스 안내 · 2026년 11월</div>
   <h1>부산 RWA: 인프라 펀드 토큰화</h1>
-  <p class="lede"><b>부산의 실물자산(RWA)을 담은 펀드에 해외 투자자가 토큰으로 투자하게 하는 서비스입니다.</b> 토큰은 해외 법인(역외 SPC)이 발행하고 해외 투자자에게만 팝니다.</p>
+  <p class="lede"><b>부산의 실물자산(RWA)을 담은 펀드에 해외 투자자가 토큰으로 투자하게 하는 서비스입니다.</b> 토큰은 역외 SPC가 발행하고, SPC 수탁기관이 서명한 한도까지만 나옵니다.</p>
 
   <div class="what">
     <div class="row"><b>무엇을 파나</b><span>국내 선박 설비 펀드에 투자하는 역외 SPC의 지분입니다. 시범에서는 토큰 1개를 1,000달러로 정했습니다.</span></div>
@@ -187,7 +187,7 @@ code { font:8.4pt ui-monospace, Menlo, monospace; word-break:break-all; }
   <div class="kicker">작동 방식</div>
   <h2>싱가포르 투자자 한 명을 따라가 봅니다</h2>
   <div class="steps">
-    <div class="step"><div><b>자격을 확인받습니다</b><span>토큰화 파트너가 해외에 사는 전문투자자인지 확인하고 지갑을 승인합니다. 한국 거주자는 승인되지 않습니다.</span></div></div>
+    <div class="step"><div><b>자격을 확인받습니다</b><span>토큰화 파트너가 해외 전문투자자인지 확인하고 지갑을 승인합니다. 한국 거주자는 승인되지 않습니다.</span></div></div>
     <div class="step"><div><b>역외 SPC에 10만 달러를 청약합니다</b><span>시범에서는 달러 스테이블코인(USDC)으로 냈습니다. 청약금은 SPC 운용사의 계좌가 아니라 프로그램의 금고에 들어갑니다.</span></div></div>
     <div class="step"><div><b>모집이 실패하면 전액 돌려받습니다</b><span>목표 금액이 차지 않으면 누구든 환불을 실행할 수 있고, 돈은 넣은 사람의 계좌로만 돌아갑니다. SPC 운용사는 이 돈을 꺼낼 수 없습니다.</span></div></div>
     <div class="step"><div><b>모집이 성공하면 토큰 100개를 받습니다</b><span>SPC 수탁기관이 "여기까지 발행해도 된다"는 한도에 서명해야 토큰이 나옵니다. SPC는 토큰이 나간 만큼만 꺼내 국내 증권사를 거쳐 국내 펀드 지분을 삽니다.</span></div></div>
@@ -197,8 +197,9 @@ code { font:8.4pt ui-monospace, Menlo, monospace; word-break:break-all; }
 
   <h2 class="gap">왜 블록체인이어야 하나</h2>
   <table>
+    <tr><td class="k">토큰과 분배가 실물 쪽 서명에 묶입니다</td><td>한도 서명 없이는 발행이, 운항 자료 해시 없이는 실적 연동 분배가 안 됩니다.</td></tr>
     <tr><td class="k">청약금이 운용사 손에 먼저 가지 않습니다</td><td>청약금은 금고에 있다가 토큰이 나간 만큼만 풀립니다. 장부만 쓰는 방식에서는 운용사를 믿어야 하는 부분입니다.</td></tr>
-    <tr><td class="k">정한 규칙을 거래마다 적용합니다</td><td>토큰화 파트너가 정한 규칙(승인된 지갑인지, 상한을 넘는지)을 청약·발행·이전 때마다 프로그램이 확인합니다. 규칙을 바꾸는 업그레이드 권한은 여러 자리가 함께 쥐도록 둡니다.</td></tr>
+    <tr><td class="k">정한 규칙을 거래마다 적용합니다</td><td>토큰화 파트너가 정한 규칙(승인된 지갑인지, 상한을 넘는지)을 청약·발행·이전 때마다 프로그램이 확인합니다.</td></tr>
     <tr><td class="k">국경을 넘는 결제가 간단합니다</td><td>청약과 분배를 스테이블코인으로 하면 해외 송금 단계가 줄어듭니다.</td></tr>
   </table>
 
@@ -218,11 +219,11 @@ code { font:8.4pt ui-monospace, Menlo, monospace; word-break:break-all; }
 <section class="page">
   <div class="kicker">지금까지 만든 것</div>
   <h2>프로그램은 시험용 네트워크에서 돌아갑니다</h2>
-  <p>솔라나의 시험용 네트워크에 프로그램을 올리고, 앞 장의 과정을 시험 거래로 돌렸습니다.</p>
+  <p>솔라나의 시험용 네트워크에 프로그램을 올리고, 앞 장의 과정을 시험 거래로 돌렸습니다. 코드를 쓴 쪽과 분리한 보안 검토를 7회 돌렸고(외부 감사 아님), 7차 수정은 재검토 전입니다.</p>
   <div class="cards">
-    <div class="card"><b>394건</b><span>시험 거래. 상한을 시험한 지갑 98개의 거래를 포함합니다</span></div>
-    <div class="card"><b>31건</b><span>그중 막혀야 할 거래가 막힌 건수</span></div>
-    <div class="card"><b>7회</b><span>코드를 쓴 쪽과 분리해 돌린 보안 검토(외부 감사 아님). 7차 수정은 재검토 전입니다</span></div>
+    <div class="card"><b>498 / 498</b><span>발행량 / SPC 수탁기관이 서명한 한도. 한도를 넘는 발행은 거절됩니다</span></div>
+    <div class="card"><b>120척</b><span>공개 선박 운항 자료. 해시와 분배액 4,782.79 USDC가 체인의 값과 같습니다</span></div>
+    <div class="card"><b>394건</b><span>시험 거래. 31건은 막혀야 해서 막힌 거래이고, 301건은 상한을 시험한 지갑 98개의 거래입니다</span></div>
   </div>
   <table class="tight">
     <tr><th>이런 시도를 하면</th><th>결과</th></tr>
@@ -244,7 +245,7 @@ code { font:8.4pt ui-monospace, Menlo, monospace; word-break:break-all; }
 
   <h2 class="gap">직접 확인하는 방법</h2>
   <ol>
-    <li>저장소의 <code>app/index.html</code>을 브라우저로 엽니다. 버튼을 눌러 거절되는 거래를 직접 시험할 수 있습니다.</li>
+    <li>저장소의 <code>app/index.html</code>을 브라우저로 엽니다. 버튼을 눌러 선박 자료를 체인의 값과 대조하고, 거절되는 거래를 직접 시험할 수 있습니다.</li>
     <li><code>npm install &amp;&amp; node scripts/state.mjs</code>로 블록체인의 상태를 직접 읽습니다.</li>
     <li><code>anchor build &amp;&amp; cargo test</code>로 테스트 23개를 돌립니다.</li>
     <li><code>node scripts/verify-report.mjs</code>로 선박 보고 자료가 블록체인의 값과 같은지 대조합니다.</li>

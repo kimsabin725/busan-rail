@@ -22,6 +22,10 @@ const IX = Object.fromEntries(["approve_investor", "attest_holdings", "transfer_
   const i = idl.instructions.find((x) => x.name === n);
   return [n, { disc: i.discriminator, accounts: i.accounts.map((a) => ({ name: a.name, w: !!a.writable, s: !!a.signer })) }];
 }));
+const CSV = "data/emsa_thetis-mrv_2025_v96_korean-operators.csv";
+const u32 = (n) => { const b = Buffer.alloc(4); b.writeUInt32LE(n); return b; };
+const pda2 = (seed, a, b) => PublicKey.findProgramAddressSync([Buffer.from(seed), u32(a), u32(b)], PID)[0].toBase58();
+const check = { file: CSV, b64: fs.readFileSync(path.join(ROOT, CSV)).toString("base64"), report: pda2("report", 4, 2025), record: pda2("dist", 4, 202512), rate: 0.02 };
 const find = (label) => (run.log.find((l) => l.label.includes(label)) ?? {}).sig ?? "";
 const flow = {
   subscribe: find("A가 20만 USDC 청약"),
@@ -47,7 +51,7 @@ const html = `<!doctype html>
 .try button:hover { border-color: #6fb7e6; }
 .try .mine { display: flex; gap: 8px; flex: 1 1 100%; }
 .try input { flex: 1; font: 13px ui-monospace, Menlo, monospace; padding: 9px 11px; border-radius: 8px; border: 1px solid rgba(128,128,128,.55); background: transparent; color: inherit; }
-.try #try-out { flex: 1 1 100%; border: 1px solid rgba(128,128,128,.4); border-radius: 8px; }
+.try #try-out, .try #chk-out { flex: 1 1 100%; border: 1px solid rgba(128,128,128,.4); border-radius: 8px; }
 .try pre { flex: 1 1 100%; margin: 0; font: 12px ui-monospace, Menlo, monospace; white-space: pre-wrap; word-break: break-all; opacity: .7; }
 html { overflow-x: hidden; }
 body { word-break:keep-all; overflow-wrap:anywhere; margin:0; background:var(--bg); color:var(--ink); font:16px/1.6 -apple-system, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif; }
@@ -92,7 +96,7 @@ footer code { font-size:12px; word-break:break-all; }
 <main>
   <div class="tag">솔라나 devnet에서 시험 거래로 돌린 시범 · 시험용 USDC</div>
   <h1>부산 RWA: 인프라 펀드 토큰화</h1>
-  <p class="lede">부산의 실물자산(RWA)을 담은 펀드에 해외 투자자가 토큰으로 투자하게 하는 서비스입니다. 토큰은 역외 SPC가 발행합니다. 이 프로그램은 자격을 확인받은 지갑만 청약하게 하고, 목표에 못 미치면 전액 돌려주고, SPC 수탁기관이 서명한 한도 안에서만 발행하고, 승인된 지갑끼리만 옮기고, 보유량대로 분배합니다. 아래 숫자는 지금 체인에서 읽은 값입니다.</p>
+  <p class="lede">부산의 실물자산(RWA)을 담은 펀드에 해외 투자자가 토큰으로 투자하게 하는 서비스입니다. 토큰은 역외 SPC가 발행하고, SPC 수탁기관이 서명한 한도까지만 나옵니다. 실적에 연동하는 분배금은 체인에 해시를 고정한 선박 운항 자료에서 계산합니다. 그 밖에 이 프로그램은 자격을 확인받은 지갑만 청약하게 하고, 목표에 못 미치면 전액 돌려주고, 승인된 지갑끼리만 옮기게 합니다. 아래 숫자는 지금 체인에서 읽은 값입니다.</p>
 
   <section class="nums" aria-label="현재 상태">
     <div class="num"><b id="n-issued">–</b><span>발행량 / SPC 수탁 서명 한도 (단위)</span></div>
@@ -128,6 +132,14 @@ footer code { font-size:12px; word-break:break-all; }
     </ol>
   </section>
 
+  <h2>실물 자료와 대조하기</h2>
+  <p class="note">시범의 실적 연동 자산은 유럽 공개 배출 보고서에서 뽑은 한국 선사 선박 120척의 운항 자료를 씁니다(펀드 자산 아님). 버튼을 누르면 이 화면에 담긴 자료 파일의 해시를 브라우저가 계산해 체인에 고정된 값과 견주고, 해상 시간으로 계산한 분배액을 체인의 분배 기록과 견줍니다. <a href="../${check.file}">자료 파일</a></p>
+  <section class="try">
+    <button id="chk">선박 자료를 체인의 값과 대조해 본다</button>
+    <div id="chk-out" class="row"><span>아직 누르지 않았습니다.</span></div>
+    <pre id="chk-log"></pre>
+  </section>
+
   <h2>직접 눌러 보기</h2>
   <p class="note">버튼을 누르면 지금 devnet에 올라가 있는 프로그램에 거래를 모의 실행합니다. 지갑도 수수료도 필요 없고 체인의 상태는 바뀌지 않습니다. 결과와 사유는 프로그램이 돌려준 그대로입니다.</p>
   <section class="try">
@@ -156,6 +168,7 @@ footer code { font-size:12px; word-break:break-all; }
 const IX = ${JSON.stringify(IX)};
 const DATA = ${JSON.stringify(data)};
 const FLOW = ${JSON.stringify(flow)};
+const CHECK = ${JSON.stringify(check)};
 const tx = (sig) => "https://explorer.solana.com/tx/" + sig + "?cluster=devnet";
 document.getElementById("pid").textContent = DATA.program;
 document.querySelectorAll("a[data-f]").forEach((a) => { const s = FLOW[a.dataset.f]; if (s) { a.href = tx(s); a.target = "_blank"; a.rel = "noopener"; } else a.remove(); });
@@ -247,6 +260,27 @@ async function tryIt(kind) {
   } catch (e) { show("모의 실행에 실패했습니다: " + e.message, "no", "오류"); }
 }
 document.querySelectorAll("button[data-try]").forEach((bt) => bt.addEventListener("click", () => tryIt(bt.dataset.try)));
+
+document.getElementById("chk").addEventListener("click", async () => {
+  const out = document.getElementById("chk-out"), logEl = document.getElementById("chk-log");
+  const show = (text, cls, code) => { out.innerHTML = ""; const s = document.createElement("span"); s.textContent = text; const p = document.createElement("span"); p.className = "pill " + cls; p.textContent = code; out.append(s, p); };
+  show("대조 중입니다.", "ok", "실행 중");
+  try {
+    const bytes = Uint8Array.from(atob(CHECK.b64), (c) => c.charCodeAt(0));
+    const hex = (u) => Array.from(u, (x) => x.toString(16).padStart(2, "0")).join("");
+    const local = hex(new Uint8Array(await crypto.subtle.digest("SHA-256", bytes)));
+    const get = async (k) => Uint8Array.from(atob((await rpc("getAccountInfo", [k, { encoding: "base64", commitment: "confirmed" }])).value.data[0]), (c) => c.charCodeAt(0));
+    const rep = await get(CHECK.report), rec = await get(CHECK.record);
+    const onChain = hex(rep.slice(16, 48));
+    const lines = new TextDecoder().decode(bytes).trim().split(String.fromCharCode(10)).slice(1);
+    const hours = lines.reduce((t, l) => { const c = l.split(","); return t + Number(c[c.length - 3]); }, 0);
+    const expected = Math.round(hours * CHECK.rate * 1e6);
+    const paid = Number(new DataView(rec.buffer).getBigUint64(16, true));
+    const same = local === onChain && paid === expected;
+    show(same ? "선박 " + lines.length + "척의 자료가 체인에 고정된 값과 같고, 분배액도 이 자료에서 계산한 값과 같습니다." : "자료와 체인의 값이 다릅니다.", same ? "ok" : "no", same ? "일치" : "불일치");
+    logEl.textContent = ["파일의 해시 " + local, "체인의 해시 " + onChain, "해상 시간 합계 " + hours.toFixed(2) + "시간 × 시간당 " + CHECK.rate + " USDC = " + (expected / 1e6).toFixed(6) + " USDC", "체인의 분배 기록 " + (paid / 1e6).toFixed(6) + " USDC"].join("\\n");
+  } catch (e) { show("대조에 실패했습니다: " + e.message, "no", "오류"); }
+});
 
 async function rpc(method, params) {
   const r = await fetch("https://api.devnet.solana.com", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params }) });
