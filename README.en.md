@@ -9,7 +9,7 @@ The structure borrows the premises of Korea's Financial Services Commission inte
 ## What runs today
 
 - Anchor program `programs/rail`: 19 instructions, 23 LiteSVM tests.
-- Seven independent reviews (separate review passes, not an external audit firm). The fourth to seventh covered only the pledge instructions added later; one high, five medium and one low issue were fixed. The seventh pass confirmed the sixth-pass fix; the fixes for its own medium and low findings were not re-reviewed. The first found one high and four medium issues, the second one medium issue; all were fixed. The third found nothing above low; the two low findings are listed as known limits in `docs/DESIGN.md`.
+- Eight independent reviews (separate review passes, not an external audit firm). The fourth to seventh covered only the pledge instructions added later; one high, five medium and one low issue were fixed. The seventh pass confirmed the sixth-pass fix; the fixes for its own medium and low findings were re-reviewed in the eighth pass, which found nothing above low. The first found one high and four medium issues, the second one medium issue; all were fixed. The third found nothing above low; the two low findings are listed as known limits in `docs/DESIGN.md`.
 - Deployed on devnet: `G3QJ3KmrbY97mgg8t7SGwSYYz9MAQ9L7ARwMxBuh5tzk`. Eleven scenes were run as 394 real transactions, 31 of which are rejections recorded on chain. Scene 8 fills the 100-holder limit with 98 test wallets and accounts for 301 of them. Links are in `notes/devnet-run-*.md`.
 - One static page, `app/index.html`, shows the run and reads the live state from devnet.
 
