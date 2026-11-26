@@ -72,12 +72,12 @@ code { font:11pt ui-monospace, Menlo, monospace; word-break:break-all; }
     <div class="arrow">→</div>
     <div class="box"><small>③ 한국</small><b>증권사</b>SPC가 보낸 달러를 원화로 바꾸고 국내 펀드를 SPC에 팝니다.</div>
     <div class="arrow">→</div>
-    <div class="box"><small>④ 한국</small><b>운용사</b>부산 설비 펀드를 운용합니다.</div>
+    <div class="box"><small>④ 한국</small><b>운용사</b>전문투자자 사모펀드를 운용합니다. 선순위 70%는 국내, 후순위 30%는 SPC가 삽니다.</div>
     <div class="arrow">→</div>
     <div class="box"><small>⑤ 부산</small><b>선박 설비</b>선사에 빌려주고 리스료를 받습니다.</div>
   </div>
   <p>청약은 역외 SPC가 받고, 리스료는 ⑤에서 ①로 돌아옵니다. 실제로 돌아가는 것은 토큰 프로그램이고, SPC와 펀드는 설계입니다.</p>
-  <p class="sub">국내 증권사·운용사는 역외 SPC에 출자하지 않고 SPC에서 보수를 받지 않습니다. 결제 통화는 SPC가 정하며 시범에서는 달러 스테이블코인을 썼습니다.</p>
+  <p class="sub">국내 펀드의 기준가는 운용사가 책임지고, 운용사가 맡긴 일반사무관리회사가 계산하며 신탁업자가 확인합니다. 국내 증권사·운용사는 역외 SPC에 출자하지 않고 SPC에서 보수를 받지 않습니다. 결제 통화는 SPC가 정하며 시범에서는 달러 스테이블코인을 썼습니다.</p>
   <div class="foot"><span>부산 RWA: 인프라 펀드 토큰화</span><span>3 / 10</span></div>
 </section>
 
@@ -109,16 +109,16 @@ code { font:11pt ui-monospace, Menlo, monospace; word-break:break-all; }
 
 <section class="s">
   <div class="k">숫자</div>
-  <h2>해외 몫을 후순위로 두면 중간 가정에서 연 5.9%입니다</h2>
+  <h2>해외 몫을 후순위로 두면 중간 가정에서 연 5.4%입니다</h2>
   <table>
     <tr><th>펀드 300억 원 중 해외 몫 90억 원의 연 수익률</th><th class="n">보수적 가정</th><th class="n">중간 가정</th><th class="n">낙관적 가정</th></tr>
-    <tr><td>국내 투자자와 같은 순위로 둘 때</td><td class="n">1.2%</td><td class="n">3.9%</td><td class="n">7.5%</td></tr>
-    <tr class="hl"><td>후순위로 둘 때 (이 설계)</td><td class="n">1.6%</td><td class="n">5.9%</td><td class="n">14.5%</td></tr>
-    <tr><td>후순위이고 만기에 자산의 3%를 돌려받지 못할 때</td><td class="n">−1.3%</td><td class="n">3.5%</td><td class="n">12.7%</td></tr>
+    <tr><td>국내 투자자와 같은 순위로 둘 때</td><td class="n">1.0%</td><td class="n">3.5%</td><td class="n">6.9%</td></tr>
+    <tr class="hl"><td>후순위로 둘 때 (이 설계)</td><td class="n">1.3%</td><td class="n">5.4%</td><td class="n">13.2%</td></tr>
+    <tr><td>후순위이고 만기에 자산의 3%를 돌려받지 못할 때</td><td class="n">−1.6%</td><td class="n">2.9%</td><td class="n">11.4%</td></tr>
   </table>
-  <p class="sub" style="margin-top:5mm">역외 SPC 투자액 대비 내부수익률이며, 리스료에 원금이 섞여 6년간 돌아옵니다. 리스 금리는 5% / 7% / 10%, 중간 가정의 나머지는 선순위 목표 수익 5%, 국내 펀드 보수 1%, 역외 SPC 유지비 연 6,625만 원, 세금 15%(한–싱가포르 조세조약)입니다. 토큰화 플랫폼·법률·환전 비용과 환율 변동은 넣지 않았습니다. 설비 한 대(20억 원) 규모에서는 손실입니다.</p>
+  <p class="sub" style="margin-top:5mm">역외 SPC 투자액 대비 내부수익률이며, 리스료에 원금이 섞여 6년간 돌아옵니다. 리스 금리는 5% / 7% / 10%, 중간 가정의 나머지는 선순위 목표 수익 5%, 국내 펀드 보수 1%, 역외 SPC 유지비 연 6,625만 원, 세금 22%(국내 원천징수. 조약 세율 15%가 인정되면 수익률이 오릅니다)입니다. 토큰화 플랫폼·법률·환전 비용과 환율 변동은 넣지 않았습니다. 설비 한 대(20억 원) 규모에서는 손실입니다.</p>
   <p style="margin-top:5mm">국내 투자자가 선순위 목표 수익을 먼저 받고, 해외 투자자는 손실을 먼저 지는 대신 남는 수익을 가져갑니다. 중간 가정의 리스 금리 7%와 선순위 5%는 공개 자료로 추정한 시장 범위(6~8%, 4~5.5%) 안입니다.</p>
-  <div class="foot"><span>계산: docs/03-경제성.md · 한–싱가포르 조세조약 제10조 · CEO스코어데일리 2026-10-29(대출금리)</span><span>6 / 10</span></div>
+  <div class="foot"><span>계산: docs/03-경제성.md · 법인세법 제98조 · CEO스코어데일리 2026-10-29(대출금리)</span><span>6 / 10</span></div>
 </section>
 
 <section class="s">
@@ -145,7 +145,7 @@ code { font:11pt ui-monospace, Menlo, monospace; word-break:break-all; }
     <div class="box num on"><b style="white-space:nowrap;font-size:26pt">498 / 498</b><span>발행량 / 수탁기관이 서명한 한도</span></div>
     <div class="box num on"><b style="font-size:26pt">120척</b><span>선박 운항 자료. 해시와 분배액이 체인의 값과 일치</span></div>
     <div class="box num"><b style="font-size:26pt">394건</b><span>시험 거래. 31건은 막혀야 해서 막힌 거래</span></div>
-    <div class="box num"><b style="font-size:26pt">23개</b><span>자동 테스트. 분리 보안 검토 7회</span></div>
+    <div class="box num"><b style="font-size:26pt">23개</b><span>자동 테스트. 분리 보안 검토 8회</span></div>
   </div>
   <table style="font-size:12pt">
     <tr><td>한국 거주자의 지갑을 승인하려 한다</td><td class="no">거절</td><td>SPC 운용사가 토큰이 나간 것보다 많은 돈을 꺼내려 한다</td><td class="no">거절</td></tr>
