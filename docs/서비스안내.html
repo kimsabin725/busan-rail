@@ -5,190 +5,275 @@
 <title>부산 RWA: 인프라 펀드 토큰화 · 안내</title>
 <style>
 @page { size: A4; margin: 0; }
-:root { --ink:#16202a; --sub:#566373; --line:#d9dee5; --navy:#0d3b5c; --sea:#e8f1f6; --ok:#1f7a4d; --no:#b3372f; --paper:#ffffff; }
-* { box-sizing: border-box; }
-html, body { margin:0; padding:0; background:var(--paper); color:var(--ink); font:10.6pt/1.7 "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif; word-break:keep-all; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
-.page { width:210mm; height:297mm; padding:20mm 20mm 17mm; position:relative; page-break-after:always; overflow:hidden; }
+:root {
+  --ink:#10222f; --ink2:#34444f; --sub:#66747e; --line:#dce2e6; --rule:#10222f;
+  --mist:#edf2f5; --signal:#c9461a; --signal-tint:#fbefe9; --paper:#fff;
+  --rail:38mm; --gut:6mm;
+}
+* { box-sizing:border-box; }
+html, body { margin:0; padding:0; background:var(--paper); color:var(--ink2); font:9.9pt/1.68 "Pretendard", "Apple SD Gothic Neo", sans-serif; word-break:keep-all; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+b, strong { font-weight:600; color:var(--ink); }
+.page { width:210mm; height:297mm; padding:21mm 18mm 17mm; position:relative; page-break-after:always; overflow:hidden; }
 .page:last-child { page-break-after:auto; }
-.foot { position:absolute; left:20mm; right:20mm; bottom:10mm; display:flex; justify-content:space-between; font-size:8pt; color:var(--sub); border-top:0.5pt solid var(--line); padding-top:2.5mm; }
-.kicker { font-size:8.8pt; letter-spacing:.08em; color:var(--navy); font-weight:700; }
-h1 { font-size:30pt; line-height:1.25; margin:3mm 0 4mm; letter-spacing:-.01em; }
-h2 { font-size:15pt; line-height:1.4; margin:0 0 3mm; color:var(--navy); }
-h2.gap { margin-top:5.5mm; }
-p { margin:0 0 3mm; }
-.lede { font-size:12.6pt; line-height:1.7; color:#243241; margin-bottom:5mm; }
-.sub { color:var(--sub); font-size:9pt; }
-table { width:100%; border-collapse:collapse; font-size:9.6pt; line-height:1.55; margin:1.5mm 0 3mm; }
-th, td { text-align:left; vertical-align:top; padding:2.3mm 2.6mm; border-bottom:0.5pt solid var(--line); }
-th { font-weight:700; color:var(--navy); border-bottom:0.9pt solid var(--navy); white-space:nowrap; }
-td.n, th.n { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
-td.k { font-weight:700; white-space:nowrap; }
-tr.hl td { background:var(--sea); font-weight:600; }
-.three { display:grid; grid-template-columns:1fr 6mm 1fr 6mm 1fr; align-items:stretch; margin:4mm 0 3mm; }
-.box { border:0.6pt solid var(--line); border-radius:2.4mm; padding:4mm; font-size:9.4pt; line-height:1.55; }
-.box.on { background:var(--sea); border-color:var(--navy); }
-.box small { display:block; font-size:8pt; font-weight:700; color:var(--navy); letter-spacing:.04em; margin-bottom:1.2mm; }
-.box b { display:block; font-size:11pt; margin-bottom:1.4mm; }
-.arrow { display:flex; align-items:center; justify-content:center; color:var(--navy); font-size:12pt; }
-.what { border:0.8pt solid var(--navy); border-radius:2.6mm; padding:1.5mm 5mm; margin:1mm 0 0; }
-.what .row { display:grid; grid-template-columns:34mm 1fr; gap:4mm; padding:1.9mm 0; border-bottom:0.5pt solid var(--line); font-size:10.8pt; line-height:1.62; }
-.what .row:last-child { border-bottom:0; }
-.what b { color:var(--navy); }
-.chain { display:grid; grid-template-columns:1fr 5mm 1fr 5mm 1fr 5mm 1fr; align-items:stretch; margin:3mm 0 2.5mm; }
-.chain .box { padding:3.2mm; font-size:8.9pt; }
-.chain .box b { font-size:10.2pt; }
-.chain.c5 { grid-template-columns:1fr 3.5mm 1fr 3.5mm 1fr 3.5mm 1fr 3.5mm 1fr; }
-.chain.c5 .box { padding:2.8mm; font-size:8.4pt; }
-.chain.c5 .box b { font-size:9.8pt; }
-.steps { counter-reset:s; margin:3mm 0 2mm; }
-.step { display:grid; grid-template-columns:9mm 1fr; gap:3mm; padding:1mm 0; border-bottom:0.5pt solid var(--line); }
+
+/* running head + foot: the frame */
+.rh { position:absolute; left:18mm; right:18mm; top:9.5mm; display:grid; grid-template-columns:var(--rail) 1fr auto; column-gap:var(--gut); align-items:baseline; font-size:8pt; color:var(--sub); padding-bottom:2mm; border-bottom:0.5pt solid var(--line); }
+.rh .sec-name { color:var(--signal); font-weight:600; }
+.foot { position:absolute; left:18mm; right:18mm; bottom:9.5mm; display:flex; justify-content:space-between; font-size:8pt; color:var(--sub); font-variant-numeric:tabular-nums; }
+
+/* cover masthead */
+.mast { display:grid; grid-template-columns:var(--rail) 1fr auto; column-gap:var(--gut); font-size:8.4pt; color:var(--sub); padding-bottom:2.5mm; border-bottom:1.2pt solid var(--rule); margin-bottom:9mm; }
+.mast b { color:var(--ink); }
+h1 { font-size:31pt; line-height:1.18; letter-spacing:-.03em; font-weight:700; color:var(--ink); margin:0 0 4.5mm; text-wrap:balance; }
+.lede { font-size:12pt; line-height:1.66; color:var(--ink2); margin:0 0 7mm; }
+
+/* page title on inner pages */
+h2.pt { font-size:17pt; line-height:1.32; letter-spacing:-.025em; font-weight:700; color:var(--ink); margin:0 0 5mm; text-wrap:balance; }
+
+/* rail sections */
+.sec { display:grid; grid-template-columns:var(--rail) 1fr; column-gap:var(--gut); border-top:0.8pt solid var(--rule); padding-top:2.6mm; margin-top:6mm; }
+.sec:first-of-type { margin-top:0; }
+.sec > h2.sh { grid-column:1; margin:0; font-size:11pt; line-height:1.4; font-weight:700; color:var(--ink); letter-spacing:-.01em; }
+.sec > .col { grid-column:2; min-width:0; }
+.sec > .full { grid-column:1 / -1; min-width:0; }
+p { margin:0 0 2.6mm; }
+.sub { color:var(--sub); font-size:8.6pt; line-height:1.6; }
+
+/* key-value rows aligned to the rail */
+.kv > div { display:grid; grid-template-columns:var(--rail) 1fr; column-gap:var(--gut); padding:1.9mm 0; border-bottom:0.5pt solid var(--line); }
+.kv > div:last-child { border-bottom:0; }
+.kv > div > b { font-weight:600; color:var(--ink); }
+.kv.big > div { font-size:10.4pt; line-height:1.62; padding:2.1mm 0; }
+.kv.big > div > b { color:var(--ink); }
+
+/* tables */
+table { width:100%; border-collapse:collapse; font-size:9.2pt; line-height:1.52; margin:0 0 2.4mm; color:var(--ink2); }
+th, td { text-align:left; vertical-align:top; padding:1.7mm 2.4mm 1.7mm 0; border-bottom:0.5pt solid var(--line); }
+th { font-weight:600; font-size:8.2pt; color:var(--sub); padding-top:0; white-space:nowrap; }
+td.k, th.k { width:calc(var(--rail) + var(--gut)); font-weight:600; color:var(--ink); }
+th.k { color:var(--sub); font-weight:600; }
+td.n, th.n { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; padding-right:0; padding-left:3mm; }
+tr.hl td { background:var(--mist); color:var(--ink); }
+tr.hl td.k { width:calc(var(--rail) + var(--gut)); }
+table.tight { font-size:8.8pt; line-height:1.45; } table.tight td { padding-top:1.35mm; padding-bottom:1.35mm; }
+
+/* the route: the one bold element */
+.route { margin:1mm 0 2mm; }
+.route svg { display:block; width:100%; height:auto; }
+.stops { display:grid; grid-template-columns:repeat(5, 1fr); column-gap:3mm; margin-top:-1mm; }
+.stop { font-size:8.5pt; line-height:1.5; color:var(--ink2); }
+.stop small { display:block; font-size:7.8pt; color:var(--sub); font-weight:600; letter-spacing:.02em; }
+.stop b { display:block; font-size:10.2pt; color:var(--ink); margin:.4mm 0 .8mm; }
+.stop.on b { color:var(--signal); }
+
+/* figures strip (no cards) */
+.figs { display:grid; grid-template-columns:repeat(3, 1fr); margin:0 0 5mm; border-top:1.2pt solid var(--rule); border-bottom:0.5pt solid var(--line); }
+.figs > div { padding:3mm 4mm 3.2mm 0; }
+.figs > div + div { padding-left:4mm; border-left:0.5pt solid var(--line); }
+.figs b { display:block; font-size:21pt; line-height:1.1; letter-spacing:-.03em; font-weight:700; color:var(--ink); font-variant-numeric:tabular-nums; }
+.figs span { display:block; font-size:8.4pt; line-height:1.48; color:var(--sub); margin-top:1.6mm; }
+
+/* steps: a real sequence, numbers in the rail */
+.steps { counter-reset:s; }
+.step { display:grid; grid-template-columns:var(--rail) 1fr; column-gap:var(--gut); padding:1.7mm 0; border-bottom:0.5pt solid var(--line); }
 .step:last-child { border-bottom:0; }
-.step::before { counter-increment:s; content:counter(s); width:7.5mm; height:7.5mm; border-radius:50%; background:var(--navy); color:#fff; font-weight:700; font-size:9.6pt; display:flex; align-items:center; justify-content:center; margin-top:0.6mm; }
+.step::before { counter-increment:s; content:counter(s); font-size:15pt; line-height:1.1; font-weight:300; color:var(--signal); font-variant-numeric:tabular-nums; }
 .step b { display:block; }
-.step span { color:#3a4655; }
-.cards { display:grid; grid-template-columns:repeat(3, 1fr); gap:3.5mm; margin:3mm 0 4mm; }
-.card { border:0.6pt solid var(--line); border-radius:2.4mm; padding:4mm; }
-.card b { display:block; font-size:18pt; line-height:1.15; color:var(--navy); font-variant-numeric:tabular-nums; }
-.card span { font-size:8.8pt; color:var(--sub); line-height:1.45; display:block; margin-top:1.4mm; }
-.note { font-size:9pt; color:#3a4655; border-left:1.8pt solid var(--no); padding:2mm 0 2mm 3.5mm; margin:4mm 0 0; }
-.gloss { display:grid; grid-template-columns:1fr 1fr; gap:0 7mm; font-size:9pt; line-height:1.55; }
-.gloss div { padding:1.8mm 0; border-bottom:0.5pt solid var(--line); }
-.gloss b { color:var(--navy); }
-.src { font-size:7.9pt; color:var(--sub); line-height:1.55; }
-ol { margin:0 0 3mm; padding-left:5.5mm; } li { margin:1mm 0; }
-table.tight { font-size:9pt; line-height:1.45; } table.tight th, table.tight td { padding:1.5mm 2.2mm; }
-code { font:8.4pt ui-monospace, Menlo, monospace; word-break:break-all; }
+
+.gloss { display:grid; grid-template-columns:1fr 1fr; gap:0 6mm; font-size:8.8pt; line-height:1.52; }
+.gloss div { padding:1.5mm 0; border-bottom:0.5pt solid var(--line); }
+.src { font-size:7.6pt; color:var(--sub); line-height:1.55; margin:0; }
+ol { margin:0 0 2mm; padding-left:5mm; } li { margin:.8mm 0; } li::marker { color:var(--signal); font-weight:600; font-variant-numeric:tabular-nums; }
+code { font:8.1pt ui-monospace, Menlo, monospace; word-break:break-all; color:var(--ink); }
+
+.fig { margin:0; }
+.fig svg { display:block; width:100%; height:auto; }
+.fig.stairs svg { width:108mm; }
+td.k small { display:block; font-weight:400; color:var(--sub); font-size:8.2pt; line-height:1.4; margin-top:.4mm; }
+td.scale span { display:block; font-variant-numeric:tabular-nums; color:var(--ink); font-weight:600; }
+td.scale svg.bar { display:block; width:40mm; height:1.6mm; margin-top:1mm; }
 </style>
 </head>
 <body>
-
 <section class="page">
-  <div class="kicker">부산 RWA · 서비스 안내 · 2026년 11월</div>
+  <div class="mast"><b>부산 RWA</b><span>서비스 안내</span><span>2026년 11월</span></div>
   <h1>부산 RWA: 인프라 펀드 토큰화</h1>
   <p class="lede"><b>부산의 실물자산(RWA)을 담은 펀드에 해외 투자자가 토큰으로 투자하게 하는 서비스입니다.</b> 토큰은 역외 SPC가 발행하고, SPC 수탁기관이 서명한 한도까지만 나옵니다.</p>
 
-  <div class="what">
-    <div class="row"><b>무엇을 파나</b><span>국내 선박 설비 펀드에 투자하는 역외 SPC의 지분입니다. 시범에서는 토큰 1개를 1,000달러로 정했습니다.</span></div>
-    <div class="row"><b>누구에게 파나</b><span>역외 SPC가 해외 전문투자자에게만 사모로 팝니다. 한국 거주자는 살 수 없습니다.</span></div>
-    <div class="row"><b>투자자가 받는 것</b><span>선사가 내는 설비 리스료에서 국내 선순위 몫과 비용을 뗀 나머지입니다(후순위). 가진 토큰 수대로 받습니다. 국내 세금 22%를 뗀 금액이고, 조약 세율이 인정되면 환급분을 추가로 나눕니다.</span></div>
-    <div class="row"><b>왜 해외에서 파나</b><span>국내 토큰증권 제도는 2027년 2월 4일 시행입니다. 금융위원회는 2026년 8월 회신(260142)에서, 국내 금융사와 이해관계가 없는 역외 기관투자자가 국내 MMF를 담은 역외 펀드 증권을 해외 투자자에게만 사모로 토큰 발행하고 국내 재판매를 전적으로 막는 구조는 전자증권법 적용 대상이 아닌 것으로 판단된다고 답했습니다. 실물자산 펀드에 쓰는 것은 법령해석을 따로 받을 계획입니다.</span></div>
-    <div class="row"><b>지금 상태</b><span>시험용 네트워크에서 시험 거래 394건으로 돌린 시범입니다. 펀드와 투자자는 아직 없습니다.</span></div>
+  <div class="kv big" style="border-top:0.8pt solid var(--rule)">
+    <div><b>무엇을 파나</b><span>국내 선박 설비 펀드에 투자하는 역외 SPC의 지분입니다. 시범에서는 토큰 1개를 1,000달러로 정했습니다.</span></div>
+    <div><b>누구에게 파나</b><span>역외 SPC가 해외 전문투자자에게만 사모로 팝니다. 한국 거주자는 살 수 없습니다.</span></div>
+    <div><b>투자자가 받는 것</b><span>선사가 내는 설비 리스료에서 국내 선순위 몫과 비용을 뗀 나머지입니다(후순위). 가진 토큰 수대로 받습니다. 국내 세금 22%를 뗀 금액이고, 조약 세율이 인정되면 환급분을 추가로 나눕니다.</span></div>
+    <div><b>왜 해외에서 파나</b><span>국내 토큰증권 제도는 2027년 2월 4일 시행입니다. 금융위원회는 2026년 8월 회신(260142)에서, 국내 금융사와 이해관계가 없는 역외 기관투자자가 국내 MMF를 담은 역외 펀드 증권을 해외 투자자에게만 사모로 토큰 발행하고 국내 재판매를 전적으로 막는 구조는 전자증권법 적용 대상이 아닌 것으로 판단된다고 답했습니다. 실물자산 펀드에 쓰는 것은 법령해석을 따로 받을 계획입니다.</span></div>
+    <div><b>지금 상태</b><span>시험용 네트워크에서 시험 거래 394건으로 돌린 시범입니다. 펀드와 투자자는 아직 없습니다.</span></div>
   </div>
 
-  <h2 class="gap">돈이 가는 길</h2>
-  <div class="chain c5">
-    <div class="box"><small>① 해외</small><b>투자자 (LP)</b>역외 SPC의 토큰을 삽니다.</div>
-    <div class="arrow">→</div>
-    <div class="box on"><small>② 싱가포르</small><b>역외 SPC</b>VCC 하위펀드. 별도 운용사가 운용하고 지분을 토큰으로 발행합니다.</div>
-    <div class="arrow">→</div>
-    <div class="box"><small>③ 한국</small><b>증권사</b>SPC가 보낸 달러를 원화로 바꾸고 국내 펀드를 SPC에 팝니다.</div>
-    <div class="arrow">→</div>
-    <div class="box"><small>④ 한국</small><b>운용사</b>전문투자자 사모펀드를 운용합니다. 선순위 70%는 국내 전문투자자, 후순위 30%는 SPC가 삽니다.</div>
-    <div class="arrow">→</div>
-    <div class="box"><small>⑤ 부산</small><b>선박 설비</b>설비를 사서 선사에 빌려줍니다.</div>
+  <div class="sec">
+    <h2 class="sh">돈이 가는 길</h2>
+    <div class="full" style="margin-top:3mm">
+      <div class="route">
+        <svg viewBox="0 0 174 17" aria-hidden="true">
+          <defs>
+            <marker id="ah" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="4" markerHeight="4" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#10222f"/></marker>
+            <marker id="ah2" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="4" markerHeight="4" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#c9461a"/></marker>
+          </defs>
+          <line x1="4" y1="5" x2="170" y2="5" stroke="#10222f" stroke-width=".5" marker-end="url(#ah)"/>
+          <path d="M170 9.5 L170 13 L4 13 L4 9.5" fill="none" stroke="#c9461a" stroke-width=".5" stroke-dasharray="1.4 .9" marker-end="url(#ah2)"/>
+          <g font-family="Pretendard, sans-serif" font-weight="600" font-size="2.9" text-anchor="middle">
+            <circle cx="4" cy="5" r="3" fill="#fff" stroke="#10222f" stroke-width=".5"/><text x="4" y="6.05" fill="#10222f">1</text>
+            <circle cx="40.5" cy="5" r="3" fill="#c9461a"/><text x="40.5" y="6.05" fill="#fff">2</text>
+            <circle cx="77" cy="5" r="3" fill="#fff" stroke="#10222f" stroke-width=".5"/><text x="77" y="6.05" fill="#10222f">3</text>
+            <circle cx="113.5" cy="5" r="3" fill="#fff" stroke="#10222f" stroke-width=".5"/><text x="113.5" y="6.05" fill="#10222f">4</text>
+            <circle cx="150" cy="5" r="3" fill="#fff" stroke="#10222f" stroke-width=".5"/><text x="150" y="6.05" fill="#10222f">5</text>
+          </g>
+          <g font-family="Pretendard, sans-serif" font-size="2.5" font-weight="600">
+            <text x="10" y="3.4" fill="#66747e">청약금</text>
+            <text x="87" y="15.6" fill="#c9461a" text-anchor="middle">리스료</text>
+          </g>
+        </svg>
+      </div>
+      <div class="stops">
+        <div class="stop"><small>① 해외</small><b>투자자</b>역외 SPC의 토큰을 삽니다.</div>
+        <div class="stop on"><small>② 싱가포르</small><b>역외 SPC</b>VCC 하위펀드. 별도 운용사가 운용하고 지분을 토큰으로 발행합니다.</div>
+        <div class="stop"><small>③ 한국</small><b>증권사</b>SPC가 보낸 달러를 원화로 바꾸고 국내 펀드를 SPC에 팝니다.</div>
+        <div class="stop"><small>④ 한국</small><b>운용사</b>전문투자자 사모펀드를 운용합니다. 선순위 70%는 국내 전문투자자, 후순위 30%는 SPC가 삽니다.</div>
+        <div class="stop"><small>⑤ 부산</small><b>선박 설비</b>선사가 리스로 쓰는 설비. 펀드는 그 리스채권을 삽니다.</div>
+      </div>
+    </div>
   </div>
-  <p>청약은 역외 SPC가 받고, 리스료는 ⑤에서 ①로 돌아옵니다. 만든 것은 ②가 쓰는 토큰 프로그램이고 SPC와 펀드는 설계입니다. 국내 증권사·운용사는 SPC에 출자하지 않고 SPC에서 보수를 받지 않습니다. 결제 통화(달러, 스테이블코인, 유로 등)는 SPC가 정하며 시범에서는 USDC를 썼습니다.</p>
-
-  <h2 class="gap">실물자산은 정확히 무엇인가</h2>
-  <p><b>배에 다는 환경 설비를 사서 선사에 빌려주고 받는 리스료입니다.</b> 선사는 정해진 날에 정해진 금액을 냅니다. 대상은 스크러버(배기가스의 황 제거), 선박평형수처리설비, 육상 전원 설비, 연료 절감 장치입니다. 스크러버 설치비는 배 크기에 따라 20억~100억 원이고, 첫 자산인 부산 실증 사업(DB증권·마리나체인의 선박 설비 토큰증권 실증)의 설비는 약 20억 원입니다.</p>
-
-  <div class="foot"><span>부산 RWA: 인프라 펀드 토큰화</span><span>1 / 6</span></div>
+  <div class="sec" style="border-top:0; padding-top:0; margin-top:3mm">
+    <div class="col" style="grid-column:2">
+      <p>청약은 역외 SPC가 받고, 리스료는 ⑤에서 ①로 돌아옵니다. 만든 것은 ②가 쓰는 토큰 프로그램이고 SPC와 펀드는 설계입니다. 국내 증권사·운용사는 SPC에 출자하지 않고 SPC에서 보수를 받지 않습니다. 결제 통화(달러, 스테이블코인, 유로 등)는 SPC가 정하며 시범에서는 USDC를 썼습니다.</p>
+    </div>
+  </div>
+  <div class="foot"><span>부산 RWA: 인프라 펀드 토큰화</span><span>1 / 7</span></div>
 </section>
 
 <section class="page">
-  <div class="kicker">참여하는 곳이 얻는 것</div>
-  <h2>펀드가 300억 원이 되면 각자 이것을 얻습니다</h2>
-  <div class="cards">
-    <div class="card"><b>90억 원</b><span>부산 설비로 들어오는 해외 자금(약 680만 달러, 1달러 1,325원). 펀드의 후순위 30%를 역외 SPC가 산다고 가정했습니다</span></div>
-    <div class="card"><b>6년</b><span>리스료를 나눠 받는 기간이자 토큰의 만기(가정). 그동안 분배가 솔라나에서 이뤄집니다</span></div>
-    <div class="card"><b>연 3억 원</b><span>국내 운용·판매·수탁이 나누는 국내 펀드 보수. 비용을 포함해 연 1%를 가정했습니다</span></div>
+  <div class="rh"><span class="sec-name">참여하는 곳이 얻는 것</span><span></span><span>부산 RWA: 인프라 펀드 토큰화</span></div>
+  <h2 class="pt">펀드가 300억 원이 되면 각자 이것을 얻습니다</h2>
+  <div class="figs">
+    <div><b>90억 원</b><span>부산 설비로 들어오는 해외 자금(약 680만 달러, 1달러 1,325원). 펀드의 후순위 30%를 역외 SPC가 산다고 가정했습니다</span></div>
+    <div><b>6년</b><span>리스료를 나눠 받는 기간이자 토큰의 만기(가정). 그동안 분배가 솔라나에서 이뤄집니다</span></div>
+    <div><b>연 3억 원</b><span>국내 운용·판매·수탁이 나누는 국내 펀드 보수. 비용을 포함해 연 1%를 가정한 첫해 금액이고, 원금이 줄면서 함께 줄어듭니다</span></div>
   </div>
-  <table>
-    <tr><th>자리</th><th>회사 예시</th><th>얻는 것</th></tr>
-    <tr><td class="k">부산</td><td>부산시, 부산항</td><td>해외 자금이 부산의 선박과 항만 설비로 들어옵니다. 부산 실증 사업이 투자 상품으로 이어지고, 다음 단계는 부산항 인프라입니다</td></tr>
-    <tr><td class="k">국내 판매</td><td>DB증권</td><td>설비에 투자금을 댈 곳이 생겨 부산 실증 사업을 상품으로 낼 수 있습니다. 국내 전문투자자에게 선순위 펀드를 팔고 국내 펀드의 판매 보수를 받습니다. 전문투자자에게만 파는 일반 사모펀드는 계열사 펀드 판매 한도 계산에서 빠집니다(금융투자업규정 별표 12의2)</td></tr>
-    <tr><td class="k">국내 운용</td><td>DB자산운용</td><td>해외 자금만큼 운용 자산이 늘어납니다. 300억 원 중 90억 원이 해외에서 옵니다</td></tr>
-    <tr><td class="k">설비 실적 보고</td><td>마리나체인</td><td>선박의 운항·배출 보고가 금융 상품의 보고 자료가 됩니다. 시범에서는 실적 연동 자산을 하나 넣어, 보고 자료의 해시가 체인에 올라와야 분배가 풀리게 했습니다. 시험 자료는 유럽 공개 배출 보고서의 한국 선사 선박 120척 자료(펀드 자산 아님)입니다</td></tr>
-    <tr class="hl"><td class="k">블록체인</td><td>솔라나</td><td>한국 실물자산을 기초로 한 역외 토큰이 솔라나에서 발행되고, 청약과 분배가 솔라나 위에서 이뤄집니다. 역외 토큰의 기초자산이 MMF에서 실물자산 펀드로 넓어지는 사례입니다</td></tr>
-    <tr><td class="k">역외 SPC 운용사</td><td>싱가포르 펀드운용업 인가 운용사</td><td>한국 실물자산에 투자하는 VCC 하위펀드를 운용하고 운용 보수를 받습니다. 후순위 조건도 SPC가 스스로 정해 청약합니다</td></tr>
-    <tr><td class="k">토큰화 파트너</td><td>싱가포르의 인가 토큰화 사업자</td><td>한국의 RWA 상품을 자기 플랫폼에 올리고 발행과 유통 수익을 얻습니다</td></tr>
-    <tr><td class="k">선사</td><td>부산 소재 선사, 부산항 기항 선사</td><td>환경 규제에 맞출 설비 값을 한꺼번에 내지 않고 리스료로 나눠 냅니다</td></tr>
-    <tr><td class="k">해외 투자자</td><td>싱가포르, 홍콩의 전문투자자</td><td>한국 선박 설비의 리스 수익을 받습니다. 후순위라 손실을 먼저 지고, 가정에 따라 연 1.3~13.2%입니다</td></tr>
-  </table>
-  <p class="sub">회사는 예시이며 어느 회사와도 협의하지 않았습니다. 한국 회사는 역외 SPC 운용사와 토큰화 파트너를 고르지 않고, SPC에 출자하지 않으며, SPC의 비용과 수익에 관여하지 않습니다. 금융위 회신이 국내 금융사와 경제적·법률적 이해관계가 없는 역외 기관을 전제로 하고, 사실상 동일인이면 판단이 달라질 수 있다고 했기 때문입니다.</p>
-  <div class="foot"><span>부산 RWA: 인프라 펀드 토큰화</span><span>2 / 6</span></div>
-</section>
-
-<section class="page">
-  <div class="kicker">확장, 수익, 역할</div>
-  <h2>어떻게 키우나</h2>
-  <p>첫 편입 자산은 부산 실증 사업의 스크러버 한 대이고, 아직 매입·리스 계약 전입니다. 이 사업을 두고 업계에서는 설비에 누가 먼저 투자할지가 문제이고, 규모가 수백억 원은 되어야 사업성이 있다는 지적이 나왔습니다. 그래서 세 단계로 키웁니다. 자산을 더 담고 한도를 올려 추가 발행하는 과정은 시험용 네트워크에서 돌렸습니다.</p>
-  <table class="tight">
-    <tr><th>단계</th><th>담는 자산</th><th class="n">펀드 규모</th><th>근거</th></tr>
-    <tr><td class="k">1단계</td><td>부산 실증 설비 한 대</td><td class="n">약 20억 원</td><td>구조를 실제로 돌려 보는 단계입니다</td></tr>
-    <tr class="hl"><td class="k">2단계</td><td>선사 한 곳이 가진 배 여러 척의 설비</td><td class="n">300억 원</td><td>업계 전체로 2019년 정부 지원 사업은 168척에 대출 3,955억 원이었습니다. 현대상선은 19척 설치용으로 1,533억 원 펀드를 조성했습니다</td></tr>
-    <tr><td class="k">3단계</td><td>부산항 인프라</td><td class="n">그 이상</td><td>항만 도로 대출의 대주나 새 부두 사업의 투자자로 들어갑니다</td></tr>
-  </table>
-
-  <h2 class="gap">해외 투자자가 받는 수익</h2>
-  <p>해외 몫은 후순위입니다. 국내 투자자가 선순위 목표 수익을 먼저 받고, 해외 투자자는 손실을 먼저 지는 대신 남는 수익을 가져갑니다. 설비 한 대(20억 원) 규모에서는 고정 비용 때문에 손실입니다.</p>
-  <table class="tight">
-    <tr><th>펀드 300억 원 중 해외 몫 90억 원의 연 수익률</th><th class="n">보수적 가정</th><th class="n">중간 가정</th><th class="n">낙관적 가정</th></tr>
-    <tr><td>국내 투자자와 같은 순위로 둘 때</td><td class="n">1.0%</td><td class="n">3.5%</td><td class="n">6.9%</td></tr>
-    <tr class="hl"><td>후순위로 둘 때 (이 설계)</td><td class="n">1.3%</td><td class="n">5.4%</td><td class="n">13.2%</td></tr>
-    <tr><td>후순위이고 만기에 자산의 3%를 돌려받지 못할 때</td><td class="n">−1.6%</td><td class="n">2.9%</td><td class="n">11.4%</td></tr>
-  </table>
-  <p class="sub">역외 SPC 투자액 대비 내부수익률이며, 리스료에 원금이 섞여 6년간 돌아옵니다. 리스 금리는 5% / 7% / 10%, 중간 가정의 나머지는 선순위 목표 수익 5%, 국내 펀드 보수 1%, 역외 SPC 유지비 연 6,625만 원, 세금 22%(국내 원천징수. 조약 세율 15%가 인정되면 수익률이 오릅니다)입니다. 토큰화 플랫폼·법률·환전 비용과 환율 변동은 넣지 않았습니다. 중간 가정의 리스 금리 7%와 선순위 5%는 공개 자료로 추정한 시장 범위(6~8%, 4~5.5%) 안입니다.</p>
-  <h2 class="gap">자리마다 하는 일</h2>
-  <table class="tight">
-    <tr><td class="k">국내 운용사</td><td>사모 투자신탁(선순위 70% 국내, 후순위 30% SPC)을 운용하고 기준가를 책임집니다</td></tr>
+  <figure class="fig"><svg viewBox="0 0 174 87" font-family="Pretendard, sans-serif" aria-label="참여자 구조"><defs><marker id="pa" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="3.6" markerHeight="3.6" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#10222f"/></marker><marker id="pb" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="3.6" markerHeight="3.6" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#c9461a"/></marker></defs><rect x="0" y="6" width="30" height="66" rx="2" fill="#edf2f5"/><text x="2.5" y="11" font-size="2.5" font-weight="700" fill="#66747e" letter-spacing=".15">해외</text><rect x="33" y="6" width="40" height="66" rx="2" fill="#edf2f5"/><text x="35.5" y="11" font-size="2.5" font-weight="700" fill="#66747e" letter-spacing=".15">싱가포르</text><rect x="76" y="6" width="52" height="66" rx="2" fill="#edf2f5"/><text x="78.5" y="11" font-size="2.5" font-weight="700" fill="#66747e" letter-spacing=".15">한국</text><rect x="131" y="6" width="43" height="66" rx="2" fill="#edf2f5"/><text x="133.5" y="11" font-size="2.5" font-weight="700" fill="#66747e" letter-spacing=".15">부산</text><rect x="3" y="16" width="24" height="11" rx="1.6" fill="#fff" stroke="#10222f" stroke-width=".35"/><text x="5.2" y="20.6" font-size="2.9" font-weight="700" fill="#10222f">해외 투자자</text><text x="5.2" y="24.6" font-size="2.35" fill="#66747e">싱가포르, 홍콩</text><rect x="36" y="16" width="34" height="11" rx="1.6" fill="#fbefe9" stroke="#c9461a" stroke-width=".35"/><text x="38.2" y="20.6" font-size="2.9" font-weight="700" fill="#c9461a">역외 SPC 운용사</text><text x="38.2" y="24.6" font-size="2.35" fill="#66747e">펀드운용업 인가 운용사</text><rect x="36" y="33" width="34" height="11" rx="1.6" fill="#fff" stroke="#10222f" stroke-width=".35"/><text x="38.2" y="37.6" font-size="2.9" font-weight="700" fill="#10222f">토큰화 파트너</text><text x="38.2" y="41.6" font-size="2.35" fill="#66747e">인가 토큰화 사업자</text><rect x="79" y="16" width="46" height="11" rx="1.6" fill="#fff" stroke="#10222f" stroke-width=".35"/><text x="81.2" y="20.6" font-size="2.9" font-weight="700" fill="#10222f">국내 판매</text><text x="81.2" y="24.6" font-size="2.35" fill="#66747e">예: DB증권</text><rect x="79" y="29" width="46" height="14" rx="1.6" fill="#fff" stroke="#10222f" stroke-width=".35"/><text x="81.2" y="33.2" font-size="2.9" font-weight="700" fill="#10222f">국내 운용</text><text x="81.2" y="37.1" font-size="2.35" fill="#66747e">예: DB자산운용 · 일반 사모 투자신탁</text><text x="81.2" y="40.8" font-size="2.35" fill="#66747e">선순위 70 국내 / 후순위 30 SPC</text><rect x="79" y="45" width="46" height="11" rx="1.6" fill="#fff" stroke="#10222f" stroke-width=".35"/><text x="81.2" y="49.6" font-size="2.9" font-weight="700" fill="#10222f">기준가 산정</text><text x="81.2" y="53.6" font-size="2.35" fill="#66747e">일반사무관리회사 (운용사가 위탁)</text><rect x="79" y="58" width="46" height="11" rx="1.6" fill="#fff" stroke="#10222f" stroke-width=".35"/><text x="81.2" y="62.6" font-size="2.9" font-weight="700" fill="#10222f">설비 실적 보고</text><text x="81.2" y="66.6" font-size="2.35" fill="#66747e">예: 마리나체인</text><rect x="134" y="16" width="37" height="11" rx="1.6" fill="#fff" stroke="#10222f" stroke-width=".35"/><text x="136.2" y="20.6" font-size="2.9" font-weight="700" fill="#10222f">부산</text><text x="136.2" y="24.6" font-size="2.35" fill="#66747e">부산시, 부산항</text><rect x="134" y="33" width="37" height="11" rx="1.6" fill="#fff" stroke="#10222f" stroke-width=".35"/><text x="136.2" y="37.6" font-size="2.9" font-weight="700" fill="#10222f">선사</text><text x="136.2" y="41.6" font-size="2.35" fill="#66747e">부산 소재 선사, 부산항 기항 선사</text><line x1="27.4" y1="21.5" x2="35.4" y2="21.5" stroke="#10222f" stroke-width=".4" marker-end="url(#pa)"/><line x1="70.4" y1="21.5" x2="78.4" y2="21.5" stroke="#10222f" stroke-width=".4" marker-end="url(#pa)"/><line x1="125.4" y1="21.5" x2="133.4" y2="21.5" stroke="#10222f" stroke-width=".4" marker-end="url(#pa)"/><line x1="74.5" y1="4" x2="74.5" y2="74" stroke="#c9461a" stroke-width=".45" stroke-dasharray="1.2 .9"/><text x="74.5" y="2.6" font-size="2.3" font-weight="700" fill="#c9461a" text-anchor="middle">출자·보수 없음</text><rect x="0" y="75" width="73" height="10" rx="2" fill="#10222f"/><text x="3" y="81.2" font-size="2.9" font-weight="700" fill="#fff">솔라나</text><text x="17" y="81.2" font-size="2.4" fill="#c9d3da">청약과 분배가 솔라나 위에서 이뤄집니다</text><line x1="15" y1="27.2" x2="15" y2="74.5" stroke="#10222f" stroke-width=".3" stroke-dasharray=".8 .7"/><line x1="53" y1="44.2" x2="53" y2="74.5" stroke="#10222f" stroke-width=".3" stroke-dasharray=".8 .7"/></svg></figure>
+  <div class="sec" style="margin-top:6mm">
+    <h2 class="sh">실물자산은 정확히 무엇인가</h2>
+    <div class="col">
+      <p><b>배에 다는 환경 설비를 선사에 빌려주고 받는 리스료입니다.</b> 리스회사의 금융리스 채권을 펀드가 삽니다. 대상은 스크러버, 선박평형수처리설비, 육상 전원 설비, 연료 절감 장치입니다. 첫 자산은 부산 실증에서 거론된 스크러버 한 건(설치비 약 20억 원으로 보도)으로 가정했습니다.</p>
+    </div>
+  </div>
+  <div class="sec" style="margin-top:6mm">
+    <h2 class="sh">자리마다 하는 일</h2>
+    <div class="full">
+      <table class="tight">
+        <tr><td class="k">국내 운용사</td><td>사모 투자신탁(선순위 70% 국내, 후순위 30% SPC)을 운용하고 기준가를 책임집니다</td></tr>
         <tr><td class="k">기준가 산정</td><td>운용사가 맡긴 일반사무관리회사가 국내 펀드 기준가를 계산합니다</td></tr>
-    <tr><td class="k">국내 증권사</td><td>국내 펀드를 역외 SPC에 팔고, SPC가 보낸 달러를 원화로 바꿉니다</td></tr>
-    <tr><td class="k">역외 SPC 운용사</td><td>SPC를 운용하고 청약 개시·자산 등록·분배금 입금에 서명합니다(프로그램의 발행인 열쇠). 국내 금융사와 이해관계가 없는 해외 회사입니다</td></tr>
-    <tr><td class="k">토큰화 파트너</td><td>발행·이전 규칙과 자격 확인 방식을 정하고 투자자 지갑을 승인합니다(자격 확인 열쇠)</td></tr>
-    <tr><td class="k">실물자산 수탁</td><td>국내 펀드 재산(리스 채권)을 보관하고 기준가를 확인합니다. 국내 신탁업자가 맡습니다</td></tr>
-    <tr><td class="k">역외 SPC 수탁</td><td>SPC 재산을 보관하고 발행 한도에 서명합니다. 세금 환급 청구 중엔 한도를 올리지 않습니다</td></tr>
+        <tr><td class="k">국내 증권사</td><td>국내 펀드를 역외 SPC에 팔고, SPC가 보낸 달러를 원화로 바꿉니다</td></tr>
+        <tr><td class="k">역외 SPC 운용사</td><td>SPC를 운용하고 청약 개시·자산 등록·분배금 입금에 서명합니다(프로그램의 발행인 열쇠). 국내 금융사와 이해관계가 없는 해외 회사입니다</td></tr>
+        <tr><td class="k">토큰화 파트너</td><td>발행·이전 규칙과 자격 확인 방식을 정하고 투자자 지갑을 승인합니다(자격 확인 열쇠)</td></tr>
+        <tr><td class="k">실물자산 수탁</td><td>국내 펀드 재산(리스 채권)을 보관하고 기준가를 확인합니다. 국내 신탁업자가 맡습니다</td></tr>
+        <tr><td class="k">역외 SPC 수탁</td><td>SPC 재산을 보관하고 발행 한도에 서명합니다. 운영 규칙상 세금 환급 청구 중엔 올리지 않습니다</td></tr>
         <tr><td class="k">SPC 사무관리인</td><td>SPC 순자산가치를 계산해 공시합니다. 체인에 올리는 장치(오라클)는 대출 시장 단계에서 붙입니다</td></tr>
-    <tr><td class="k">설비 실적 보고</td><td>운항·실적 보고 자료의 해시를 올립니다(보고 열쇠)</td></tr>
-    <tr><td class="k">프로그램 업그레이드</td><td>시범에서는 운영자가 갖고 있습니다. 실제로는 여러 자리가 함께 서명해야 바꿀 수 있게 둡니다</td></tr>
+        <tr><td class="k">설비 실적 보고</td><td>운항·실적 보고 자료의 해시를 올립니다(보고 열쇠)</td></tr>
+        <tr><td class="k" style="border-bottom:0">프로그램 업그레이드</td><td style="border-bottom:0">시범에서는 운영자가 갖고 있습니다. 실제로는 여러 자리가 함께 서명해야 바꿀 수 있게 둡니다</td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="foot"><span>부산 RWA: 인프라 펀드 토큰화</span><span>2 / 7</span></div>
+</section>
+
+<section class="page">  <div class="rh"><span class="sec-name">참여하는 곳이 얻는 것</span><span></span><span>부산 RWA: 인프라 펀드 토큰화</span></div>
+  <h2 class="pt">자리마다 얻는 것</h2>
+  <table>
+    <tr><th class="k">자리 · 회사 예시</th><th>얻는 것</th></tr>
+    <tr><td class="k">부산<small>부산시, 부산항</small></td><td>해외 자금이 부산의 선박과 항만 설비로 들어옵니다. 부산 실증 사업이 투자 상품으로 이어지고, 다음 단계는 부산항 인프라입니다</td></tr>
+    <tr><td class="k">국내 판매<small>DB증권</small></td><td>설비에 투자금을 댈 곳이 생겨 부산 실증 사업을 상품으로 낼 수 있습니다. 국내 전문투자자에게 선순위 펀드를 팔고 국내 펀드의 판매 보수를 받습니다. 전문투자자에게만 파는 일반 사모펀드는 계열사 펀드 판매 한도 계산에서 빠집니다(금융투자업규정 별표 12의2)</td></tr>
+    <tr><td class="k">국내 운용<small>DB자산운용</small></td><td>해외 자금만큼 운용 자산이 늘어납니다. 300억 원 중 90억 원이 해외에서 옵니다</td></tr>
+    <tr><td class="k">설비 실적 보고<small>마리나체인</small></td><td>선박의 운항·배출 보고가 금융 상품의 보고 자료가 됩니다. 시범에서는 실적 연동 자산을 하나 넣어, 보고 자료의 해시가 체인에 올라와야 분배가 풀리게 했습니다. 시험 자료는 유럽 공개 배출 보고서의 한국 선사 선박 120척 자료(펀드 자산 아님)입니다</td></tr>
+    <tr class="hl"><td class="k">블록체인<small>솔라나</small></td><td>한국 실물자산을 기초로 한 역외 토큰이 솔라나에서 발행되고, 청약과 분배가 솔라나 위에서 이뤄집니다. 역외 토큰의 기초자산이 MMF에서 실물자산 펀드로 넓어지는 사례입니다</td></tr>
+    <tr><td class="k">역외 SPC 운용사<small>싱가포르 펀드운용업 인가 운용사</small></td><td>한국 실물자산에 투자하는 VCC 하위펀드를 운용하고 운용 보수를 받습니다. 후순위 종류는 국내 운용사가 설계하고, 청약할지는 SPC 운용사가 스스로 판단합니다</td></tr>
+    <tr><td class="k">토큰화 파트너<small>싱가포르의 인가 토큰화 사업자</small></td><td>한국의 RWA 상품을 자기 플랫폼에 올리고 발행과 유통 수익을 얻습니다</td></tr>
+    <tr><td class="k">선사<small>부산 소재 선사, 부산항 기항 선사</small></td><td>환경 규제에 맞출 설비 값을 한꺼번에 내지 않고 리스료로 나눠 냅니다</td></tr>
+    <tr><td class="k">해외 투자자<small>싱가포르, 홍콩의 전문투자자</small></td><td>한국 선박 설비의 리스 수익을 받습니다. 후순위라 손실을 먼저 지고, 중간 가정에서 후순위 수익률은 연 8.8%, 세금과 역외 비용을 뺀 수령은 3.8%입니다</td></tr>
   </table>
-  <div class="foot"><span>부산 RWA: 인프라 펀드 토큰화</span><span>3 / 6</span></div>
+  <p class="sub" style="margin-left:calc(var(--rail) + var(--gut))">회사는 예시이며 어느 회사와도 협의하지 않았습니다. 한국 회사는 역외 SPC 운용사와 토큰화 파트너를 고르지 않고, SPC에 출자하지 않으며, SPC의 비용과 수익에 관여하지 않습니다. 금융위 회신이 국내 금융사와 경제적·법률적 이해관계가 없는 역외 기관을 전제로 하고, 사실상 동일인이면 판단이 달라질 수 있다고 했기 때문입니다.</p>
+  <div class="sec" style="margin-top:6mm">
+    <h2 class="sh">싱가포르 쪽은 두 가지 방식 가운데 하나입니다</h2>
+    <div class="full" style="margin-top:2mm">
+      <table class="tight">
+        <tr><th class="k">방식</th><th>구조</th><th style="width:44mm">선례</th></tr>
+        <tr class="hl"><td class="k">VCC 하위펀드 (기본)</td><td>싱가포르 VCC 아래 하위펀드를 세워 국내 펀드 지분을 담습니다. 원토큰을 가진 사람이 하위펀드의 주주입니다. 싱가포르 금융청의 펀드운용업 인가를 받은 운용사가 운용합니다</td><td>프랭클린 템플턴 VCC의 토큰화 MMF</td></tr>
+        <tr><td class="k">DR (간접 발행)</td><td>명의인이 국내 펀드 지분을 보유하고, 투자자는 명의인에 대한 수익권을 토큰으로 받습니다</td><td>싱가포르 금융청 Project Guardian 보고서의 판매사 명의 모델</td></tr>
+      </table>
+    </div>
+    <div class="col"><p class="sub">VCC를 기본으로 둔 것은 1·2단계의 원토큰이 역외 펀드의 증권 자체가 되어, 역외 펀드 증권을 토큰으로 발행한 금융위 회신의 구조와 맞기 때문입니다.</p></div>
+  </div>
+  <div class="foot"><span>부산 RWA: 인프라 펀드 토큰화</span><span>3 / 7</span></div>
 </section>
 
 <section class="page">
-  <div class="kicker">솔라나에서 키우는 길</div>
-  <h2>승인된 투자자끼리 시작해, 대출 시장으로 넓힙니다</h2>
-  <p>솔라나에서는 토큰이 대출 시장의 담보가 될 때 쓰임새가 생깁니다. 세 단계로 열고, 단계마다 한국 거주자를 막는 방법이 선 뒤에 다음 단계로 갑니다.</p>
-  <table class="tight">
-    <tr><th>단계</th><th>토큰</th><th>쓰는 곳</th><th>한국 거주자를 막는 방법</th></tr>
-    <tr><td class="k">1단계 (지금 시범)</td><td>원토큰. 늘 동결돼 있고 프로그램을 거칠 때만 승인된 지갑끼리 움직입니다</td><td>승인된 지갑끼리의 이전과 담보 대출(최대 1년). 대금 이체는 같은 거래에 묶습니다</td><td>지갑 승인 때 거주지를 확인하고, 받는 쪽도 승인된 지갑이어야 합니다</td></tr>
-    <tr><td class="k">2단계</td><td>원토큰 그대로. 대출 시장과 잇는 명령을 프로그램에 더합니다</td><td>허용 목록이 있는 대출 시장. 카미노는 예치·차입·청산을 사용자별 허용 목록으로 묶는 시장을 만들 수 있게 하고, 출금·상환은 열어 둡니다</td><td>예치·차입·청산 모두 허용 목록에 승인된 지갑만 올립니다. 청산으로 담보를 받아 가는 쪽도 승인된 지갑입니다</td></tr>
-    <tr class="hl"><td class="k">3단계</td><td>청구권 토큰. 역외 SPC가 원토큰을 맡고 1:1로 내주며, 지갑끼리 옮길 수 있습니다</td><td>카미노·주피터 렌드의 담보, 유동성 공급</td><td>바꾸고 되돌리는 일은 확인을 마친 비거주자만 합니다. 다른 지갑으로 옮긴 뒤까지 국내 거주자를 막는 방식이 법령해석으로 확인될 때 엽니다</td></tr>
-  </table>
-  <p class="sub">3단계와 같은 방식이 솔라나에서 이미 쓰입니다. 선라이즈(Sunrise)를 통해 나온 백팩 증권의 토큰화 주식은 기초자산을 보유한 SPV에 대한 청구권이고, 증권 계좌와 토큰 사이를 바꿀 때 본인 확인을 요구하며, 토큰은 지갑끼리 옮길 수 있습니다.</p>
+  <div class="rh"><span class="sec-name">확장, 수익, 역할</span><span></span><span>부산 RWA: 인프라 펀드 토큰화</span></div>
+  <div class="sec">
+    <h2 class="sh">어떻게 키우나</h2>
+    <div class="col"><p>첫 편입 자산은 부산 토큰증권 실증에서 거론된 스크러버 설비 한 건(설치비 약 20억 원)으로 가정했습니다. 2026년 10월 금융포럼에서는 설비를 누가 먼저 매입할지가 문제이고, 발행 규모가 수백억 원은 되어야 사업성이 있다는 지적이 나왔습니다. 그래서 세 단계로 키웁니다. 자산을 더 담고 한도를 올려 추가 발행하는 과정은 시험용 네트워크에서 돌렸습니다.</p></div>
+    <div class="full">
+      <table class="tight">
+        <tr><th class="k">단계</th><th style="width:38mm">담는 자산</th><th style="width:46mm">펀드 규모</th><th style="padding-left:4mm">근거</th></tr>
+        <tr><td class="k">1단계</td><td>부산 실증에서 거론된 설비 한 건</td><td class="scale"><span>약 20억 원</span><svg viewBox="0 0 100 4" class="bar"><rect x="0" y=".6" width="4.13" height="2.8" rx="1" fill="#10222f"/></svg></td><td style="padding-left:4mm">구조를 실제로 돌려 보는 단계입니다</td></tr>
+        <tr class="hl"><td class="k">2단계</td><td>선사 한 곳이 가진 배 여러 척의 설비</td><td class="scale"><span>300억 원</span><svg viewBox="0 0 100 4" class="bar"><rect x="0" y=".6" width="62.00" height="2.8" rx="1" fill="#c9461a"/></svg></td><td style="padding-left:4mm">업계 전체로 2019년 정부 지원 사업은 168척에 대출 3,955억 원이었습니다. 현대상선은 19척 설치비 1,533억 원 가운데 450억 원을 화주·정유사 등의 상생펀드로 마련했습니다</td></tr>
+        <tr><td class="k">3단계</td><td>부산항 인프라</td><td class="scale"><span>그 이상</span><svg viewBox="0 0 100 4" class="bar"><defs><linearGradient id="fade" x1="0" x2="1"><stop offset="0" stop-color="#10222f"/><stop offset="1" stop-color="#10222f" stop-opacity="0"/></linearGradient></defs><rect x="0" y=".6" width="100" height="2.8" rx="1" fill="url(#fade)"/></svg></td><td style="padding-left:4mm">항만 도로의 대출을 갈아탈 때 빌려주는 쪽으로 들어가거나, 새 부두 사업에 투자자로 들어갑니다</td></tr>
+      </table>
+    </div>
+  </div>
 
-  <h2 class="gap">대출 시장 상장이 목표입니다</h2>
-  <p>상장되면 투자자는 토큰을 맡기고 달러를 빌릴 수 있고, 대출 시장에는 리스료가 붙은 담보가 들어옵니다. 솔라나의 대출 시장은 이미 실물자산 담보를 받습니다.</p>
-  <table class="tight">
-    <tr><th>시장</th><th>받는 실물자산 담보</th><th>방식</th></tr>
-    <tr><td class="k">카미노</td><td>미국 주택담보대출(PRIME), 자동차대출(AUTO), 무역금융(oTFY), 토큰화 주식</td><td>자산마다 따로 떼어 낸 시장. 토큰화 주식 시장은 자격을 갖춘 사용자만 쓸 수 있고 제한 지역에서는 제공하지 않는다고 고지합니다</td></tr>
-    <tr><td class="k">주피터 렌드</td><td>사모 크레딧 수익 토큰(syrupUSDC)</td><td>2026년 11월, 본인 확인을 거친 사용자만 쓰는 허용 목록 시장(Bullish 주식 담보)을 발표했습니다</td></tr>
-  </table>
-
-  <h2 class="gap">싱가포르 쪽은 두 가지 방식 가운데 하나입니다</h2>
-  <table class="tight">
-    <tr><th>방식</th><th>구조</th><th>선례</th></tr>
-    <tr class="hl"><td class="k">VCC 하위펀드 (기본)</td><td>싱가포르 VCC 아래 하위펀드를 세워 국내 펀드 지분을 담습니다. 원토큰을 가진 사람이 하위펀드의 주주입니다. 싱가포르 금융청의 펀드운용업 인가를 받은 운용사가 운용합니다</td><td>프랭클린 템플턴 VCC의 토큰화 MMF</td></tr>
-    <tr><td class="k">DR (간접 발행)</td><td>명의인이 국내 펀드 지분을 보유하고, 투자자는 명의인에 대한 수익권을 토큰으로 받습니다</td><td>싱가포르 금융청 Project Guardian 보고서의 판매사 명의 모델</td></tr>
-  </table>
-  <p class="sub">VCC를 기본으로 둔 것은 1·2단계의 원토큰이 역외 펀드의 증권 자체가 되어, 역외 펀드 증권을 토큰으로 발행한 금융위 회신의 구조와 맞기 때문입니다.</p>
-  <div class="foot"><span>부산 RWA: 인프라 펀드 토큰화</span><span>4 / 6</span></div>
+  <div class="sec">
+    <h2 class="sh">해외 투자자가 받는 수익</h2>
+    <div class="col"><p>해외 몫은 후순위입니다. 국내 투자자가 선순위 목표 수익을 먼저 받고, 해외 투자자는 손실을 먼저 지는 대신 남는 수익을 가져갑니다. 설비 한 건(20억 원) 규모에서는 고정 비용 때문에 손실입니다.</p></div>
+    <div class="full">
+      <figure class="fig" style="margin-top:1mm"><svg viewBox="0 0 174 67" font-family="Pretendard, sans-serif" aria-label="순위별 연 수익률"><line x1="74.00" y1="9" x2="74.00" y2="63" stroke="#10222f" stroke-width="0.35"/><text x="74.00" y="66.4" font-size="2.3" fill="#66747e" text-anchor="middle">0%</text><line x1="104.00" y1="9" x2="104.00" y2="63" stroke="#dce2e6" stroke-width="0.25"/><text x="104.00" y="66.4" font-size="2.3" fill="#66747e" text-anchor="middle">5%</text><line x1="134.00" y1="9" x2="134.00" y2="63" stroke="#dce2e6" stroke-width="0.25"/><text x="134.00" y="66.4" font-size="2.3" fill="#66747e" text-anchor="middle">10%</text><line x1="164.00" y1="9" x2="164.00" y2="63" stroke="#dce2e6" stroke-width="0.25"/><text x="164.00" y="66.4" font-size="2.3" fill="#66747e" text-anchor="middle">15%</text><text x="0" y="3.2" font-size="2.4" font-weight="600" fill="#66747e">펀드 300억 원, 해외 몫 90억 원의 연 수익률</text><circle cx="112" cy="2.4" r="1.1" fill="#fff" stroke="#10222f" stroke-width=".4"/><text x="114.2" y="3.2" font-size="2.4" fill="#34444f">보수적 가정</text><circle cx="132" cy="2.4" r="1.3" fill="#10222f"/><text x="134.2" y="3.2" font-size="2.4" fill="#34444f">중간 가정</text><rect x="150.9" y="1.3" width="2.2" height="2.2" fill="#10222f" transform="rotate(45 152 2.4)"/><text x="154.2" y="3.2" font-size="2.4" fill="#34444f">낙관적 가정</text><text x="1.5" y="16.9" font-size="2.6" font-weight="500" fill="#10222f">국내 선순위 목표 수익률</text><line x1="105.50" y1="16" x2="110.00" y2="16" stroke="#10222f" stroke-width="0.6" stroke-opacity=".35" stroke-linecap="round"/><circle cx="110.00" cy="16" r="1.1" fill="#fff" stroke="#10222f" stroke-width=".45"/><circle cx="107.00" cy="16" r="1.35" fill="#10222f"/><rect x="104.40" y="14.9" width="2.2" height="2.2" fill="#10222f" transform="rotate(45 105.50 16)"/><text x="107.00" y="13.7" font-size="2.4" font-weight="500" fill="#10222f" text-anchor="middle">5.5%</text><text x="113.00" y="16.9" font-size="2.3" fill="#66747e">5.25~6%</text><rect x="0" y="23" width="174" height="12" fill="#fbefe9"/><text x="1.5" y="28.4" font-size="2.6" font-weight="700" fill="#10222f">후순위 수익률, 손실이 없을 때</text><text x="1.5" y="32" font-size="2.3" fill="#66747e">선순위 목표와 같은 단계</text><line x1="126.20" y1="29" x2="144.80" y2="29" stroke="#c9461a" stroke-width="0.9" stroke-opacity=".35" stroke-linecap="round"/><circle cx="126.20" cy="29" r="1.1" fill="#fff" stroke="#c9461a" stroke-width=".45"/><circle cx="137.00" cy="29" r="1.35" fill="#c9461a"/><rect x="143.70" y="27.9" width="2.2" height="2.2" fill="#c9461a" transform="rotate(45 144.80 29)"/><text x="126.20" y="26.7" font-size="2.4" font-weight="500" fill="#10222f" text-anchor="middle">8.7%</text><text x="137.00" y="26.7" font-size="2.4" font-weight="500" fill="#10222f" text-anchor="middle">10.5%</text><text x="144.80" y="26.7" font-size="2.4" font-weight="500" fill="#10222f" text-anchor="middle">11.8%</text><text x="1.5" y="42.9" font-size="2.6" font-weight="500" fill="#10222f">후순위 수익률, 예상 손실 반영</text><line x1="104.60" y1="42" x2="138.20" y2="42" stroke="#10222f" stroke-width="0.6" stroke-opacity=".35" stroke-linecap="round"/><circle cx="104.60" cy="42" r="1.1" fill="#fff" stroke="#10222f" stroke-width=".45"/><circle cx="126.80" cy="42" r="1.35" fill="#10222f"/><rect x="137.10" y="40.9" width="2.2" height="2.2" fill="#10222f" transform="rotate(45 138.20 42)"/><text x="104.60" y="39.7" font-size="2.4" font-weight="500" fill="#10222f" text-anchor="middle">5.1%</text><text x="126.80" y="39.7" font-size="2.4" font-weight="500" fill="#10222f" text-anchor="middle">8.8%</text><text x="138.20" y="39.7" font-size="2.4" font-weight="500" fill="#10222f" text-anchor="middle">10.7%</text><text x="1.5" y="54.4" font-size="2.6" font-weight="500" fill="#10222f">해외 투자자 수령, 예상 손실 반영</text><text x="1.5" y="58" font-size="2.3" fill="#66747e">세금과 역외 비용을 뺀 뒤</text><line x1="70.40" y1="55" x2="112.40" y2="55" stroke="#10222f" stroke-width="0.6" stroke-opacity=".35" stroke-linecap="round"/><circle cx="70.40" cy="55" r="1.1" fill="#fff" stroke="#10222f" stroke-width=".45"/><circle cx="96.80" cy="55" r="1.35" fill="#10222f"/><rect x="111.30" y="53.9" width="2.2" height="2.2" fill="#10222f" transform="rotate(45 112.40 55)"/><text x="70.40" y="52.7" font-size="2.4" font-weight="500" fill="#10222f" text-anchor="middle">−0.6%</text><text x="96.80" y="52.7" font-size="2.4" font-weight="500" fill="#10222f" text-anchor="middle">3.8%</text><text x="112.40" y="52.7" font-size="2.4" font-weight="500" fill="#10222f" text-anchor="middle">6.4%</text></svg></figure>
+    </div>
+    <div class="col"><p class="sub">후순위 수익률은 선순위 목표와 같은 단계의 내부수익률입니다. 둘 다 국내 펀드 보수를 뗀 뒤이고 투자자 세금을 떼기 전입니다. 해외 투자자 수령은 여기서 국내 원천징수 22%와 역외 SPC 유지비를 뺀 값입니다. 조약 세율이 인정되거나, 펀드가 커지거나, 역외 비용을 여러 펀드가 나눠 지면 이 차이가 줄어듭니다(1,000억 원에서 5.7%, 조약 세율까지 인정되면 6.4%).</p><p class="sub" style="margin-top:2mm">중간 가정은 리스 금리 8%(BBB+ 회사채 7.91%에 맞춤), 선순위 목표 5.5%(A급 회사채 5.17%), 국내 펀드 보수 1%, 역외 SPC 유지비 연 1억 5천만 원, 예상 손실 연 0.5%입니다. 보수적·낙관적 가정은 리스 금리를 그대로 두고 선순위 6.0%·5.25%, 보수 1.2%·0.8%, 유지비 2억·1억 원, 손실 1.0%·0.3%로 잡았습니다. 리스료에 원금이 섞여 6년간 돌아오고, 환헤지 손익은 넣지 않았습니다.</p></div>
+  </div>
+  <div class="foot"><span>부산 RWA: 인프라 펀드 토큰화</span><span>4 / 7</span></div>
 </section>
 
 <section class="page">
-  <div class="kicker">작동 방식</div>
-  <h2>싱가포르 투자자 한 명을 따라가 봅니다</h2>
-  <div class="steps">
+  <div class="rh"><span class="sec-name">솔라나에서 키우는 길</span><span></span><span>부산 RWA: 인프라 펀드 토큰화</span></div>
+  <h2 class="pt">승인된 투자자끼리 시작해, 대출 시장으로 넓힙니다</h2>
+  <div class="sec" style="border-top:0; padding-top:0">
+    <div class="col" style="grid-column:2"><p>솔라나에서는 토큰이 대출 시장의 담보가 될 때 쓰임새가 생깁니다. 세 단계로 열고, 단계마다 한국 거주자를 막는 방법이 선 뒤에 다음 단계로 갑니다.</p></div>
+    <div class="col"><figure class="fig stairs"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-19 -23.008000488281247 646 333.61600708007813" font-family="Pretendard" width="100%" style=""><defs><filter id="compact-shadow"><feDropShadow dx="0" dy="2" stdDeviation="2" flood-opacity="0.15"></feDropShadow></filter></defs><g id="infographic-container" x="0" y="0" width="608" height="287.6"><g x="0" y="0"><g><polygon fill="rgba(0,0,0,0.12)" width="291.6" height="285.6" data-element-type="shape" points="162,0 235.872,35 210.0168,35 307.8,285.6 16.19999999999999,285.6 113.9832,35 88.128,35"></polygon></g><g><rect x="0" y="229.6" width="324" height="56" fill="#10222f" data-element-type="shape"></rect><polygon fill="#10222f" opacity="0.3" width="324" height="24" data-element-type="shape" points="0,229.6 324,229.6 312,205.6 12,205.6"></polygon><g x="0" y="229.6" transform="translate(0, 229.6)" width="324" height="56"><text data-element-type="text" width="324" height="56" x="162" y="28" data-x="0" data-y="0" fill="#ffffff" font-size="28" text-anchor="middle" dominant-baseline="central" data-horizontal-align="CENTER" data-vertical-align="MIDDLE" font-weight="bold" font-family="Pretendard" style="user-select: none; pointer-events: none;">01</text></g><rect x="35.36040609137055" y="142" width="253.2791878172589" height="47.599999999999994" fill="#34444f" data-element-type="shape"></rect><polygon fill="#34444f" opacity="0.3" width="253.2791878172589" height="22.799999999999997" data-element-type="shape" points="35.36040609137055,142 288.6395939086294,142 277.23959390862944,119.2 46.76040609137055,119.2"></polygon><g x="35.36040609137055" y="142" transform="translate(35.36040609137055, 142)" width="253.2791878172589" height="47.599999999999994"><text data-element-type="text" width="253.2791878172589" height="47.599999999999994" x="126.63959390862945" y="23.799999999999997" data-x="0" data-y="0" fill="#ffffff" font-size="23.799999999999997" text-anchor="middle" dominant-baseline="central" data-horizontal-align="CENTER" data-vertical-align="MIDDLE" font-weight="bold" font-family="Pretendard" style="user-select: none; pointer-events: none;">02</text></g><rect x="69.66" y="64" width="184.68" height="39.199999999999996" fill="#c9461a" data-element-type="shape"></rect><polygon fill="#c9461a" opacity="0.3" width="184.68" height="21.6" data-element-type="shape" points="69.66,64 254.34,64 243.54,42.4 80.46,42.4"></polygon><g x="69.66" y="64" transform="translate(69.66, 64)" width="184.68" height="39.199999999999996"><text data-element-type="text" width="184.68" height="39.199999999999996" x="92.34" y="19.599999999999998" data-x="0" data-y="0" fill="#ffffff" font-size="19.599999999999998" text-anchor="middle" dominant-baseline="central" data-horizontal-align="CENTER" data-vertical-align="MIDDLE" font-weight="bold" font-family="Pretendard" style="user-select: none; pointer-events: none;">03</text></g></g><g><path d="M 324 257.6 L 396 257.6" stroke="#10222f" stroke-width="2" fill="none" width="72" height="2" data-element-type="shape"></path><path d="M 396 257.6 L 396 257.6" stroke="#10222f" stroke-width="6" stroke-linecap="round" width="1" height="1" data-element-type="shape"></path><path d="M 288.6395939086294 165.8 L 396 165.8" stroke="#34444f" stroke-width="2" fill="none" width="107.36040609137058" height="2" data-element-type="shape"></path><path d="M 396 165.8 L 396 165.8" stroke="#34444f" stroke-width="6" stroke-linecap="round" width="1" height="1" data-element-type="shape"></path><path d="M 254.34 83.6 L 396 83.6" stroke="#c9461a" stroke-width="2" fill="none" width="141.66" height="2" data-element-type="shape"></path><path d="M 396 83.6 L 396 83.6" stroke="#c9461a" stroke-width="6" stroke-linecap="round" width="1" height="1" data-element-type="shape"></path></g><g data-element-type="items-group"><g x="408" y="227.60000000000002" transform="translate(408, 227.60000000000002)"><rect x="0" y="0" width="200" height="60" fill="#ffffff" stroke="#ffffff" stroke-width="1" rx="6" ry="6" filter="url(#compact-shadow)" data-element-type="shape"></rect><rect x="0" y="0" width="3" height="60" fill="#10222f" rx="1.5" ry="1.5" data-element-type="shape"></rect><g x="36" y="8" width="156" height="44" transform="translate(36, 8)"><g width="156" x="0" y="-0.5" height="17" transform="translate(0, -0.5)"><g width="156" height="17"><foreignObject overflow="visible" x="0" y="0" width="156" height="17" data-element-type="item-label" data-x="0" data-y="0" data-horizontal-align="LEFT" data-vertical-align="TOP" data-indexes="0"><span xmlns="http://www.w3.org/1999/xhtml" style="overflow: visible; color: rgb(38, 38, 38); font-weight: bold; font-size: 12px; line-height: 1.4; font-family: Pretendard; width: 100%; height: 100%; display: flex; flex-wrap: wrap; word-break: break-word; white-space: pre-wrap; text-align: left; place-content: flex-start; align-items: flex-start;">1단계 (지금 시범)</span></foreignObject></g></g><g x="0" y="16.5" transform="translate(0, 16.5)" width="156" height="28"><foreignObject overflow="visible" x="0" y="0" width="156" height="28" data-element-type="item-desc" data-x="0" data-y="0" data-horizontal-align="LEFT" data-vertical-align="MIDDLE" data-word-wrap="true" data-indexes="0"><span xmlns="http://www.w3.org/1999/xhtml" style="overflow: visible; color: rgb(90, 90, 90); font-size: 10px; line-height: 1.4; font-family: Pretendard; width: 100%; height: 100%; display: flex; flex-wrap: wrap; word-break: break-word; white-space: pre-wrap; text-align: left; place-content: center flex-start; align-items: center;">원토큰</span></foreignObject></g></g></g><g x="408" y="135.8" transform="translate(408, 135.8)"><rect x="0" y="0" width="200" height="60" fill="#ffffff" stroke="#ffffff" stroke-width="1" rx="6" ry="6" filter="url(#compact-shadow)" data-element-type="shape"></rect><rect x="0" y="0" width="3" height="60" fill="#34444f" rx="1.5" ry="1.5" data-element-type="shape"></rect><g x="36" y="8" width="156" height="44" transform="translate(36, 8)"><g width="156" x="0" y="-0.5" height="17" transform="translate(0, -0.5)"><g width="156" height="17"><foreignObject overflow="visible" x="0" y="0" width="156" height="17" data-element-type="item-label" data-x="0" data-y="0" data-horizontal-align="LEFT" data-vertical-align="TOP" data-indexes="1"><span xmlns="http://www.w3.org/1999/xhtml" style="overflow: visible; color: rgb(38, 38, 38); font-weight: bold; font-size: 12px; line-height: 1.4; font-family: Pretendard; width: 100%; height: 100%; display: flex; flex-wrap: wrap; word-break: break-word; white-space: pre-wrap; text-align: left; place-content: flex-start; align-items: flex-start;">2단계</span></foreignObject></g></g><g x="0" y="16.5" transform="translate(0, 16.5)" width="156" height="28"><foreignObject overflow="visible" x="0" y="0" width="156" height="28" data-element-type="item-desc" data-x="0" data-y="0" data-horizontal-align="LEFT" data-vertical-align="MIDDLE" data-word-wrap="true" data-indexes="1"><span xmlns="http://www.w3.org/1999/xhtml" style="overflow: visible; color: rgb(90, 90, 90); font-size: 10px; line-height: 1.4; font-family: Pretendard; width: 100%; height: 100%; display: flex; flex-wrap: wrap; word-break: break-word; white-space: pre-wrap; text-align: left; place-content: center flex-start; align-items: center;">원토큰 그대로</span></foreignObject></g></g></g><g x="408" y="53.599999999999994" transform="translate(408, 53.599999999999994)"><rect x="0" y="0" width="200" height="60" fill="#ffffff" stroke="#ffffff" stroke-width="1" rx="6" ry="6" filter="url(#compact-shadow)" data-element-type="shape"></rect><rect x="0" y="0" width="3" height="60" fill="#c9461a" rx="1.5" ry="1.5" data-element-type="shape"></rect><g x="36" y="8" width="156" height="44" transform="translate(36, 8)"><g width="156" x="0" y="-0.5" height="17" transform="translate(0, -0.5)"><g width="156" height="17"><foreignObject overflow="visible" x="0" y="0" width="156" height="17" data-element-type="item-label" data-x="0" data-y="0" data-horizontal-align="LEFT" data-vertical-align="TOP" data-indexes="2"><span xmlns="http://www.w3.org/1999/xhtml" style="overflow: visible; color: rgb(38, 38, 38); font-weight: bold; font-size: 12px; line-height: 1.4; font-family: Pretendard; width: 100%; height: 100%; display: flex; flex-wrap: wrap; word-break: break-word; white-space: pre-wrap; text-align: left; place-content: flex-start; align-items: flex-start;">3단계</span></foreignObject></g></g><g x="0" y="16.5" transform="translate(0, 16.5)" width="156" height="28"><foreignObject overflow="visible" x="0" y="0" width="156" height="28" data-element-type="item-desc" data-x="0" data-y="0" data-horizontal-align="LEFT" data-vertical-align="MIDDLE" data-word-wrap="true" data-indexes="2"><span xmlns="http://www.w3.org/1999/xhtml" style="overflow: visible; color: rgb(90, 90, 90); font-size: 10px; line-height: 1.4; font-family: Pretendard; width: 100%; height: 100%; display: flex; flex-wrap: wrap; word-break: break-word; white-space: pre-wrap; text-align: left; place-content: center flex-start; align-items: center;">청구권 토큰</span></foreignObject></g></g></g></g><g data-element-type="btns-group" width="0" height="0" display="none"><rect fill="#F9C0C0" fill-opacity="0.3" width="20" height="20" data-indexes="0" data-element-type="btn-remove" x="618" y="247.60000000000002"></rect><rect fill="#B9EBCA" fill-opacity="0.3" width="20" height="20" data-indexes="0" data-element-type="btn-add" x="498" y="195.60000000000002"></rect><rect fill="#F9C0C0" fill-opacity="0.3" width="20" height="20" data-indexes="1" data-element-type="btn-remove" x="618" y="155.8"></rect><rect fill="#B9EBCA" fill-opacity="0.3" width="20" height="20" data-indexes="1" data-element-type="btn-add" x="498" y="201.70000000000002"></rect><rect fill="#F9C0C0" fill-opacity="0.3" width="20" height="20" data-indexes="2" data-element-type="btn-remove" x="618" y="73.6"></rect><rect fill="#B9EBCA" fill-opacity="0.3" width="20" height="20" data-indexes="2" data-element-type="btn-add" x="498" y="114.7"></rect><rect fill="#B9EBCA" fill-opacity="0.3" width="20" height="20" data-indexes="3" data-element-type="btn-add" x="498" y="125.6"></rect></g></g></g></svg></figure></div>
+    <div class="full">
+      <table class="tight">
+        <tr><th class="k">단계</th><th>토큰</th><th>쓰는 곳</th><th>한국 거주자를 막는 방법</th></tr>
+        <tr><td class="k">1단계 (지금 시범)</td><td>원토큰. 늘 동결돼 있고 프로그램을 거칠 때만 승인된 지갑끼리 움직입니다</td><td>승인된 지갑끼리의 이전과 담보 대출(최대 1년). 대금 이체는 같은 거래에 묶습니다</td><td>지갑 승인 때 거주지를 확인하고, 받는 쪽도 승인된 지갑이어야 합니다</td></tr>
+        <tr><td class="k">2단계</td><td>원토큰 그대로. 대출 시장과 잇는 명령을 프로그램에 더합니다</td><td>허용 목록이 있는 대출 시장. 카미노는 예치·차입·청산을 사용자별 허용 목록으로 묶는 시장을 만들 수 있게 합니다</td><td>예치·차입·청산 모두 허용 목록에 승인된 지갑만 올립니다. 청산으로 담보를 받아 가는 쪽도 승인된 지갑입니다</td></tr>
+        <tr class="hl"><td class="k">3단계</td><td>청구권 토큰. 역외 SPC가 원토큰을 맡고 1:1로 내주며, 지갑끼리 옮길 수 있습니다</td><td>카미노·주피터 렌드의 담보, 유동성 공급</td><td>바꾸고 되돌리는 일은 확인을 마친 비거주자만 합니다. 다른 지갑으로 옮긴 뒤까지 국내 거주자를 막는 방식이 법령해석으로 확인될 때 엽니다</td></tr>
+      </table>
+    </div>
+    <div class="col"><p class="sub">3단계와 같은 방식이 솔라나에서 이미 쓰입니다. 선라이즈(Sunrise)를 통해 나온 백팩 증권의 토큰화 주식은 기초자산을 보유한 SPV에 대한 청구권이고, 증권 계좌와 토큰 사이를 바꿀 때 본인 확인을 요구하며, 토큰은 지갑끼리 옮길 수 있습니다.</p></div>
+  </div>
+
+  <div class="sec">
+    <h2 class="sh">대출 시장 상장이 목표입니다</h2>
+    <div class="col"><p>상장되면 투자자는 토큰을 맡기고 달러를 빌릴 수 있고, 대출 시장에는 리스료가 붙은 담보가 들어옵니다. 솔라나의 대출 시장은 이미 실물자산 담보를 받습니다.</p></div>
+    <div class="full">
+      <table class="tight">
+        <tr><th class="k">시장</th><th style="width:54mm">받는 실물자산 담보</th><th>방식</th></tr>
+        <tr><td class="k">카미노</td><td>미국 주택담보대출(PRIME), 자동차대출(AUTO), 무역금융(oTFY), 토큰화 주식</td><td>자산마다 따로 떼어 낸 시장. 토큰화 주식 시장은 자격을 갖춘 사용자만 쓸 수 있고 제한 지역에서는 제공하지 않는다고 고지합니다</td></tr>
+        <tr><td class="k">주피터 렌드</td><td>사모 크레딧 수익 토큰(syrupUSDC)</td><td>일반 시장의 담보입니다(2025년 8월부터). 이와 별도로 2026년 11월, 허용된 지갑과 지역만 쓰는 허용 목록 시장(Bullish 주식 담보)을 열겠다고 발표했고 개설 일정은 나오지 않았습니다</td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="foot"><span>부산 RWA: 인프라 펀드 토큰화</span><span>5 / 7</span></div>
+</section>
+
+<section class="page">
+  <div class="rh"><span class="sec-name">작동 방식</span><span></span><span>부산 RWA: 인프라 펀드 토큰화</span></div>
+  <h2 class="pt">싱가포르 투자자 한 명을 따라가 봅니다</h2>
+  <div class="steps" style="border-top:0.8pt solid var(--rule)">
     <div class="step"><div><b>자격을 확인받습니다</b><span>토큰화 파트너가 해외 전문투자자인지 확인하고 지갑을 승인합니다. 한국 거주자는 승인되지 않습니다.</span></div></div>
     <div class="step"><div><b>역외 SPC에 10만 달러를 청약합니다</b><span>시범에서는 달러 스테이블코인(USDC)으로 냈습니다. 청약금은 SPC 운용사의 계좌가 아니라 프로그램의 금고에 들어갑니다.</span></div></div>
     <div class="step"><div><b>모집이 실패하면 전액 돌려받습니다</b><span>목표 금액이 차지 않으면 누구든 환불을 실행할 수 있고, 돈은 넣은 사람의 계좌로만 돌아갑니다. SPC 운용사는 이 돈을 꺼낼 수 없습니다.</span></div></div>
@@ -197,38 +282,45 @@ code { font:8.4pt ui-monospace, Menlo, monospace; word-break:break-all; }
     <div class="step"><div><b>돈이 필요하면 팔거나 맡기고 빌립니다</b><span>환매는 없습니다. 승인된 투자자끼리 토큰 이전과 대금 이체를 한 거래로 묶어 팔거나, 토큰을 맡기고 다른 보유자에게서 달러를 빌립니다.</span></div></div>
   </div>
 
-  <h2 class="gap">왜 블록체인이어야 하나</h2>
-  <table>
-    <tr><td class="k">토큰과 분배가 실물 쪽 서명에 묶입니다</td><td>한도 서명 없이는 발행이, 운항 자료 해시 없이는 실적 연동 분배가 안 됩니다.</td></tr>
-    <tr><td class="k">청약금이 운용사 손에 먼저 가지 않습니다</td><td>청약금은 금고에 있다가 토큰이 나간 만큼만 풀립니다. 장부만 쓰는 방식에서는 운용사를 믿어야 하는 부분입니다.</td></tr>
-    <tr><td class="k">정한 규칙을 거래마다 적용합니다</td><td>토큰화 파트너가 정한 규칙(승인된 지갑인지, 상한을 넘는지)을 청약·발행·이전 때마다 프로그램이 확인합니다.</td></tr>
-    <tr><td class="k">국경을 넘는 결제가 간단합니다</td><td>청약과 분배를 스테이블코인으로 하면 해외 송금 단계가 줄어듭니다.</td></tr>
-  </table>
-
-  <h2 class="gap">이 문서에 나오는 말</h2>
-  <div class="gloss">
-    <div><b>역외 SPC</b> 해외 법에 따라 세운 투자 목적 회사입니다. 여기서는 싱가포르 VCC 하위펀드입니다.</div>
-    <div><b>VCC</b> 싱가포르의 펀드 법인 형태입니다. 한 법인 아래 하위펀드를 여럿 둡니다.</div>
-    <div><b>원토큰</b> 역외 SPC의 지분 자체를 나타내는 토큰입니다. 승인된 지갑끼리만 움직입니다.</div>
-    <div><b>청구권 토큰</b> SPC가 원토큰을 맡고 1:1로 내주는, 원토큰에 대한 권리입니다.</div>
-    <div><b>달러 스테이블코인 (USDC)</b> 1달러에 값을 맞춘 디지털 화폐입니다.</div>
-    <div><b>시험용 네트워크</b> 실제 돈이 오가지 않는 연습용 망입니다.</div>
+  <div class="sec">
+    <h2 class="sh">왜 블록체인이어야 하나</h2>
+    <div class="full" style="margin-top:2mm">
+      <table>
+        <tr><td style="width:70mm"><b>토큰과 분배가 실물 쪽 서명에 묶입니다</b></td><td>한도 서명 없이는 발행이, 운항 자료 해시 없이는 실적 연동 분배가 안 됩니다.</td></tr>
+        <tr><td><b>청약금이 운용사 손에 먼저 가지 않습니다</b></td><td>청약금은 금고에 있다가 토큰이 나간 만큼만 풀립니다. 장부만 쓰는 방식에서는 운용사를 믿어야 하는 부분입니다.</td></tr>
+        <tr><td><b>정한 규칙을 거래마다 적용합니다</b></td><td>토큰화 파트너가 정한 규칙(승인된 지갑인지, 상한을 넘는지)을 청약·발행·이전 때마다 프로그램이 확인합니다.</td></tr>
+        <tr><td style="border-bottom:0"><b>국경을 넘는 결제가 간단합니다</b></td><td style="border-bottom:0">청약과 분배를 스테이블코인으로 하면 해외 투자자와 역외 SPC 사이의 송금 단계가 줄어듭니다. 국내 구간은 원화와 달러로만 오갑니다.</td></tr>
+      </table>
+    </div>
   </div>
 
-  <div class="foot"><span>부산 RWA: 인프라 펀드 토큰화</span><span>5 / 6</span></div>
+  <div class="sec">
+    <h2 class="sh">이 문서에 나오는 말</h2>
+    <div class="full" style="margin-top:2mm">
+      <div class="gloss">
+        <div><b>역외 SPC</b> 해외 법에 따라 세운 투자 목적 회사입니다. 여기서는 싱가포르 VCC 하위펀드입니다.</div>
+        <div><b>VCC</b> 싱가포르의 펀드 법인 형태입니다. 한 법인 아래 하위펀드를 여럿 둡니다.</div>
+        <div><b>원토큰</b> 역외 SPC의 지분 자체를 나타내는 토큰입니다. 승인된 지갑끼리만 움직입니다.</div>
+        <div><b>청구권 토큰</b> SPC가 원토큰을 맡고 1:1로 내주는, 원토큰에 대한 권리입니다.</div>
+        <div><b>달러 스테이블코인 (USDC)</b> 1달러에 값을 맞춘 디지털 화폐입니다.</div>
+        <div><b>시험용 네트워크</b> 실제 돈이 오가지 않는 연습용 망입니다.</div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>부산 RWA: 인프라 펀드 토큰화</span><span>6 / 7</span></div>
 </section>
 
 <section class="page">
-  <div class="kicker">지금까지 만든 것</div>
-  <h2>프로그램은 시험용 네트워크에서 돌아갑니다</h2>
-  <p>솔라나의 시험용 네트워크에 프로그램을 올리고, 앞 장의 과정을 시험 거래로 돌렸습니다. 코드를 쓴 쪽과 분리한 보안 검토를 8회 돌렸습니다(외부 감사 아님).</p>
-  <div class="cards">
-    <div class="card"><b>498 / 498</b><span>발행량 / SPC 수탁기관이 서명한 한도. 한도를 넘는 발행은 거절됩니다</span></div>
-    <div class="card"><b>120척</b><span>공개 선박 운항 자료. 해시와 분배액 4,782.79 USDC가 체인의 값과 같습니다</span></div>
-    <div class="card"><b>394건</b><span>시험 거래. 31건은 막혀야 해서 막힌 거래이고, 301건은 상한을 시험한 지갑 98개의 거래입니다</span></div>
+  <div class="rh"><span class="sec-name">지금까지 만든 것</span><span></span><span>부산 RWA: 인프라 펀드 토큰화</span></div>
+  <h2 class="pt">프로그램은 시험용 네트워크에서 돌아갑니다</h2>
+  <p style="max-width:150mm">솔라나의 시험용 네트워크에 프로그램을 올리고, 앞 장의 과정을 시험 거래로 돌렸습니다. 코드를 쓴 쪽과 분리한 보안 검토를 8회 돌렸습니다(외부 감사 아님).</p>
+  <div class="figs" style="margin-top:3mm">
+    <div><b>498 / 498</b><span>발행량 / SPC 수탁기관이 서명한 한도. 한도를 넘는 발행은 거절됩니다</span></div>
+    <div><b>120척</b><span>공개 선박 운항 자료. 해시와 분배액 4,782.79 USDC가 체인의 값과 같습니다</span></div>
+    <div><b>394건</b><span>시험 거래. 31건은 막혀야 해서 막힌 거래이고, 301건은 상한을 시험한 지갑 98개의 거래입니다</span></div>
   </div>
   <table class="tight">
-    <tr><th>이런 시도를 하면</th><th>결과</th></tr>
+    <tr><th>이런 시도를 하면</th><th style="width:68mm">결과</th></tr>
     <tr><td>한국 거주자의 지갑을 승인하려 한다</td><td>거절</td></tr>
     <tr><td>모집에 실패했는데 SPC 운용사가 청약금을 꺼내려 한다</td><td>거절. 청약금은 넣은 사람에게 돌아갑니다</td></tr>
     <tr><td>SPC 수탁기관의 서명 없이 토큰을 받으려 한다</td><td>거절</td></tr>
@@ -238,24 +330,32 @@ code { font:8.4pt ui-monospace, Menlo, monospace; word-break:break-all; }
     <tr><td>담보로 맡긴 토큰을 다른 사람에게 넘기려 한다</td><td>거절</td></tr>
   </table>
 
-  <h2 class="gap">범위</h2>
-  <table class="tight">
-    <tr><td class="k">만든 것</td><td>토큰을 발행하고 관리하는 프로그램, 거래 기록을 보여 주는 화면, 조문 대응표를 포함한 펀드 설계 문서 다섯 종입니다</td></tr>
-    <tr><td class="k">범위 밖</td><td>펀드 설정과 인가, 역외 SPC 설립, 투자자 모집은 하지 않았습니다. 법률 자문을 받지 않았습니다</td></tr>
-    <tr><td class="k">시범 조건</td><td>시험용 네트워크와 시험용 달러를 썼습니다. 역할별 열쇠와 업그레이드 권한은 모두 시범 운영자가 갖고 있습니다</td></tr>
-  </table>
+  <div class="sec" style="margin-top:4.5mm">
+    <h2 class="sh">범위</h2>
+    <div class="full" style="margin-top:1.5mm">
+      <table class="tight">
+        <tr><td class="k">만든 것</td><td>토큰을 발행하고 관리하는 프로그램, 거래 기록을 보여 주는 화면, 조문 대응표를 포함한 펀드 설계 문서 다섯 종입니다</td></tr>
+        <tr><td class="k">범위 밖</td><td>펀드 설정과 인가, 역외 SPC 설립, 투자자 모집은 하지 않았습니다. 법률 자문을 받지 않았습니다</td></tr>
+        <tr><td class="k" style="border-bottom:0">시범 조건</td><td style="border-bottom:0">시험용 네트워크와 시험용 달러를 썼습니다. 역할별 열쇠와 업그레이드 권한은 모두 시범 운영자가 갖고 있습니다</td></tr>
+      </table>
+    </div>
+  </div>
 
-  <h2 class="gap">직접 확인하는 방법</h2>
-  <ol>
-    <li>저장소의 <code>app/index.html</code>을 브라우저로 엽니다. 버튼을 눌러 선박 자료를 체인의 값과 대조하고, 거절되는 거래를 직접 시험할 수 있습니다.</li>
-    <li><code>npm install &amp;&amp; node scripts/state.mjs</code>로 블록체인의 상태를 직접 읽습니다.</li>
-    <li><code>anchor build &amp;&amp; cargo test</code>로 테스트 23개를 돌립니다.</li>
-    <li><code>node scripts/verify-report.mjs</code>로 선박 보고 자료가 블록체인의 값과 같은지 대조합니다.</li>
-  </ol>
-  <p class="sub">프로그램 주소 (솔라나 시험용 네트워크): <code>G3QJ3KmrbY97mgg8t7SGwSYYz9MAQ9L7ARwMxBuh5tzk</code></p>
+  <div class="sec" style="margin-top:4.5mm">
+    <h2 class="sh">직접 확인하는 방법</h2>
+    <div class="col">
+      <ol>
+        <li>저장소의 <code>app/index.html</code>을 브라우저로 엽니다. 버튼을 눌러 선박 자료를 체인의 값과 대조하고, 거절되는 거래를 직접 시험할 수 있습니다.</li>
+        <li><code>npm install &amp;&amp; node scripts/state.mjs</code>로 블록체인의 상태를 직접 읽습니다.</li>
+        <li><code>anchor build &amp;&amp; cargo test</code>로 테스트 34개를 돌립니다.</li>
+        <li><code>node scripts/verify-report.mjs</code>로 선박 보고 자료가 블록체인의 값과 같은지 대조합니다.</li>
+      </ol>
+      <p class="sub">프로그램 주소 (솔라나 시험용 네트워크): <code>G3QJ3KmrbY97mgg8t7SGwSYYz9MAQ9L7ARwMxBuh5tzk</code></p>
+    </div>
+  </div>
 
-  <p class="src" style="margin-top:2mm"><b>출처</b> 금융위원회 법령해석 회신문 260142 (회신일 2026-08-20, 금융규제·법령해석포털) · CEO스코어데일리 2026-10-22, 금융포럼 발표 · 뉴스토마토 2019, 현대상선 스크러버 설치비 · 이투데이 2019-04-16, 친환경 설비 개량 이차보전 사업 · 해사신문 2019-03-21, 현대상선 스크러버 상생펀드 · 더파워뉴스 2026-03-16, 해양진흥공사 선사 조사 · 맥쿼리인프라 2025년 4분기 IR 자료 · 이투데이, 부산항 신항 수리조선단지 · 조세금융신문, 신항 남컨테이너 서측부두 · CEO스코어데일리 2026-10-29, 대출금리 · MAS Project Guardian 토큰화 펀드 보고서 2025-11 · 백팩 증권 지원 문서(토큰화 증권, 전환 절차) · Solana Compass 2026-07-31·2026-10-28, 카미노 RWA 시장 · 카미노 문서 Permissioned Markets (2026-11-25 확인) · Crypto Briefing 2026-11, 주피터 렌드 허용 목록 시장 · 금융투자업규정 별표 12의2 · 한–싱가포르 조세조약 제10조 · EMSA THETIS-MRV 2025년 보고분 v96</p>
-  <div class="foot"><span>부산 RWA: 인프라 펀드 토큰화</span><span>6 / 6</span></div>
+  <p class="src" style="margin-top:2mm"><b>출처</b> 금융위원회 법령해석 회신문 260142 (회신일 2026-08-20, 금융규제·법령해석포털) · CEO스코어데일리 2026-10-22, 금융포럼 발표 · 뉴스토마토 2019, 현대상선 스크러버 설치비 · 이투데이 2019-04-16, 친환경 설비 개량 이차보전 사업 · 해사신문 2019-03-21, 현대상선 스크러버 상생펀드 · 더파워뉴스 2026-03-16, 해양진흥공사 선사 조사 · 맥쿼리인프라 2025년 4분기 IR 자료 · 이투데이, 부산항 신항 수리조선단지 · 조세금융신문, 신항 남컨테이너 서측부두 · CEO스코어데일리 2026-10-29, 대출금리 · 뉴스토마토 2026-10-28·2026-08, 회사채 금리 · 이투데이 2026-11-12, 선순위 대출 펀드 목표 수익률 · MAS Project Guardian 토큰화 펀드 보고서 2025-11 · 백팩 증권 지원 문서(토큰화 증권, 전환 절차) · Solana Compass 2026-07-31·2026-10-28, 카미노 RWA 시장 · 카미노 문서 Permissioned Markets (2026-11-25 확인) · Crypto Briefing 2026-11, 주피터 렌드 허용 목록 시장 · 금융투자업규정 별표 12의2 · 한–싱가포르 조세조약 제10조 · EMSA THETIS-MRV 2025년 보고분 v96</p>
+  <div class="foot"><span>부산 RWA: 인프라 펀드 토큰화</span><span>7 / 7</span></div>
 </section>
 </body>
 </html>

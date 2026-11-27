@@ -26,7 +26,7 @@ The structure borrows the premises of Korea's Financial Services Commission inte
 
 1. Open `app/index.html` in a browser.
 2. `npm install && node scripts/state.mjs` reads the on-chain state.
-3. `anchor build && cargo test` runs the 23 tests locally.
+3. `anchor build && cargo test` runs the 34 tests locally.
 
 ## Limits
 
