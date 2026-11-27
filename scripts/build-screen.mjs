@@ -1,3 +1,4 @@
+import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -35,6 +36,10 @@ const flow = {
   deposit: find("설비 리스 분배"),
   payout: find("A가 분배금 수령"),
 };
+
+const VENDOR = { file: "vendor/solana-web3-1.95.3.iife.min.js", sha256: "99f1431018f5c8bf2f6e551f10ff47d9e6e9d980e08c1f296f173ceb80e8cd5f" };
+const vendorSha = crypto.createHash("sha256").update(fs.readFileSync(path.join(ROOT, "app", VENDOR.file))).digest("hex");
+if (vendorSha !== VENDOR.sha256) throw new Error("app/" + VENDOR.file + " sha256 " + vendorSha + " != " + VENDOR.sha256);
 
 const html = `<!doctype html>
 <html lang="ko">
@@ -114,7 +119,7 @@ footer code { font-size:12px; word-break:break-all; }
     <div class="box chain"><span class="where">싱가포르 · 솔라나</span><h3>역외 SPC의 토큰</h3><p>VCC 하위펀드(설계). 청약 금고, 한도 안 발행, 승인된 이전, 분배는 이 프로그램이 맡습니다.</p></div>
     <div class="box"><span class="where">한국</span><h3>증권사</h3><p>SPC가 보낸 달러를 원화로 바꾸고 국내 펀드를 SPC에 팝니다.</p></div>
     <div class="box"><span class="where">한국</span><h3>운용사</h3><p>부산 설비 펀드를 운용합니다. 전문투자자 전용 사모펀드.</p></div>
-    <div class="box"><span class="where">부산</span><h3>선박 설비</h3><p>설계상 첫 편입 자산. 부산 실증 사업의 선박 환경 설비(약 20억 원, 계약 전) 리스료.</p></div>
+    <div class="box"><span class="where">부산</span><h3>선박 설비</h3><p>설계상 첫 편입 자산. 부산 실증에서 거론된 선박 환경 설비 한 건(설치비 약 20억 원, 가정)의 리스료.</p></div>
   </section>
   <section class="steps">
     <ol><strong>들어올 때</strong>
@@ -163,7 +168,7 @@ footer code { font-size:12px; word-break:break-all; }
     USDC는 이 시범을 위해 만든 devnet 토큰입니다. 실제 펀드나 실제 투자자는 없습니다.
   </footer>
 </main>
-<script src="https://unpkg.com/@solana/web3.js@1.95.3/lib/index.iife.min.js"></script>
+<script src="${VENDOR.file}"></script>
 <script>
 const IX = ${JSON.stringify(IX)};
 const DATA = ${JSON.stringify(data)};
@@ -213,16 +218,19 @@ for (const key of Object.keys(titles)) {
   root.append(el);
 }
 
-let KEYS = null;
+let KEYS = null, READY = null;
+const NO_LIB = "모의 실행에 쓰는 라이브러리 파일을 불러오지 못했습니다. index.html 옆에 vendor 폴더가 함께 있는지 확인해 주세요.";
 const TOK = "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA", T22 = "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb", ATA = "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL", SYS = "11111111111111111111111111111111";
 async function tryIt(kind) {
   const out = document.getElementById("try-out"), logEl = document.getElementById("try-log");
   const show = (text, cls, code) => { out.innerHTML = ""; const s = document.createElement("span"); s.textContent = text; const p = document.createElement("span"); p.className = "pill " + cls; p.textContent = code; out.append(s, p); };
   logEl.textContent = "";
   const W = window.solanaWeb3;
-  // 체인 읽기가 끝나기 전에 누르면 기다렸다가 실행한다(전에는 바로 "연결 안 됨"이 떴다)
+  if (!W) return show(NO_LIB, "no", "파일 없음");
   if (!KEYS) { show("체인을 읽는 중입니다. 잠시 기다리면 실행합니다.", "", "읽는 중"); await READY; }
-  if (!W || !KEYS) return show("체인을 읽지 못해 모의 실행을 할 수 없습니다. 새로 고침해 보세요.", "no", "연결 안 됨");
+  if (!KEYS) { READY = readChain(); await READY; }
+  if (!KEYS) return show("devnet에 연결하지 못해 모의 실행을 할 수 없습니다. 잠시 뒤에 다시 눌러 주세요.", "no", "연결 안 됨");
+  const K = Object.fromEntries(Object.entries(KEYS).map(([k, v]) => [k, new W.PublicKey(v)]));
   const pk = (s) => new W.PublicKey(s), PIDK = pk(DATA.program), enc = (s) => new TextEncoder().encode(s);
   const pdaOf = (...seeds) => W.PublicKey.findProgramAddressSync(seeds, PIDK)[0];
   const ataOf = (owner, mint, prog) => W.PublicKey.findProgramAddressSync([owner.toBytes(), pk(prog).toBytes(), mint.toBytes()], pk(ATA))[0];
@@ -230,10 +238,10 @@ async function tryIt(kind) {
   const num = (n, size) => { const u = new Uint8Array(size); let v = BigInt(n); for (let i = 0; i < size; i++) { u[i] = Number(v & 255n); v >>= 8n; } return u; };
   const config = pk(DATA.config), A = pk(DATA.wallets.A), B = pk(DATA.wallets.B), D = pk(DATA.wallets.D);
   let name, args, acc, payer, title;
-  const transferTo = (to) => { name = "transfer_units"; args = num(1, 8); payer = A; acc = { owner: A, config, from_investor: inv(A), to_owner: to, to_investor: inv(to), share_mint: KEYS.shares, from_shares: ataOf(A, KEYS.shares, T22), to_shares: ataOf(to, KEYS.shares, T22), from_pledge: pdaOf(enc("pledge"), A.toBytes()), from_lending: pdaOf(enc("lending"), A.toBytes()), token_2022_program: pk(T22) }; };
-  if (kind === "kr") { const w = W.Keypair.generate().publicKey; name = "approve_investor"; args = num(410, 2); payer = KEYS.verifier; title = "한국 거주(코드 410) 지갑 승인"; acc = { verifier: KEYS.verifier, config, wallet: w, investor: inv(w), system_program: pk(SYS) }; }
-  else if (kind === "take") { name = "withdraw_proceeds"; args = num(1000000, 8); payer = KEYS.issuer; title = "SPC 운용사의 1 USDC 인출"; acc = { issuer: KEYS.issuer, config, usdc_mint: KEYS.usdc, usdc_vault: pk(DATA.usdcVault), to: ataOf(KEYS.issuer, KEYS.usdc, TOK), token_program: pk(TOK) }; }
-  else if (kind === "attest") { name = "attest_holdings"; args = num(1000, 8); payer = KEYS.issuer; title = "SPC 운용사의 한도 서명"; acc = { custodian: KEYS.issuer, config }; }
+  const transferTo = (to) => { name = "transfer_units"; args = num(1, 8); payer = A; acc = { owner: A, config, from_investor: inv(A), to_owner: to, to_investor: inv(to), share_mint: K.shares, from_shares: ataOf(A, K.shares, T22), to_shares: ataOf(to, K.shares, T22), from_pledge: pdaOf(enc("pledge"), A.toBytes()), from_lending: pdaOf(enc("lending"), A.toBytes()), token_2022_program: pk(T22) }; };
+  if (kind === "kr") { const w = W.Keypair.generate().publicKey; name = "approve_investor"; args = num(410, 2); payer = K.verifier; title = "한국 거주(코드 410) 지갑 승인"; acc = { verifier: K.verifier, config, wallet: w, investor: inv(w), system_program: pk(SYS) }; }
+  else if (kind === "take") { name = "withdraw_proceeds"; args = num(1000000, 8); payer = K.issuer; title = "SPC 운용사의 1 USDC 인출"; acc = { issuer: K.issuer, config, usdc_mint: K.usdc, usdc_vault: pk(DATA.usdcVault), to: ataOf(K.issuer, K.usdc, TOK), token_program: pk(TOK) }; }
+  else if (kind === "attest") { name = "attest_holdings"; args = num(1000, 8); payer = K.issuer; title = "SPC 운용사의 한도 서명"; acc = { custodian: K.issuer, config }; }
   else if (kind === "limit") { transferTo(B); title = "A → B 1단위 이전"; }
   else if (kind === "ok") { transferTo(D); title = "A → D 1단위 이전"; }
   else {
@@ -257,7 +265,7 @@ async function tryIt(kind) {
     else show(title + ": 프로그램이 거절했습니다.", "no", "거절 · " + (reasons[code] || code || "거래 실패"));
     const hit = logs.filter((l) => l.indexOf("Error Code") >= 0);
     logEl.textContent = (hit.length ? hit : logs.filter((l) => l.indexOf("Program log:") === 0).slice(-3)).join("\\n");
-  } catch (e) { show("모의 실행에 실패했습니다: " + e.message, "no", "오류"); }
+  } catch (e) { show("devnet이 응답하지 않아 모의 실행을 하지 못했습니다. 잠시 뒤에 다시 눌러 주세요.", "no", "연결 안 됨"); logEl.textContent = String(e.message || e); }
 }
 document.querySelectorAll("button[data-try]").forEach((bt) => bt.addEventListener("click", () => tryIt(bt.dataset.try)));
 
@@ -279,37 +287,53 @@ document.getElementById("chk").addEventListener("click", async () => {
     const same = local === onChain && paid === expected;
     show(same ? "선박 " + lines.length + "척의 자료가 체인에 고정된 값과 같고, 분배액도 이 자료에서 계산한 값과 같습니다." : "자료와 체인의 값이 다릅니다.", same ? "ok" : "no", same ? "일치" : "불일치");
     logEl.textContent = ["파일의 해시 " + local, "체인의 해시 " + onChain, "해상 시간 합계 " + hours.toFixed(2) + "시간 × 시간당 " + CHECK.rate + " USDC = " + (expected / 1e6).toFixed(6) + " USDC", "체인의 분배 기록 " + (paid / 1e6).toFixed(6) + " USDC"].join("\\n");
-  } catch (e) { show("대조에 실패했습니다: " + e.message, "no", "오류"); }
+  } catch (e) { show("devnet에서 값을 읽지 못해 대조하지 못했습니다. 잠시 뒤에 다시 눌러 주세요.", "no", "연결 안 됨"); logEl.textContent = String(e.message || e); }
 });
 
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 async function rpc(method, params) {
-  const r = await fetch("https://api.devnet.solana.com", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params }) });
-  const j = await r.json();
-  if (j.error) throw new Error(j.error.message);
-  return j.result;
+  let last;
+  for (let i = 0; i < 3; i++) {
+    if (i) await sleep(800 * i);
+    let j;
+    try {
+      const r = await fetch("https://api.devnet.solana.com", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params }), signal: AbortSignal.timeout(8000) });
+      if (r.status === 429 || r.status >= 500) { last = new Error("devnet RPC HTTP " + r.status); continue; }
+      j = await r.json();
+    } catch (e) { last = e; continue; }
+    if (!j.error) return j.result;
+    last = new Error(j.error.message);
+    if (j.error.code !== 429) break;
+  }
+  throw last;
 }
-const READY = (async () => {
+async function readChain() {
   const live = document.getElementById("live");
+  const tail = window.solanaWeb3 ? "" : " " + NO_LIB;
+  let acc;
+  try { acc = await rpc("getAccountInfo", [DATA.config, { encoding: "base64", commitment: "confirmed" }]); }
+  catch (e) { live.textContent = "devnet에 연결하지 못해 숫자를 읽지 못했습니다. 아래 거래 기록은 저장된 실행 결과입니다." + tail; return; }
+  if (!acc.value) { live.textContent = "devnet에서 이 프로그램의 설정 계정을 찾지 못했습니다. 아래 거래 기록은 저장된 실행 결과입니다." + tail; return; }
+  const b = Uint8Array.from(atob(acc.value.data[0]), (c) => c.charCodeAt(0));
+  const v = new DataView(b.buffer);
+  const u64 = (o) => Number(v.getBigUint64(o, true));
+  const cap = u64(208), issued = u64(216), maxHolders = v.getUint32(224, true), holders = v.getUint32(236, true), round = v.getUint32(256, true), assets = v.getUint32(269, true);
+  document.getElementById("n-issued").textContent = issued.toLocaleString() + " / " + cap.toLocaleString();
+  document.getElementById("n-holders").textContent = holders + " / " + maxHolders;
+  document.getElementById("n-rounds").textContent = round;
+  document.getElementById("n-assets").textContent = assets;
+  const key = (i) => b.slice(8 + 32 * i, 40 + 32 * i);
+  KEYS = { issuer: key(0), verifier: key(1), custodian: key(2), usdc: key(4), shares: key(5) };
+  let vaults = "";
   try {
-    const acc = await rpc("getAccountInfo", [DATA.config, { encoding: "base64", commitment: "confirmed" }]);
-    const b = Uint8Array.from(atob(acc.value.data[0]), (c) => c.charCodeAt(0));
-    const v = new DataView(b.buffer);
-    const u64 = (o) => Number(v.getBigUint64(o, true));
-    const cap = u64(208), issued = u64(216), maxHolders = v.getUint32(224, true), holders = v.getUint32(236, true), round = v.getUint32(256, true), assets = v.getUint32(269, true);
-    document.getElementById("n-issued").textContent = issued.toLocaleString() + " / " + cap.toLocaleString();
-    document.getElementById("n-holders").textContent = holders + " / " + maxHolders;
-    document.getElementById("n-rounds").textContent = round;
-    document.getElementById("n-assets").textContent = assets;
     const bal = async (k) => Number((await rpc("getTokenAccountBalance", [k, { commitment: "confirmed" }])).value.uiAmountString).toLocaleString();
     document.getElementById("v-usdc").textContent = await bal(DATA.usdcVault);
     document.getElementById("v-dist").textContent = await bal(DATA.distVault);
-    const key = (i) => new solanaWeb3.PublicKey(b.slice(8 + 32 * i, 40 + 32 * i));
-    KEYS = { issuer: key(0), verifier: key(1), custodian: key(2), usdc: key(4), shares: key(5) };
-    live.textContent = "솔라나 devnet에서 방금 읽었습니다 (" + new Date().toLocaleString("ko-KR") + ").";
-  } catch (e) {
-    live.textContent = "체인을 읽지 못했습니다. 아래 거래 기록은 저장된 실행 결과입니다.";
-  }
-})();
+  } catch (e) { vaults = " 금고 잔액은 읽지 못했습니다."; }
+  live.textContent = "솔라나 devnet에서 방금 읽었습니다 (" + new Date().toLocaleString("ko-KR") + ")." + vaults + tail;
+}
+if (!window.solanaWeb3) document.querySelector("#try-out span").textContent = NO_LIB;
+READY = readChain();
 </script>
 </body>
 </html>

@@ -69,7 +69,7 @@ impl Env {
         k
     }
 
-    fn new() -> Self {
+    fn bare() -> Self {
         let pid = rail::id();
         let mut svm = LiteSVM::new();
         svm.add_program(pid, include_bytes!(concat!(env!("CARGO_TARGET_TMPDIR"), "/../deploy/rail.so"))).unwrap();
@@ -84,6 +84,11 @@ impl Env {
         svm.set_account(pd, acct).unwrap();
         let mut e = Env { svm, pid, issuer, verifier, custodian, reporter, usdc: Pubkey::default(), config: pda(&[CONFIG_SEED], &pid), shares: pda(&[SHARE_MINT_SEED], &pid) };
         e.usdc = e.classic_mint(6);
+        e
+    }
+
+    fn new() -> Self {
+        let mut e = Self::bare();
         let issuer = e.issuer.insecure_clone();
         e.initialize_as(&issuer).unwrap();
         e
@@ -180,14 +185,18 @@ impl Env {
         self.approve_as(&v, w, jurisdiction)
     }
 
-    fn revoke(&mut self, w: &Pubkey) {
-        let v = self.verifier.insecure_clone();
+    fn revoke_as(&mut self, signer: &Keypair, w: &Pubkey) -> Result<(), String> {
         let ix = Instruction::new_with_bytes(
             self.pid,
             &rail::instruction::RevokeInvestor {}.data(),
-            rail::accounts::RevokeInvestor { verifier: v.pubkey(), config: self.config, investor: self.investor_pda(w) }.to_account_metas(None),
+            rail::accounts::RevokeInvestor { verifier: signer.pubkey(), config: self.config, investor: self.investor_pda(w) }.to_account_metas(None),
         );
-        self.send(&[ix], &[&v]).unwrap();
+        self.send(&[ix], &[signer])
+    }
+
+    fn revoke(&mut self, w: &Pubkey) {
+        let v = self.verifier.insecure_clone();
+        self.revoke_as(&v, w).unwrap();
     }
 
     fn investor(&mut self, usdc: u64, jurisdiction: u16) -> Keypair {
@@ -220,15 +229,19 @@ impl Env {
         Offering::try_deserialize(&mut self.svm.get_account(&self.offering_pda(round)).unwrap().data.as_slice()).unwrap()
     }
 
-    fn open_offering(&mut self, target: u64, hours: i64) -> Result<u32, String> {
-        let issuer = self.issuer.insecure_clone();
+    fn open_offering_as(&mut self, signer: &Keypair, target: u64, hours: i64) -> Result<u32, String> {
         let round = self.config().current_round + 1;
         let ix = Instruction::new_with_bytes(
             self.pid,
             &rail::instruction::OpenOffering { target, deadline: self.now() + hours * 3600 }.data(),
-            rail::accounts::OpenOffering { issuer: issuer.pubkey(), config: self.config, offering: self.offering_pda(round), system_program: system_program::ID }.to_account_metas(None),
+            rail::accounts::OpenOffering { issuer: signer.pubkey(), config: self.config, offering: self.offering_pda(round), system_program: system_program::ID }.to_account_metas(None),
         );
-        self.send(&[ix], &[&issuer]).map(|_| round)
+        self.send(&[ix], &[signer]).map(|_| round)
+    }
+
+    fn open_offering(&mut self, target: u64, hours: i64) -> Result<u32, String> {
+        let issuer = self.issuer.insecure_clone();
+        self.open_offering_as(&issuer, target, hours)
     }
 
     fn subscribe(&mut self, k: &Keypair, round: u32, amount: u64) -> Result<(), String> {
@@ -446,16 +459,19 @@ impl Env {
         }
     }
 
-    fn add_asset(&mut self, name: &str, kind: AssetKind) -> u32 {
-        let issuer = self.issuer.insecure_clone();
+    fn add_asset_as(&mut self, signer: &Keypair, name: &str, kind: AssetKind) -> Result<u32, String> {
         let id = self.config().asset_count + 1;
         let ix = Instruction::new_with_bytes(
             self.pid,
             &rail::instruction::AddAsset { name: name.into(), kind }.data(),
-            rail::accounts::AddAsset { issuer: issuer.pubkey(), config: self.config, asset: pda(&[ASSET_SEED, &id.to_le_bytes()], &self.pid), system_program: system_program::ID }.to_account_metas(None),
+            rail::accounts::AddAsset { issuer: signer.pubkey(), config: self.config, asset: pda(&[ASSET_SEED, &id.to_le_bytes()], &self.pid), system_program: system_program::ID }.to_account_metas(None),
         );
-        self.send(&[ix], &[&issuer]).unwrap();
-        id
+        self.send(&[ix], &[signer]).map(|_| id)
+    }
+
+    fn add_asset(&mut self, name: &str, kind: AssetKind) -> u32 {
+        let issuer = self.issuer.insecure_clone();
+        self.add_asset_as(&issuer, name, kind).unwrap()
     }
 
     fn report_pda(&self, asset_id: u32, period: u32) -> Pubkey {
@@ -480,13 +496,17 @@ impl Env {
 
     fn distribute(&mut self, asset_id: u32, period: u32, amount: u64) -> Result<(), String> {
         let issuer = self.issuer.insecure_clone();
-        let src = self.fund_usdc(&issuer.pubkey(), amount);
+        self.distribute_as(&issuer, asset_id, period, amount)
+    }
+
+    fn distribute_as(&mut self, signer: &Keypair, asset_id: u32, period: u32, amount: u64) -> Result<(), String> {
+        let src = self.fund_usdc(&signer.pubkey(), amount);
         let report = self.report_pda(asset_id, period);
         let ix = Instruction::new_with_bytes(
             self.pid,
             &rail::instruction::DepositDistribution { asset_id, period, amount }.data(),
             rail::accounts::DepositDistribution {
-                issuer: issuer.pubkey(),
+                issuer: signer.pubkey(),
                 config: self.config,
                 asset: pda(&[ASSET_SEED, &asset_id.to_le_bytes()], &self.pid),
                 report: self.svm.get_account(&report).map(|_| report),
@@ -499,7 +519,7 @@ impl Env {
             }
             .to_account_metas(None),
         );
-        self.send(&[ix], &[&issuer])
+        self.send(&[ix], &[signer])
     }
 
     fn claim_distribution(&mut self, k: &Keypair) -> Result<(), String> {
@@ -520,15 +540,19 @@ impl Env {
         self.send(&[ix], &[k])
     }
 
-    fn withdraw_proceeds(&mut self, amount: u64) -> Result<(), String> {
-        let issuer = self.issuer.insecure_clone();
-        let to = self.fund_usdc(&issuer.pubkey(), 0);
+    fn withdraw_proceeds_as(&mut self, signer: &Keypair, amount: u64) -> Result<(), String> {
+        let to = self.fund_usdc(&signer.pubkey(), 0);
         let ix = Instruction::new_with_bytes(
             self.pid,
             &rail::instruction::WithdrawProceeds { amount }.data(),
-            rail::accounts::WithdrawProceeds { issuer: issuer.pubkey(), config: self.config, usdc_mint: self.usdc, usdc_vault: pda(&[USDC_VAULT_SEED], &self.pid), to, token_program: spl::ID }.to_account_metas(None),
+            rail::accounts::WithdrawProceeds { issuer: signer.pubkey(), config: self.config, usdc_mint: self.usdc, usdc_vault: pda(&[USDC_VAULT_SEED], &self.pid), to, token_program: spl::ID }.to_account_metas(None),
         );
-        self.send(&[ix], &[&issuer])
+        self.send(&[ix], &[signer])
+    }
+
+    fn withdraw_proceeds(&mut self, amount: u64) -> Result<(), String> {
+        let issuer = self.issuer.insecure_clone();
+        self.withdraw_proceeds_as(&issuer, amount)
     }
 
     fn pledge_lender(&self, owner: &Pubkey) -> Pubkey {
@@ -660,9 +684,9 @@ fn scene4_units_move_only_between_admitted_wallets_within_the_limits() {
     let b = e.investor(0, HK);
     e.funded_round(&[(&a, 500)]);
     let raw = t22::instruction::transfer_checked(&t22::ID, &ata(&a.pubkey(), &e.shares, &t22::ID), &e.shares, &ata(&b.pubkey(), &e.shares, &t22::ID), &a.pubkey(), &[], 1, 0).unwrap();
-    expect_err(e.send(&[raw], &[&a]), "0x11");
+    expect_err(e.send(&[raw], &[&a]), "Custom(17)");
     let burn = t22::instruction::burn_checked(&t22::ID, &ata(&a.pubkey(), &e.shares, &t22::ID), &e.shares, &a.pubkey(), &[], 1, 0).unwrap();
-    expect_err(e.send(&[burn], &[&a]), "0x11");
+    expect_err(e.send(&[burn], &[&a]), "Custom(17)");
     e.transfer_units(&a, &b, 200).unwrap();
     assert_eq!((e.shares_of(&a.pubkey()), e.shares_of(&b.pubkey())), (300, 200));
     assert_eq!((e.inv(&a.pubkey()).units, e.inv(&b.pubkey()).units), (300, 200));
@@ -1002,7 +1026,7 @@ fn pledged_units_stay_put_until_released_or_foreclosed() {
     let stranger = Env::funded(&mut e.svm);
     let due = e.now() + 1_000;
     expect_err(e.pledge(&a, &stranger, 200, due), "AccountNotInitialized");
-    expect_err(e.pledge(&a, &a, 200, due), "Constraint");
+    expect_err(e.pledge(&a, &a, 200, due), "ConstraintDuplicateMutableAccount");
     expect_err(e.pledge(&a, &c, 200, due), "LenderMustHold");
     expect_err(e.pledge(&a, &b, 200, e.now() + MAX_PLEDGE_SECS + 1), "DeadlineTooFar");
     expect_err(e.pledge(&a, &b, 301, due), "InsufficientUnits");
@@ -1019,7 +1043,7 @@ fn pledged_units_stay_put_until_released_or_foreclosed() {
     expect_err(e.send(&[ix], &[&a, &c]), "ConstraintSeeds");
     let shares = ata(&a.pubkey(), &e.shares, &t22::ID);
     let revoke = t22::instruction::revoke(&t22::ID, &shares, &a.pubkey(), &[]).unwrap();
-    expect_err(e.send(&[revoke], &[&a]), "0x11");
+    expect_err(e.send(&[revoke], &[&a]), "Custom(17)");
     e.transfer_units(&a, &c, 100).unwrap();
     expect_err(e.foreclose(&b, &a.pubkey()), "PledgeNotDue");
     expect_err(e.foreclose(&c, &a.pubkey()), "NotLender");
@@ -1092,13 +1116,13 @@ fn a_pledge_carries_its_loan_and_repayment() {
     let due = e.now() + 1_000;
     expect_err(e.pledge_for(&a, &b, 100, due, 0, 0), "BadAmount");
     expect_err(e.pledge_for(&a, &b, 100, due, 50 * PRICE, 49 * PRICE), "BadAmount");
-    expect_err(e.pledge_for(&a, &b, 100, due, 101 * PRICE, 101 * PRICE), "0x1");
+    expect_err(e.pledge_for(&a, &b, 100, due, 101 * PRICE, 101 * PRICE), "Custom(1)");
     assert!(e.svm.get_account(&e.pledge_pda(&a.pubkey())).map_or(true, |x| x.data.is_empty()));
     e.pledge_for(&a, &b, 100, due, 50 * PRICE, 51 * PRICE).unwrap();
     assert_eq!((e.usdc_of(&a.pubkey()), e.usdc_of(&b.pubkey())), (50 * PRICE, 50 * PRICE));
     let c = e.investor(0, SG);
     expect_err(e.repay(&a, &c.pubkey()), "NotLender");
-    expect_err(e.repay(&a, &b.pubkey()), "0x1");
+    expect_err(e.repay(&a, &b.pubkey()), "Custom(1)");
     e.fund_usdc(&a.pubkey(), PRICE);
     e.repay(&a, &b.pubkey()).unwrap();
     assert_eq!((e.usdc_of(&a.pubkey()), e.usdc_of(&b.pubkey())), (0, 101 * PRICE));
@@ -1205,4 +1229,228 @@ fn repayment_goes_through_after_the_lender_closes_its_usdc_account() {
     );
     e.send(&[mk, pay], &[&a]).unwrap();
     assert_eq!(e.token_amount(&b_usdc), 101 * PRICE);
+}
+
+#[test]
+fn only_the_issuer_withdraws_proceeds() {
+    let mut e = Env::new();
+    let a = e.investor(100 * PRICE, SG);
+    e.funded_round(&[(&a, 100)]);
+    let stranger = Env::funded(&mut e.svm);
+    for who in [stranger, a.insecure_clone(), e.verifier.insecure_clone(), e.custodian.insecure_clone(), e.reporter.insecure_clone()] {
+        expect_err(e.withdraw_proceeds_as(&who, PRICE), "NotIssuer");
+        assert_eq!(e.usdc_of(&who.pubkey()), 0);
+    }
+    assert_eq!(e.token_amount(&pda(&[USDC_VAULT_SEED], &e.pid)), 100 * PRICE);
+    assert_eq!(e.config().proceeds_available, 100 * PRICE);
+    e.withdraw_proceeds(100 * PRICE).unwrap();
+}
+
+#[test]
+fn only_the_issuer_opens_an_offering() {
+    let mut e = Env::new();
+    let stranger = Env::funded(&mut e.svm);
+    for who in [stranger, e.verifier.insecure_clone(), e.custodian.insecure_clone(), e.reporter.insecure_clone()] {
+        expect_err(e.open_offering_as(&who, 10 * PRICE, 24).map(|_| ()), "NotIssuer");
+    }
+    let c = e.config();
+    assert_eq!((c.current_round, c.round_open), (0, false));
+    assert_eq!(e.open_offering(10 * PRICE, 24).unwrap(), 1);
+}
+
+#[test]
+fn only_the_issuer_deposits_a_distribution() {
+    let mut e = Env::new();
+    let a = e.investor(100 * PRICE, SG);
+    e.funded_round(&[(&a, 100)]);
+    let lease = e.add_asset("lease", AssetKind::FixedIncome);
+    let stranger = Env::funded(&mut e.svm);
+    for who in [stranger, a.insecure_clone(), e.reporter.insecure_clone()] {
+        expect_err(e.distribute_as(&who, lease, 1, 100 * USDC), "NotIssuer");
+    }
+    assert_eq!(e.config().acc_per_unit, 0);
+    assert_eq!(e.token_amount(&pda(&[DIST_VAULT_SEED], &e.pid)), 0);
+    expect_err(e.claim_distribution(&a), "NothingToClaim");
+    e.distribute(lease, 1, 100 * USDC).unwrap();
+}
+
+#[test]
+fn only_the_issuer_adds_an_asset() {
+    let mut e = Env::new();
+    let stranger = Env::funded(&mut e.svm);
+    for who in [stranger, e.verifier.insecure_clone(), e.custodian.insecure_clone(), e.reporter.insecure_clone()] {
+        expect_err(e.add_asset_as(&who, "lease", AssetKind::FixedIncome).map(|_| ()), "NotIssuer");
+    }
+    assert_eq!(e.config().asset_count, 0);
+    assert_eq!(e.add_asset("lease", AssetKind::FixedIncome), 1);
+}
+
+#[test]
+fn only_the_verifier_revokes() {
+    let mut e = Env::new();
+    let a = e.investor(0, SG);
+    let stranger = Env::funded(&mut e.svm);
+    for who in [stranger, a.insecure_clone(), e.issuer.insecure_clone(), e.custodian.insecure_clone(), e.reporter.insecure_clone()] {
+        expect_err(e.revoke_as(&who, &a.pubkey()), "NotVerifier");
+    }
+    assert!(e.inv(&a.pubkey()).eligible);
+    e.revoke(&a.pubkey());
+    assert!(!e.inv(&a.pubkey()).eligible);
+}
+
+#[test]
+fn claiming_units_stops_at_the_holder_count_limit() {
+    let mut e = Env::new();
+    let ks: Vec<Keypair> = (0..MAX_HOLDERS + 1).map(|_| e.investor(PRICE, SG)).collect();
+    let round = e.open_offering(ks.len() as u64 * PRICE, 24).unwrap();
+    for k in &ks {
+        e.subscribe(k, round, PRICE).unwrap();
+    }
+    let issuer = e.issuer.insecure_clone();
+    e.close_offering(&issuer, round).unwrap();
+    e.attest(ks.len() as u64).unwrap();
+    let (last, first) = ks.split_last().unwrap();
+    for k in first {
+        e.claim_units(k, round).unwrap();
+    }
+    expect_err(e.claim_units(last, round), "TooManyHolders");
+    let c = e.config();
+    assert_eq!((c.holder_count, c.issued_units, c.proceeds_available), (MAX_HOLDERS, 3, 3 * PRICE));
+    assert_eq!(e.shares_of(&last.pubkey()), 0);
+    e.transfer_units(&first[0], &first[1], 1).unwrap();
+    e.claim_units(last, round).unwrap();
+    assert_eq!(e.config().holder_count, MAX_HOLDERS);
+    assert_eq!(e.shares_of(&last.pubkey()), 1);
+}
+
+#[test]
+fn claiming_units_stops_at_the_per_holder_limit() {
+    let mut e = Env::new();
+    let a = e.investor(800 * PRICE, SG);
+    let issuer = e.issuer.insecure_clone();
+    let r1 = e.open_offering(400 * PRICE, 24).unwrap();
+    e.subscribe(&a, r1, 400 * PRICE).unwrap();
+    e.close_offering(&issuer, r1).unwrap();
+    let r2 = e.open_offering(400 * PRICE, 24).unwrap();
+    e.subscribe(&a, r2, 400 * PRICE).unwrap();
+    e.close_offering(&issuer, r2).unwrap();
+    e.attest(800).unwrap();
+    e.claim_units(&a, r1).unwrap();
+    expect_err(e.claim_units(&a, r2), "HolderLimitExceeded");
+    let c = e.config();
+    assert_eq!((c.issued_units, c.proceeds_available), (400, 400 * PRICE));
+    assert_eq!((e.inv(&a.pubkey()).units, e.shares_of(&a.pubkey())), (400, 400));
+    e.refund(&a, r2, &a.pubkey(), None).unwrap();
+    assert_eq!(e.usdc_of(&a.pubkey()), 400 * PRICE);
+}
+
+#[test]
+fn units_received_after_a_distribution_earn_nothing_from_it() {
+    let mut e = Env::new();
+    let a = e.investor(300 * PRICE, SG);
+    let b = e.investor(100 * PRICE, HK);
+    let c = e.investor(0, SG);
+    e.funded_round(&[(&a, 300), (&b, 100)]);
+    let lease = e.add_asset("lease", AssetKind::FixedIncome);
+    e.distribute(lease, 1, 4_000 * USDC).unwrap();
+    e.transfer_units(&b, &a, 100).unwrap();
+    e.transfer_units(&a, &c, 100).unwrap();
+    assert_eq!((e.inv(&a.pubkey()).pending, e.inv(&b.pubkey()).pending, e.inv(&c.pubkey()).pending), (3_000 * USDC, 1_000 * USDC, 0));
+    let (a0, b0, c0) = (e.usdc_of(&a.pubkey()), e.usdc_of(&b.pubkey()), e.usdc_of(&c.pubkey()));
+    expect_err(e.claim_distribution(&c), "NothingToClaim");
+    e.claim_distribution(&a).unwrap();
+    e.claim_distribution(&b).unwrap();
+    assert_eq!(e.usdc_of(&a.pubkey()) - a0, 3_000 * USDC);
+    assert_eq!(e.usdc_of(&b.pubkey()) - b0, 1_000 * USDC);
+    assert_eq!(e.token_amount(&pda(&[DIST_VAULT_SEED], &e.pid)), 0);
+    e.distribute(lease, 2, 4_000 * USDC).unwrap();
+    e.claim_distribution(&a).unwrap();
+    e.claim_distribution(&c).unwrap();
+    expect_err(e.claim_distribution(&b), "NothingToClaim");
+    assert_eq!(e.usdc_of(&a.pubkey()) - a0, 6_000 * USDC);
+    assert_eq!(e.usdc_of(&c.pubkey()) - c0, 1_000 * USDC);
+    assert_eq!(e.token_amount(&pda(&[DIST_VAULT_SEED], &e.pid)), 0);
+}
+
+#[test]
+fn uneven_distributions_round_down_and_never_overdraw_the_vault() {
+    let mut e = Env::new();
+    let a = e.investor(3 * PRICE, SG);
+    let b = e.investor(4 * PRICE, HK);
+    e.funded_round(&[(&a, 3), (&b, 4)]);
+    let lease = e.add_asset("lease", AssetKind::FixedIncome);
+    let vault = pda(&[DIST_VAULT_SEED], &e.pid);
+    let (a0, b0) = (e.usdc_of(&a.pubkey()), e.usdc_of(&b.pubkey()));
+    e.distribute(lease, 1, 10).unwrap();
+    e.claim_distribution(&a).unwrap();
+    assert_eq!(e.usdc_of(&a.pubkey()) - a0, 4);
+    e.distribute(lease, 2, 10).unwrap();
+    e.claim_distribution(&a).unwrap();
+    e.claim_distribution(&b).unwrap();
+    assert_eq!(e.usdc_of(&a.pubkey()) - a0, 8);
+    assert_eq!(e.usdc_of(&b.pubkey()) - b0, 11);
+    assert_eq!(e.token_amount(&vault), 1);
+    expect_err(e.claim_distribution(&a), "NothingToClaim");
+    expect_err(e.claim_distribution(&b), "NothingToClaim");
+    e.distribute(lease, 3, 1).unwrap();
+    expect_err(e.claim_distribution(&a), "NothingToClaim");
+    expect_err(e.claim_distribution(&b), "NothingToClaim");
+    assert_eq!(e.token_amount(&vault), 2);
+}
+
+#[test]
+fn initialize_works_when_the_mint_address_already_holds_lamports() {
+    for lamports in [1, 100_000_000_000] {
+        let mut e = Env::bare();
+        let mut seeded = e.svm.get_account(&e.issuer.pubkey()).unwrap();
+        seeded.lamports = lamports;
+        e.svm.set_account(e.shares, seeded).unwrap();
+        let issuer = e.issuer.insecure_clone();
+        e.initialize_as(&issuer).unwrap();
+        let mint = e.svm.get_account(&e.shares).unwrap();
+        let rent = e.svm.minimum_balance_for_rent_exemption(mint.data.len());
+        assert_eq!(mint.owner, t22::ID);
+        assert_eq!(mint.lamports, lamports.max(rent));
+        let a = e.investor(PRICE, SG);
+        e.funded_round(&[(&a, 1)]);
+        assert_eq!(e.shares_of(&a.pubkey()), 1);
+        assert_eq!(e.token_state(&ata(&a.pubkey(), &e.shares, &t22::ID)), 2);
+    }
+}
+
+#[test]
+fn a_wallet_cannot_lend_to_itself_through_a_second_usdc_account() {
+    let mut e = Env::new();
+    let a = e.investor(300 * PRICE, SG);
+    e.funded_round(&[(&a, 300)]);
+    let side = Keypair::new();
+    let rent = e.svm.minimum_balance_for_rent_exemption(165);
+    let make = anchor_lang::solana_program::system_instruction::create_account(&a.pubkey(), &side.pubkey(), rent, 165, &spl::ID);
+    let init = spl::instruction::initialize_account3(&spl::ID, &side.pubkey(), &e.usdc, &a.pubkey()).unwrap();
+    e.send(&[make, init], &[&a, &side]).unwrap();
+    let ix = Instruction::new_with_bytes(
+        e.pid,
+        &rail::instruction::PledgeUnits { units: 100, due: e.now() + 1_000, lent: USDC, repay: USDC }.data(),
+        rail::accounts::PledgeUnits {
+            owner: a.pubkey(),
+            config: e.config,
+            investor: e.investor_pda(&a.pubkey()),
+            lender: a.pubkey(),
+            lender_investor: e.investor_pda(&a.pubkey()),
+            pledge: e.pledge_pda(&a.pubkey()),
+            lending: e.lending_pda(&a.pubkey()),
+            lender_pledge: e.pledge_pda(&a.pubkey()),
+            owner_lending: e.lending_pda(&a.pubkey()),
+            share_mint: e.shares,
+            owner_shares: ata(&a.pubkey(), &e.shares, &t22::ID),
+            usdc_mint: e.usdc,
+            lender_usdc: side.pubkey(),
+            owner_usdc: ata(&a.pubkey(), &e.usdc, &spl::ID),
+            token_program: spl::ID,
+            token_2022_program: t22::ID,
+            system_program: system_program::ID,
+        }
+        .to_account_metas(None),
+    );
+    expect_err(e.send(&[ix], &[&a]), "SameAccount");
 }
