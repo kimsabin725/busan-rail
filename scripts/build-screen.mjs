@@ -4,6 +4,8 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { PublicKey } from "@solana/web3.js";
 
+const JOSA = { "발행인": ["SPC 운용사", { "이": "가", "은": "는", "을": "를", "과": "와" }], "수탁사": ["SPC 수탁기관", { "가": "이", "는": "은", "를": "을", "와": "과" }] };
+const relabel = (s) => Object.entries(JOSA).reduce((acc, [from, [to, map]]) => acc.replace(new RegExp(from + "([" + Object.keys(map).join("") + "])(?=[\\s,.)]|$)", "g"), (_, j) => to + map[j]).replaceAll(from, to), s);
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const run = JSON.parse(fs.readFileSync(path.join(ROOT, "notes/devnet-run-latest.json"), "utf8"));
 const PID = new PublicKey(run.program);
@@ -14,7 +16,7 @@ const data = {
   usdcVault: pda("usdc-vault"),
   distVault: pda("dist-vault"),
   // 화면 표시는 11/25 구조 용어로(기록 원본 라벨은 그대로 둔다)
-  log: run.log.filter((l) => l.scene !== "준비").map((l) => ({ ...l, label: l.label.replaceAll("수탁사", "SPC 수탁기관").replaceAll("발행인", "SPC 운용사") })),
+  log: run.log.filter((l) => l.scene !== "준비").map((l) => ({ ...l, label: relabel(l.label) })),
   got: run.got,
   wallets: run.wallets,
 };
@@ -101,7 +103,7 @@ footer code { font-size:12px; word-break:break-all; }
 <main>
   <div class="tag">솔라나 devnet에서 시험 거래로 돌린 시범 · 시험용 USDC</div>
   <h1>부산 RWA: 인프라 펀드 토큰화</h1>
-  <p class="lede">부산의 실물자산(RWA)을 담은 펀드에 해외 투자자가 토큰으로 투자하게 하는 서비스입니다. 토큰은 역외 SPC가 발행하고, SPC 수탁기관이 서명한 한도까지만 나옵니다. 실적에 연동하는 분배금은 체인에 해시를 고정한 선박 운항 자료에서 계산합니다. 그 밖에 이 프로그램은 자격을 확인받은 지갑만 청약하게 하고, 목표에 못 미치면 전액 돌려주고, 승인된 지갑끼리만 옮기게 합니다. 아래 숫자는 지금 체인에서 읽은 값입니다.</p>
+  <p class="lede">부산의 실물자산(RWA)을 담은 펀드에 해외 투자자가 토큰으로 투자하게 하는 서비스입니다. 토큰은 역외 SPC가 발행하고, SPC 수탁기관이 서명한 한도까지만 나옵니다. 실적 연동 자산의 분배는 보고 자료의 해시가 체인에 올라가야 실행되고, 누구나 자료 파일을 체인의 값과 대조할 수 있습니다. 그 밖에 이 프로그램은 자격을 확인받은 지갑만 청약하게 하고, 목표에 못 미치면 전액 돌려주고, 승인된 지갑끼리만 옮기게 합니다. 아래 숫자는 지금 체인에서 읽은 값입니다.</p>
 
   <section class="nums" aria-label="현재 상태">
     <div class="num"><b id="n-issued">–</b><span>발행량 / SPC 수탁 서명 한도 (단위)</span></div>
@@ -115,11 +117,11 @@ footer code { font-size:12px; word-break:break-all; }
   <h2>돈이 지나가는 길</h2>
   <p class="note">색이 있는 칸이 이 프로그램이 맡는 구간입니다. 나머지는 설계이고 체인 밖에서 일어납니다.</p>
   <section class="flow">
-    <div class="box"><span class="where">해외</span><h3>투자자 (LP)</h3><p>자격 확인 기관이 승인한 지갑. 한국 거주자는 승인되지 않습니다.</p></div>
+    <div class="box"><span class="where">해외</span><h3>투자자</h3><p>토큰화 파트너(자격 확인)가 승인한 지갑. 한국 거주자는 승인되지 않습니다.</p></div>
     <div class="box chain"><span class="where">싱가포르 · 솔라나</span><h3>역외 SPC의 토큰</h3><p>VCC 하위펀드(설계). 청약 금고, 한도 안 발행, 승인된 이전, 분배는 이 프로그램이 맡습니다.</p></div>
     <div class="box"><span class="where">한국</span><h3>증권사</h3><p>SPC가 보낸 달러를 원화로 바꾸고 국내 펀드를 SPC에 팝니다.</p></div>
     <div class="box"><span class="where">한국</span><h3>운용사</h3><p>부산 설비 펀드를 운용합니다. 전문투자자 전용 사모펀드.</p></div>
-    <div class="box"><span class="where">부산</span><h3>선박 설비</h3><p>설계상 첫 편입 자산. 부산 실증에서 거론된 선박 환경 설비 한 건(설치비 약 20억 원, 가정)의 리스료.</p></div>
+    <div class="box"><span class="where">부산</span><h3>선박 설비</h3><p>설계상 첫 편입 자산. 부산 실증에서 거론된 선박 환경 설비 한 건(가정, 설치비 약 20억 원으로 보도)의 리스료.</p></div>
   </section>
   <section class="steps">
     <ol><strong>들어올 때</strong>
@@ -203,7 +205,7 @@ for (const key of Object.keys(titles)) {
     const row = document.createElement("div");
     row.className = "row";
     const label = document.createElement("span");
-    const plain = (t) => t.replace(/투자자 (\\d\\d)/g, "시험 지갑 $1").replace("새 투자자의", "시험 지갑의").replace("101번째 투자자", "101번째 지갑").replace("새 투자자 D", "D");
+    const plain = (t) => t.replace(/투자자 (\\d\\d)/g, "시험 지갑 $1").replace("새 투자자의", "시험 지갑의").replace("101번째 투자자가", "101번째 지갑이").replace("101번째 투자자에게", "101번째 지갑으로").replace("101번째 투자자", "101번째 지갑").replace("새 투자자 D", "D");
     label.textContent = plain(r.n > 1 ? r.group + " (같은 거래 " + r.n + "건, 링크는 첫 건)" : r.label);
     const pill = document.createElement("span");
     pill.className = "pill " + (r.result === "성공" ? "ok" : "no");
