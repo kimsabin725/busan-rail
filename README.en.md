@@ -39,3 +39,7 @@ The structure borrows the premises of Korea's Financial Services Commission inte
 ## Documents (Korean)
 
 `docs/DESIGN.md`, `docs/01-펀드개요.md` (term sheet), `docs/02-조문대응표.md` (statute mapping), `docs/03-경제성.md` (economics), `docs/04-자산취득경로비교.md` (asset acquisition routes), `docs/05-동일인성점검표.md` (independence checklist).
+
+## License
+
+MIT. See `LICENSE`.
