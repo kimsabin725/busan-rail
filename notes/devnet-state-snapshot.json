@@ -1,0 +1,12 @@
+{
+ "readAt": "2026-12-05",
+ "note": "node scripts/state.mjs 출력. 화면이 devnet에 연결하지 못할 때 보여 주는 값",
+ "issued": 498,
+ "cap": 498,
+ "holders": 100,
+ "maxHolders": 100,
+ "round": 4,
+ "assets": 4,
+ "usdcVault": "0",
+ "distVault": "11322.7938"
+}

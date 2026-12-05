@@ -21,6 +21,7 @@ const data = {
   wallets: run.wallets,
 };
 const idl = JSON.parse(fs.readFileSync(path.join(ROOT, "idl/rail.json"), "utf8"));
+const snap = JSON.parse(fs.readFileSync(path.join(ROOT, "notes/devnet-state-snapshot.json"), "utf8"));
 const IX = Object.fromEntries(["approve_investor", "attest_holdings", "transfer_units", "withdraw_proceeds"].map((n) => {
   const i = idl.instructions.find((x) => x.name === n);
   return [n, { disc: i.discriminator, accounts: i.accounts.map((a) => ({ name: a.name, w: !!a.writable, s: !!a.signer })) }];
@@ -103,7 +104,7 @@ footer code { font-size:12px; word-break:break-all; }
 <main>
   <div class="tag">솔라나 devnet에서 시험 거래로 돌린 시범 · 시험용 USDC</div>
   <h1>부산 RWA: 인프라 펀드 토큰화</h1>
-  <p class="lede">부산의 실물자산(RWA)을 담은 펀드에 해외 투자자가 토큰으로 투자하게 하는 서비스입니다. 토큰은 역외 SPC가 발행하고, SPC 수탁기관이 서명한 한도까지만 나옵니다. 실적 연동 자산의 분배는 보고 자료의 해시가 체인에 올라가야 실행되고, 누구나 자료 파일을 체인의 값과 대조할 수 있습니다. 그 밖에 이 프로그램은 자격을 확인받은 지갑만 청약하게 하고, 목표에 못 미치면 전액 돌려주고, 승인된 지갑으로만 옮기게 합니다. 아래 숫자는 지금 체인에서 읽은 값입니다.</p>
+  <p class="lede">부산의 실물자산(RWA)을 담은 펀드에 해외 투자자가 토큰으로 투자하게 하는 서비스입니다. 토큰은 역외 SPC가 발행하고, SPC 수탁기관이 서명한 한도까지만 나옵니다. 실적 연동 자산의 분배는 보고 자료의 해시가 체인에 올라가야 실행되고, 누구나 자료 파일을 체인의 값과 대조할 수 있습니다. 그 밖에 이 프로그램은 자격을 확인받은 지갑만 청약하게 하고, 목표에 못 미치면 전액 돌려주고, 승인된 지갑으로만 옮기게 합니다. <span id="lede-live">아래 숫자는 지금 체인에서 읽은 값입니다.</span></p>
 
   <section class="nums" aria-label="현재 상태">
     <div class="num"><b id="n-issued">–</b><span>발행량 / SPC 수탁 서명 한도 (단위)</span></div>
@@ -176,6 +177,7 @@ const IX = ${JSON.stringify(IX)};
 const DATA = ${JSON.stringify(data)};
 const FLOW = ${JSON.stringify(flow)};
 const CHECK = ${JSON.stringify(check)};
+const SNAP = ${JSON.stringify(snap)};
 const tx = (sig) => "https://explorer.solana.com/tx/" + sig + "?cluster=devnet";
 document.getElementById("pid").textContent = DATA.program;
 document.querySelectorAll("a[data-f]").forEach((a) => { const s = FLOW[a.dataset.f]; if (s) { a.href = tx(s); a.target = "_blank"; a.rel = "noopener"; } else a.remove(); });
@@ -223,12 +225,16 @@ for (const key of Object.keys(titles)) {
 let KEYS = null, READY = null;
 const NO_LIB = "모의 실행에 쓰는 라이브러리 파일을 불러오지 못했습니다. index.html 옆에 vendor 폴더가 함께 있는지 확인해 주세요.";
 const TOK = "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA", T22 = "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb", ATA = "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL", SYS = "11111111111111111111111111111111";
+let trySeq = 0;
 async function tryIt(kind) {
+  const my = ++trySeq, latest = () => my === trySeq;
   const out = document.getElementById("try-out"), logEl = document.getElementById("try-log");
-  const show = (text, cls, code) => { out.innerHTML = ""; const s = document.createElement("span"); s.textContent = text; const p = document.createElement("span"); p.className = "pill " + cls; p.textContent = code; out.append(s, p); };
+  const show = (text, cls, code) => { if (!latest()) return; out.innerHTML = ""; const s = document.createElement("span"); s.textContent = text; const p = document.createElement("span"); p.className = "pill " + cls; p.textContent = code; out.append(s, p); };
   logEl.textContent = "";
   const W = window.solanaWeb3;
   if (!W) return show(NO_LIB, "no", "파일 없음");
+  let mineTo = null;
+  if (kind === "mine") { try { mineTo = new W.PublicKey(document.getElementById("mine").value.trim()); } catch (e) { return show("지갑 주소를 읽지 못했습니다. 솔라나 주소를 그대로 붙여 넣어 주세요.", "no", "주소 오류"); } }
   if (!KEYS) { show("체인을 읽는 중입니다. 잠시 기다리면 실행합니다.", "", "읽는 중"); await READY; }
   if (!KEYS) { READY = readChain(); await READY; }
   if (!KEYS) return show("devnet에 연결하지 못해 모의 실행을 할 수 없습니다. 잠시 뒤에 다시 눌러 주세요.", "no", "연결 안 됨");
@@ -246,10 +252,7 @@ async function tryIt(kind) {
   else if (kind === "attest") { name = "attest_holdings"; args = num(1000, 8); payer = K.issuer; title = "SPC 운용사의 한도 서명"; acc = { custodian: K.issuer, config }; }
   else if (kind === "limit") { transferTo(B); title = "A → B 1단위 이전"; }
   else if (kind === "ok") { transferTo(D); title = "A → D 1단위 이전"; }
-  else {
-    let to; try { to = pk(document.getElementById("mine").value.trim()); } catch (e) { return show("지갑 주소를 읽지 못했습니다. 솔라나 주소를 그대로 붙여 넣어 주세요.", "no", "주소 오류"); }
-    transferTo(to); title = "A → 입력한 주소 1단위 이전";
-  }
+  else { transferTo(mineTo); title = "A → 입력한 주소 1단위 이전"; }
   const spec = IX[name], data = new Uint8Array(8 + args.length);
   data.set(spec.disc, 0); data.set(args, 8);
   const ix = new W.TransactionInstruction({ programId: PIDK, data, keys: spec.accounts.map((a) => ({ pubkey: acc[a.name], isSigner: a.s, isWritable: a.w })) });
@@ -266,14 +269,17 @@ async function tryIt(kind) {
     if (!res.err) show(title + ": 통과합니다. 모의 실행이라 체인의 상태는 바뀌지 않습니다.", "ok", "통과");
     else show(title + ": 프로그램이 거절했습니다.", "no", "거절 · " + (reasons[code] || code || "거래 실패"));
     const hit = logs.filter((l) => l.indexOf("Error Code") >= 0);
-    logEl.textContent = (hit.length ? hit : logs.filter((l) => l.indexOf("Program log:") === 0).slice(-3)).join("\\n");
-  } catch (e) { show("devnet이 응답하지 않아 모의 실행을 하지 못했습니다. 잠시 뒤에 다시 눌러 주세요.", "no", "연결 안 됨"); logEl.textContent = String(e.message || e); }
+    if (latest()) logEl.textContent = (hit.length ? hit : logs.filter((l) => l.indexOf("Program log:") === 0).slice(-3)).join("\\n");
+  } catch (e) { show("devnet이 응답하지 않아 모의 실행을 하지 못했습니다. 잠시 뒤에 다시 눌러 주세요.", "no", "연결 안 됨"); if (latest()) logEl.textContent = String(e.message || e); }
 }
 document.querySelectorAll("button[data-try]").forEach((bt) => bt.addEventListener("click", () => tryIt(bt.dataset.try)));
 
+let chkSeq = 0;
 document.getElementById("chk").addEventListener("click", async () => {
+  const my = ++chkSeq, latest = () => my === chkSeq;
   const out = document.getElementById("chk-out"), logEl = document.getElementById("chk-log");
-  const show = (text, cls, code) => { out.innerHTML = ""; const s = document.createElement("span"); s.textContent = text; const p = document.createElement("span"); p.className = "pill " + cls; p.textContent = code; out.append(s, p); };
+  const show = (text, cls, code) => { if (!latest()) return; out.innerHTML = ""; const s = document.createElement("span"); s.textContent = text; const p = document.createElement("span"); p.className = "pill " + cls; p.textContent = code; out.append(s, p); };
+  if (!(window.crypto && crypto.subtle)) { show("이 주소로 연 화면에서는 브라우저가 해시 계산을 막습니다. 파일을 직접 열거나 https 주소로 열어 주세요.", "no", "계산 불가"); return; }
   show("대조 중입니다.", "ok", "실행 중");
   try {
     const bytes = Uint8Array.from(atob(CHECK.b64), (c) => c.charCodeAt(0));
@@ -288,34 +294,60 @@ document.getElementById("chk").addEventListener("click", async () => {
     const paid = Number(new DataView(rec.buffer).getBigUint64(16, true));
     const same = local === onChain && paid === expected;
     show(same ? "선박 " + lines.length + "척의 자료가 체인에 고정된 값과 같고, 분배액도 이 자료에서 계산한 값과 같습니다." : "자료와 체인의 값이 다릅니다.", same ? "ok" : "no", same ? "일치" : "불일치");
-    logEl.textContent = ["파일의 해시 " + local, "체인의 해시 " + onChain, "해상 시간 합계 " + hours.toFixed(2) + "시간 × 시간당 " + CHECK.rate + " USDC = " + (expected / 1e6).toFixed(6) + " USDC", "체인의 분배 기록 " + (paid / 1e6).toFixed(6) + " USDC"].join("\\n");
-  } catch (e) { show("devnet에서 값을 읽지 못해 대조하지 못했습니다. 잠시 뒤에 다시 눌러 주세요.", "no", "연결 안 됨"); logEl.textContent = String(e.message || e); }
+    if (latest()) logEl.textContent = ["파일의 해시 " + local, "체인의 해시 " + onChain, "해상 시간 합계 " + hours.toFixed(2) + "시간 × 시간당 " + CHECK.rate + " USDC = " + (expected / 1e6).toFixed(6) + " USDC", "체인의 분배 기록 " + (paid / 1e6).toFixed(6) + " USDC"].join("\\n");
+  } catch (e) { show("devnet에서 값을 읽지 못해 대조하지 못했습니다. 잠시 뒤에 다시 눌러 주세요.", "no", "연결 안 됨"); if (latest()) logEl.textContent = String(e.message || e); }
 });
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const usd = (s) => Number(s).toLocaleString(undefined, { maximumFractionDigits: 6 });
+const RPCS = ["https://api.devnet.solana.com", "https://solana-devnet.api.onfinality.io/public"];
+let primaryDownUntil = 0;
+const limit = (ms) => { if (window.AbortSignal && AbortSignal.timeout) return AbortSignal.timeout(ms); if (!window.AbortController) return undefined; const c = new AbortController(); setTimeout(() => c.abort(), ms); return c.signal; };
 async function rpc(method, params) {
   let last;
-  for (let i = 0; i < 3; i++) {
-    if (i) await sleep(800 * i);
-    let j;
-    try {
-      const r = await fetch("https://api.devnet.solana.com", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params }), signal: AbortSignal.timeout(8000) });
-      if (r.status === 429 || r.status >= 500) { last = new Error("devnet RPC HTTP " + r.status); continue; }
-      j = await r.json();
-    } catch (e) { last = e; continue; }
-    if (!j.error) return j.result;
-    last = new Error(j.error.message);
-    if (j.error.code !== 429) break;
+  const start = Date.now() < primaryDownUntil ? 1 : 0;
+  for (let k = 0; k < RPCS.length; k++) {
+    const at = (start + k) % RPCS.length;
+    for (let tries = 0; tries < 3; tries++) {
+      if (tries) await sleep(1100);
+      let j;
+      try {
+        const r = await fetch(RPCS[at], { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params }), signal: limit(7000) });
+        if (!r.ok) { last = new Error("devnet RPC HTTP " + r.status); if (r.status === 429 && (at > 0 || !tries)) continue; break; }
+        j = await r.json();
+      } catch (e) { last = e; if (e.name === "TimeoutError" || e.name === "AbortError" || tries) break; continue; }
+      if (j && j.error && (j.error.code === 429 || j.error.code === -32029)) { last = new Error(j.error.message); if (at > 0 || !tries) continue; break; }
+      if (j && !j.error && "result" in j) { if (at === 0) primaryDownUntil = 0; return j.result; }
+      last = new Error(j && j.error ? j.error.message : "devnet RPC 응답 형식이 다릅니다");
+      break;
+    }
+    if (at === 0) primaryDownUntil = Date.now() + 30000;
   }
   throw last;
 }
-async function readChain() {
+let reading = null;
+const readChain = () => reading || (reading = readChainOnce().finally(() => { reading = null; }));
+async function readChainOnce() {
+  if (KEYS) return;
   const live = document.getElementById("live");
   const tail = window.solanaWeb3 ? "" : " " + NO_LIB;
+  const saved = (why) => {
+    if (KEYS) return;
+    document.getElementById("n-issued").textContent = SNAP.issued.toLocaleString() + " / " + SNAP.cap.toLocaleString();
+    document.getElementById("n-holders").textContent = SNAP.holders + " / " + SNAP.maxHolders;
+    document.getElementById("n-rounds").textContent = SNAP.round;
+    document.getElementById("n-assets").textContent = SNAP.assets;
+    document.getElementById("v-usdc").textContent = usd(SNAP.usdcVault);
+    document.getElementById("v-dist").textContent = usd(SNAP.distVault);
+    document.getElementById("lede-live").textContent = "아래 숫자는 지금 devnet에서 읽지 못해 저장해 둔 값을 보여 줍니다.";
+    live.className = "warn"; live.style.margin = "10px 0 12px";
+    live.textContent = why + " 위 숫자는 " + SNAP.readAt + "에 devnet에서 읽어 저장해 둔 값이라 지금 값과 다를 수 있고, 아래 거래 기록은 저장된 실행 결과입니다." + tail;
+  };
   let acc;
   try { acc = await rpc("getAccountInfo", [DATA.config, { encoding: "base64", commitment: "confirmed" }]); }
-  catch (e) { live.textContent = "devnet에 연결하지 못해 숫자를 읽지 못했습니다. 아래 거래 기록은 저장된 실행 결과입니다." + tail; return; }
-  if (!acc.value) { live.textContent = "devnet에서 이 프로그램의 설정 계정을 찾지 못했습니다. 아래 거래 기록은 저장된 실행 결과입니다." + tail; return; }
+  catch (e) { saved("지금은 devnet에 연결하지 못했습니다."); return; }
+  if (KEYS) return;
+  if (!acc || !acc.value) { saved("지금은 devnet에서 이 프로그램의 설정 계정을 찾지 못했습니다."); return; }
   const b = Uint8Array.from(atob(acc.value.data[0]), (c) => c.charCodeAt(0));
   const v = new DataView(b.buffer);
   const u64 = (o) => Number(v.getBigUint64(o, true));
@@ -328,10 +360,12 @@ async function readChain() {
   KEYS = { issuer: key(0), verifier: key(1), custodian: key(2), usdc: key(4), shares: key(5) };
   let vaults = "";
   try {
-    const bal = async (k) => Number((await rpc("getTokenAccountBalance", [k, { commitment: "confirmed" }])).value.uiAmountString).toLocaleString();
+    const bal = async (k) => usd((await rpc("getTokenAccountBalance", [k, { commitment: "confirmed" }])).value.uiAmountString);
     document.getElementById("v-usdc").textContent = await bal(DATA.usdcVault);
     document.getElementById("v-dist").textContent = await bal(DATA.distVault);
-  } catch (e) { vaults = " 금고 잔액은 읽지 못했습니다."; }
+  } catch (e) { vaults = " 금고 잔액은 읽지 못했습니다."; document.getElementById("v-usdc").textContent = "–"; document.getElementById("v-dist").textContent = "–"; }
+  document.getElementById("lede-live").textContent = "아래 숫자는 지금 체인에서 읽은 값입니다.";
+  live.className = "note"; live.style.margin = "";
   live.textContent = "솔라나 devnet에서 방금 읽었습니다 (" + new Date().toLocaleString("ko-KR") + ")." + vaults + tail;
 }
 if (!window.solanaWeb3) document.querySelector("#try-out span").textContent = NO_LIB;

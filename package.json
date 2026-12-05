@@ -9,6 +9,7 @@
   },
   "keywords": [],
   "author": "",
+  "license": "MIT",
   "type": "module",
   "dependencies": {
     "@anchor-lang/core": "^1.2.2",
