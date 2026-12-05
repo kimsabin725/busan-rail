@@ -14,6 +14,7 @@ html, body { margin:0; padding:0; background:#fff; color:var(--ink); font:15pt/1
 h1 { font-size:42pt; line-height:1.2; margin:20mm 0 7mm; letter-spacing:-.01em; }
 h2 { text-wrap:balance; font-size:23pt; line-height:1.3; margin:1.5mm 0 5mm; color:var(--navy); letter-spacing:-.01em; }
 p { margin:0 0 4mm; }
+.subt { font-size:18pt; font-weight:700; color:var(--navy); margin:-3mm 0 7mm; letter-spacing:-.01em; }
 .lede { font-size:19pt; line-height:1.55; max-width:215mm; }
 .sub { color:var(--sub); font-size:11pt; line-height:1.5; }
 .foot { position:absolute; left:15mm; right:15mm; bottom:5mm; display:flex; justify-content:space-between; font-size:9pt; color:var(--sub); }
@@ -37,6 +38,7 @@ td.k2 { font-weight:700; white-space:nowrap; }
 td.n, th.n { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
 tr.hl td { background:var(--sea); font-weight:600; }
 .no { color:var(--no); font-weight:700; } .ok { color:var(--ok); font-weight:700; }
+table.tight td, table.tight th { padding-top:2.1mm; padding-bottom:2.1mm; }
 code { font:11pt ui-monospace, Menlo, monospace; white-space:nowrap; }
 </style>
 </head>
@@ -45,9 +47,10 @@ code { font:11pt ui-monospace, Menlo, monospace; white-space:nowrap; }
 <section class="s">
   <div class="k">부산 블록체인 해커톤 2026 · BUSAN RWA 트랙</div>
   <h1>부산 RWA: 인프라 펀드 토큰화</h1>
+  <p class="subt">RWA 첫 자산은 선박 환경 설비 리스채권, 다음은 부산항 인프라</p>
   <p class="lede"><b>부산의 실물자산(RWA)을 담은 펀드에<br>해외 투자자가 토큰으로 투자하게 하는 서비스입니다.</b></p>
   <p class="lede" style="font-size:15pt;color:var(--sub);margin-top:8mm">토큰은 해외 법인(역외 SPC)이 발행하고, SPC 수탁기관이 서명한 한도까지만 나옵니다. 운항 실적에 연동한 분배는 보고 자료의 해시가 체인에 올라가야 실행됩니다. 토큰 프로그램은 솔라나 시험용 네트워크에서 시험 거래 394건으로 돌렸고, 펀드와 투자자는 아직 없는 시범입니다.</p>
-  <div class="foot"><span>부산 RWA: 인프라 펀드 토큰화</span><span>1 / 10</span></div>
+  <div class="foot"><span>부산 RWA: 인프라 펀드 토큰화</span><span>1 / 11</span></div>
 </section>
 
 <section class="s">
@@ -59,7 +62,7 @@ code { font:11pt ui-monospace, Menlo, monospace; white-space:nowrap; }
     <div class="box"><small>셋</small><b>국내 토큰증권은 지갑이 아닌 계좌에 기록됩니다</b>제도는 2027년 2월 4일 시행됩니다. 해외 투자자가 자기 지갑과 해외 플랫폼에서 보유·거래하는 방식은 이 제도에 없습니다.</div>
   </div>
   <p style="margin-top:4mm"><b>해외 지갑에서 거래하게 하려면 해외에서 발행해야 합니다.</b> 금융위원회는 2026년 8월 회신(260142)에서, 국내 금융사와 이해관계가 없는 역외 기관이 국내 MMF를 담은 역외 펀드의 증권을 해외 투자자에게만 토큰으로 파는 구조는 전자증권법 적용 대상이 아닌 것으로 판단된다고 답했습니다. 실물자산 펀드에 쓰려면 법령해석을 따로 받아야 합니다.</p>
-  <div class="foot"><span>출처: CEO스코어데일리 2026-10-22, 뉴스토마토 2019(스크러버 설치비), 금융위원회 법령해석 회신 260142, 개정 전자증권법(법률 제21318호) 제22조</span><span>2 / 10</span></div>
+  <div class="foot"><span>출처: CEO스코어데일리 2026-10-22, 뉴스토마토 2019(스크러버 설치비), 금융위원회 법령해석 회신 260142, 개정 전자증권법(법률 제21318호) 제22조</span><span>2 / 11</span></div>
 </section>
 
 <section class="s">
@@ -67,7 +70,7 @@ code { font:11pt ui-monospace, Menlo, monospace; white-space:nowrap; }
   <h2>해외 투자자는 역외 SPC를 거쳐 부산 설비 펀드에 들어옵니다</h2>
   <svg viewBox="0 0 174 72" style="display:block;width:200mm;margin:0 auto" aria-label="참여자 구조"><defs><marker id="da" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="3.6" markerHeight="3.6" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#16202a"/></marker><marker id="db" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="3.6" markerHeight="3.6" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#0d3b5c"/></marker></defs><rect x="0" y="6" width="30" height="50" rx="2" fill="#edf2f5"/><text x="2.5" y="11" font-size="2.5" font-weight="700" fill="#66747e" letter-spacing=".15">해외</text><rect x="33" y="6" width="40" height="50" rx="2" fill="#edf2f5"/><text x="35.5" y="11" font-size="2.5" font-weight="700" fill="#66747e" letter-spacing=".15">싱가포르</text><rect x="76" y="6" width="52" height="50" rx="2" fill="#edf2f5"/><text x="78.5" y="11" font-size="2.5" font-weight="700" fill="#66747e" letter-spacing=".15">한국</text><rect x="131" y="6" width="43" height="50" rx="2" fill="#edf2f5"/><text x="133.5" y="11" font-size="2.5" font-weight="700" fill="#66747e" letter-spacing=".15">부산</text><rect x="3" y="16" width="24" height="11" rx="1.6" fill="#fff" stroke="#16202a" stroke-width=".35"/><text x="5.2" y="20.6" font-size="2.9" font-weight="700" fill="#16202a">해외 투자자</text><text x="5.2" y="24.6" font-size="2.35" fill="#66747e">싱가포르, 홍콩</text><rect x="36" y="16" width="34" height="11" rx="1.6" fill="#e8f1f6" stroke="#0d3b5c" stroke-width=".35"/><text x="38.2" y="20.6" font-size="2.9" font-weight="700" fill="#0d3b5c">역외 SPC 운용사</text><text x="38.2" y="24.6" font-size="2.35" fill="#66747e">펀드운용업 인가 운용사</text><rect x="36" y="33" width="34" height="11" rx="1.6" fill="#fff" stroke="#16202a" stroke-width=".35"/><text x="38.2" y="37.6" font-size="2.9" font-weight="700" fill="#16202a">토큰화 파트너</text><text x="38.2" y="41.6" font-size="2.35" fill="#66747e">인가 토큰화 사업자</text><rect x="79" y="16" width="46" height="11" rx="1.6" fill="#fff" stroke="#16202a" stroke-width=".35"/><text x="81.2" y="20.6" font-size="2.9" font-weight="700" fill="#16202a">국내 판매</text><text x="81.2" y="24.6" font-size="2.5" font-weight="600" fill="#16202a">DB증권</text><rect x="79" y="30" width="46" height="11" rx="1.6" fill="#fff" stroke="#16202a" stroke-width=".35"/><text x="81.2" y="34.6" font-size="2.9" font-weight="700" fill="#16202a">국내 운용</text><text x="81.2" y="38.6" font-size="2.5" font-weight="600" fill="#16202a">DB자산운용</text><rect x="79" y="44" width="46" height="11" rx="1.6" fill="#fff" stroke="#16202a" stroke-width=".35"/><text x="81.2" y="48.6" font-size="2.9" font-weight="700" fill="#16202a">설비 실적 보고</text><text x="81.2" y="52.6" font-size="2.5" font-weight="600" fill="#16202a">마리나체인</text><rect x="134" y="16" width="37" height="11" rx="1.6" fill="#fff" stroke="#16202a" stroke-width=".35"/><text x="136.2" y="20.6" font-size="2.9" font-weight="700" fill="#16202a">리스회사</text><text x="136.2" y="24.6" font-size="2.35" fill="#66747e">설비를 매입해 선사에 리스</text><rect x="134" y="30" width="37" height="11" rx="1.6" fill="#fff" stroke="#16202a" stroke-width=".35"/><text x="136.2" y="34.6" font-size="2.9" font-weight="700" fill="#16202a">선사</text><text x="136.2" y="38.6" font-size="2.35" fill="#66747e">부산 소재 선사, 부산항 기항 선사</text><rect x="134" y="44" width="37" height="11" rx="1.6" fill="#fff" stroke="#16202a" stroke-width=".35"/><text x="136.2" y="48.6" font-size="2.9" font-weight="700" fill="#16202a">부산</text><text x="136.2" y="52.6" font-size="2.35" fill="#66747e">부산시, 부산항</text><line x1="27.4" y1="21.5" x2="35.4" y2="21.5" stroke="#16202a" stroke-width=".4" marker-end="url(#da)"/><line x1="70.4" y1="21.5" x2="78.4" y2="21.5" stroke="#16202a" stroke-width=".4" marker-end="url(#da)"/><line x1="102" y1="27.2" x2="102" y2="29.5" stroke="#16202a" stroke-width=".4" marker-end="url(#da)"/><polyline points="125.4,35.5 129.5,35.5 129.5,21.5 133.4,21.5" fill="none" stroke="#16202a" stroke-width=".4" marker-end="url(#da)"/><line x1="152.5" y1="27.2" x2="152.5" y2="29.5" stroke="#16202a" stroke-width=".4" marker-end="url(#da)"/><line x1="74.5" y1="4" x2="74.5" y2="58" stroke="#0d3b5c" stroke-width=".45" stroke-dasharray="1.2 .9"/><text x="74.5" y="2.6" font-size="2.3" font-weight="700" fill="#0d3b5c" text-anchor="middle">국내 금융사는 SPC에 출자하지 않음</text><rect x="0" y="61" width="73" height="10" rx="2" fill="#16202a"/><text x="3" y="67.2" font-size="2.9" font-weight="700" fill="#fff">솔라나</text><text x="17" y="67.2" font-size="2.4" fill="#c9d3da">청약과 분배가 솔라나 위에서 이뤄집니다</text><line x1="15" y1="27.2" x2="15" y2="60.5" stroke="#16202a" stroke-width=".3" stroke-dasharray=".8 .7"/><line x1="53" y1="44.2" x2="53" y2="60.5" stroke="#16202a" stroke-width=".3" stroke-dasharray=".8 .7"/><text x="174" y="67.2" font-size="2.3" fill="#66747e" text-anchor="end">회사 이름은 예시입니다</text></svg>
   <p style="margin-top:2mm;font-size:12pt">설비는 리스회사가 먼저 매입하고, 펀드가 그 리스채권을 사 줍니다. 리스료는 선사에서 해외 투자자로 돌아옵니다. 실제로 돌아가는 것은 토큰 프로그램이고, SPC와 펀드는 설계입니다.</p>
-  <div class="foot"><span>부산 RWA: 인프라 펀드 토큰화</span><span>3 / 10</span></div>
+  <div class="foot"><span>부산 RWA: 인프라 펀드 토큰화</span><span>3 / 11</span></div>
 </section>
 
 <section class="s">
@@ -80,20 +83,21 @@ code { font:11pt ui-monospace, Menlo, monospace; white-space:nowrap; }
     <tr><td class="k2">역할이 나뉘고 규칙은 거래마다 적용됩니다</td><td>SPC 운용사, 토큰화 파트너, SPC 수탁기관, 보고 기관의 열쇠가 달라야 합니다. 승인된 지갑인지, 상한을 넘는지는 청약, 발행, 이전 때마다 프로그램이 확인합니다.</td></tr>
     <tr><td class="k2">국경을 넘는 결제가 간단합니다</td><td>청약과 분배를 스테이블코인으로 하면 해외 투자자와 역외 SPC 사이의 송금 단계가 줄어듭니다. 국내 구간은 원화와 달러로만 오갑니다.</td></tr>
   </table>
-  <div class="foot"><span>부산 RWA: 인프라 펀드 토큰화</span><span>4 / 10</span></div>
+  <div class="foot"><span>부산 RWA: 인프라 펀드 토큰화</span><span>4 / 11</span></div>
 </section>
 
 <section class="s">
   <div class="k">자산과 확장</div>
   <h2>설비 한 건에서 시작해 부산항 인프라까지 키웁니다</h2>
-  <table>
+  <table class="tight" style="font-size:12.5pt">
     <tr><th>단계</th><th>담는 자산</th><th class="n">펀드 규모</th><th>근거</th></tr>
     <tr><td class="k2">첫 편입</td><td>부산 실증에서 거론된 스크러버 설비 한 건 (가정)</td><td class="n">약 20억&nbsp;원<svg viewBox="0 0 100 4" style="display:block;width:44mm;height:1.8mm;margin:1.5mm 0 0 auto" preserveAspectRatio="none"><rect x="0" y=".6" width="100" height="2.8" rx="1" fill="#e3e8ee"/><rect x="0" y=".6" width="4.1" height="2.8" rx="1" fill="#0d3b5c"/></svg></td><td>구조를 실제로 돌려 보는 단계.<br>약 128억&nbsp;원까지는 초기 비용 지원이 필요합니다</td></tr>
     <tr class="hl"><td class="k2">목표 규모</td><td>여러 선사가 가진 배 여러 척의 환경 설비</td><td class="n">300억&nbsp;원 (가정)<svg viewBox="0 0 100 4" style="display:block;width:44mm;height:1.8mm;margin:1.5mm 0 0 auto" preserveAspectRatio="none"><rect x="0" y=".6" width="100" height="2.8" rx="1" fill="#e3e8ee"/><rect x="0" y=".6" width="62" height="2.8" rx="1" fill="#0d3b5c"/></svg></td><td>2019년 정부 지원 사업은 168척에 대출 3,955억&nbsp;원이었습니다</td></tr>
     <tr><td class="k2">확장</td><td>부산항 인프라, 국내 다른 항만의 설비</td><td class="n">그 이상<svg viewBox="0 0 100 4" style="display:block;width:44mm;height:1.8mm;margin:1.5mm 0 0 auto" preserveAspectRatio="none"><defs><linearGradient id="gg"><stop offset="0" stop-color="#0d3b5c"/><stop offset="1" stop-color="#0d3b5c" stop-opacity="0"/></linearGradient></defs><rect x="0" y=".6" width="100" height="2.8" rx="1" fill="url(#gg)"/></svg></td><td>항만 도로 대출의 재조달, 새 부두 사업의 재무적 투자</td></tr>
   </table>
-  <p style="margin-top:5mm">자산을 더 담으면 SPC 수탁기관이 한도를 올린 만큼만 추가로 발행됩니다. <b>한도 증액과 추가 발행은 시험용 네트워크에서 시험 거래로 돌렸습니다.</b></p>
-  <div class="foot"><span>출처: 이투데이 2019-04-16, 맥쿼리인프라 2025년 4분기 IR 자료</span><span>5 / 10</span></div>
+  <p style="margin-top:3.5mm;margin-bottom:2.5mm">자산을 더 담으면 SPC 수탁기관이 한도를 올린 만큼만 추가로 발행됩니다. <b>한도 증액과 추가 발행은 시험용 네트워크에서 시험 거래로 돌렸습니다.</b></p>
+  <p class="sub" style="font-size:11.5pt;margin-top:-1mm">대상 설비 가운데 스크러버는 황산화물을, 연료 절감 장치와 육상 전원 설비는 배의 연료 소비와 이산화탄소 배출을 줄입니다.</p>
+  <div class="foot"><span>출처: 이투데이 2019-04-16, 맥쿼리인프라 2025년 4분기 IR 자료</span><span>5 / 11</span></div>
 </section>
 
 <section class="s">
@@ -102,7 +106,7 @@ code { font:11pt ui-monospace, Menlo, monospace; white-space:nowrap; }
   <svg viewBox="0 0 226 70" style="display:block;width:90%;margin:0 auto" aria-label="순위별 연 수익률"><line x1="92.0" y1="8" x2="92.0" y2="65" stroke="#16202a" stroke-width="0.45"/><text x="92.0" y="69.2" font-size="3.2" fill="#566373" text-anchor="middle">0%</text><line x1="132.0" y1="8" x2="132.0" y2="65" stroke="#d9dee5" stroke-width="0.3"/><text x="132.0" y="69.2" font-size="3.2" fill="#566373" text-anchor="middle">5%</text><line x1="172.0" y1="8" x2="172.0" y2="65" stroke="#d9dee5" stroke-width="0.3"/><text x="172.0" y="69.2" font-size="3.2" fill="#566373" text-anchor="middle">10%</text><line x1="212.0" y1="8" x2="212.0" y2="65" stroke="#d9dee5" stroke-width="0.3"/><text x="212.0" y="69.2" font-size="3.2" fill="#566373" text-anchor="middle">15%</text><text x="2.5" y="4" font-size="3.4" font-weight="600" fill="#566373">펀드 300억 원(해외 몫 90억 원)일 때 순위별 연 수익률, 원화 기준</text><circle cx="150" cy="2.9" r="1.5" fill="#fff" stroke="#16202a" stroke-width=".55"/><text x="153" y="4" font-size="3.3" fill="#566373">보수적 가정</text><circle cx="177" cy="2.9" r="1.8" fill="#16202a"/><text x="180.5" y="4" font-size="3.3" fill="#566373">중간 가정</text><rect x="200.5" y="1.4" width="3" height="3" fill="#16202a" transform="rotate(45 202 2.9)"/><text x="205.5" y="4" font-size="3.3" fill="#566373">낙관적 가정</text><text x="2.5" y="16.5" font-size="4.3" font-weight="500" fill="#16202a">국내 선순위 목표 수익률</text><line x1="134.0" y1="15" x2="140.0" y2="15" stroke="#16202a" stroke-width="2.4" stroke-linecap="round"/><text x="145" y="16.4" font-size="3.9" font-weight="500" fill="#16202a">5.25~6% (중간 5.5%)</text><text x="2.5" y="28.7" font-size="4.3" font-weight="500" fill="#16202a">후순위 수익률</text><text x="2.5" y="33.6" font-size="3.3" fill="#566373">보수 차감 후·세전, 예상 손실 반영</text><line x1="132.8" y1="29" x2="177.6" y2="29" stroke="#16202a" stroke-width="1.1" stroke-opacity=".35" stroke-linecap="round"/><circle cx="132.8" cy="29" r="1.6" fill="#fff" stroke="#16202a" stroke-width=".6"/><circle cx="162.4" cy="29" r="2" fill="#16202a"/><rect x="176.0" y="27.4" width="3.2" height="3.2" fill="#16202a" transform="rotate(45 177.6 29)"/><text x="132.8" y="25.6" font-size="3.9" font-weight="500" fill="#16202a" text-anchor="middle">5.1%</text><text x="162.4" y="25.6" font-size="3.9" font-weight="700" fill="#16202a" text-anchor="middle">8.8%</text><text x="177.6" y="25.6" font-size="3.9" font-weight="500" fill="#16202a" text-anchor="middle">10.7%</text><text x="2.5" y="42.7" font-size="4.3" font-weight="500" fill="#16202a">해외 투자자 수령, 같은 순위로 둘 때</text><text x="2.5" y="47.6" font-size="3.3" fill="#566373">세금과 역외 비용을 뺀 뒤</text><line x1="96.8" y1="43" x2="120.0" y2="43" stroke="#16202a" stroke-width="1.1" stroke-opacity=".35" stroke-linecap="round"/><circle cx="96.8" cy="43" r="1.6" fill="#fff" stroke="#16202a" stroke-width=".6"/><circle cx="110.4" cy="43" r="2" fill="#16202a"/><rect x="118.4" y="41.4" width="3.2" height="3.2" fill="#16202a" transform="rotate(45 120.0 43)"/><text x="96.8" y="39.6" font-size="3.9" font-weight="500" fill="#16202a" text-anchor="middle">0.6%</text><text x="110.4" y="39.6" font-size="3.9" font-weight="700" fill="#16202a" text-anchor="middle">2.3%</text><text x="121.4" y="39.6" font-size="3.9" font-weight="500" fill="#16202a" text-anchor="middle">3.5%</text><rect x="0" y="49.5" width="226" height="15" rx="1.5" fill="#e8f1f6"/><text x="2.5" y="56.7" font-size="4.3" font-weight="700" fill="#16202a">해외 투자자 수령, 후순위로 둘 때 (이 설계)</text><text x="2.5" y="61.6" font-size="3.3" fill="#566373">세금과 역외 비용을 뺀 뒤</text><line x1="87.2" y1="57" x2="143.2" y2="57" stroke="#0d3b5c" stroke-width="1.1" stroke-opacity=".35" stroke-linecap="round"/><circle cx="87.2" cy="57" r="1.6" fill="#fff" stroke="#0d3b5c" stroke-width=".6"/><circle cx="122.4" cy="57" r="2" fill="#0d3b5c"/><rect x="141.6" y="55.4" width="3.2" height="3.2" fill="#0d3b5c" transform="rotate(45 143.2 57)"/><text x="90.2" y="53.6" font-size="3.9" font-weight="500" fill="#16202a" text-anchor="end">−0.6%</text><text x="122.4" y="53.6" font-size="3.9" font-weight="700" fill="#16202a" text-anchor="middle">3.8%</text><text x="143.2" y="53.6" font-size="3.9" font-weight="500" fill="#16202a" text-anchor="middle">6.4%</text></svg>
   <p style="margin-top:3mm;font-size:13pt">순위를 나누지 않으면 중간 가정의 수령은 2.3%이고, 후순위로 두면 3.8%입니다. 조건을 차례로 더하면 유지비를 다른 하위펀드와 나눌 때 5.1%, 조약 세율 15%까지 적용될 때 5.8%, 펀드가 1,000억&nbsp;원까지 커질 때 6.8%입니다.</p>
   <p class="sub" style="font-size:10pt">중간 가정: 리스채권 수익률 8%, 선순위 5.5%, 펀드 보수 1%, 역외 유지비 연 1억 5천만 원, 예상 손실 연 0.5%, 원천징수 22%. 원화 기준입니다.</p>
-  <div class="foot"><span>계산: docs/03-경제성.md · 법인세법 제98조 · 뉴스토마토 2026-10-28·2026-08(회사채 금리)</span><span>6 / 10</span></div>
+  <div class="foot"><span>계산: docs/03-경제성.md · 법인세법 제98조 · 뉴스토마토 2026-10-28·2026-08(회사채 금리)</span><span>6 / 11</span></div>
 </section>
 
 <section class="s">
@@ -116,10 +120,26 @@ code { font:11pt ui-monospace, Menlo, monospace; white-space:nowrap; }
   <table style="font-size:12pt">
     <tr><td class="k2">부산</td><td>해외 자금이 부산의 선박과 항만 설비로 들어옵니다</td></tr>
     <tr><td class="k2">국내 판매 (예: DB증권)</td><td>설비에 투자금을 댈 곳이 생기고, 국내 전문투자자에게 펀드의 선순위 지분을 팝니다. 후순위에 청약할지는 역외 SPC 운용사가 스스로 판단합니다</td></tr>
-    <tr><td class="k2">설비 실적 보고 (예: 마리나체인)</td><td>운항 보고가 분배의 근거 자료로 쓰입니다. 시범에서는 한국 선사 선박 120척의 공개 자료를 썼습니다(펀드 자산 아님)</td></tr>
+    <tr><td class="k2">설비 실적 보고 (예: 마리나체인)</td><td>운항 보고가 실적 연동 분배의 근거 자료로 쓰입니다. 시범에서는 한국 선사 선박 120척의 공개 자료를 썼습니다(펀드 자산 아님)</td></tr>
     <tr><td class="k2">솔라나</td><td>한국 실물자산을 기초로 한 역외 토큰이 솔라나에서 발행되고 분배됩니다</td></tr>
   </table>
-  <div class="foot"><span>회사는 예시입니다</span><span>7 / 10</span></div>
+  <div class="foot"><span>회사는 예시입니다</span><span>7 / 11</span></div>
+</section>
+
+<section class="s">
+  <div class="k">사업 모델 · 펀드 300억&nbsp;원, 중간 가정, 회사는 예시</div>
+  <h2>선사가 내는 리스료는 국내 보수, 선순위, 후순위 순서로 나뉩니다</h2>
+  <table class="tight" style="font-size:11pt;line-height:1.38">
+    <tr><th>순서</th><th>받는 곳</th><th>무엇을 받나</th><th class="n">중간 가정, 첫해</th></tr>
+    <tr><td class="k2">1. 리스료</td><td>펀드 (리스채권을 산 쪽)</td><td>선사가 내는 설비 리스료</td><td class="n">리스채권 수익률 연 8%</td></tr>
+    <tr><td class="k2">2. 국내 펀드 보수<br><span class="sub" style="font-weight:400">연 1%, 3억&nbsp;원</span></td><td>국내 운용 (예: DB자산운용)<br>국내 판매 (예: DB증권)<br>수탁·사무관리, 그 밖의 비용</td><td>운용보수 0.5%<br>판매보수 0.3%<br>0.2%</td><td class="n">1억 5,000만&nbsp;원<br>9,000만&nbsp;원<br>6,000만&nbsp;원</td></tr>
+    <tr><td class="k2">3. 선순위 70%</td><td>국내 전문투자자</td><td>선순위 목표 수익</td><td class="n">연 5.5%</td></tr>
+    <tr><td class="k2">4. 후순위 30%</td><td>역외 SPC (90억&nbsp;원)</td><td>남는 수익(손실을 먼저 짐)</td><td class="n">연 8.8% (예상 손실 반영)</td></tr>
+    <tr><td class="k2">5. 세금과 역외 비용</td><td>정부(원천징수), 역외 SPC 운용·수탁</td><td>세금과 SPC 유지비</td><td class="n">22%, 연 1억 5천만&nbsp;원</td></tr>
+    <tr class="hl"><td class="k2">6. 해외 투자자</td><td>토큰 보유자</td><td>토큰 수대로 나눠 받는 분배금</td><td class="n">연 3.8%</td></tr>
+  </table>
+  <p style="margin-top:3mm;font-size:12.5pt">후순위가 손실을 먼저 지면 선순위를 목표 수익률로 팔 수 있습니다. 역외 SPC가 후순위 30%에 청약하면 국내 판매사는 나머지 70%를 국내 전문투자자에게 팔고, 운용사는 해외 몫까지 합친 순자산을 기준으로 보수를 받습니다.</p>
+  <div class="foot"><span>계산: docs/03-경제성.md 4·5절 · 회사는 예시입니다</span><span>8 / 11</span></div>
 </section>
 
 <section class="s">
@@ -137,7 +157,7 @@ code { font:11pt ui-monospace, Menlo, monospace; white-space:nowrap; }
     <tr><td>SPC 수탁기관의 서명 없이 토큰을 받으려 한다</td><td class="no">거절</td><td>보유자 100명이 찬 뒤 101번째가 들어오려 한다</td><td class="no">거절</td></tr>
   </table>
   <p class="sub" style="margin-top:5mm">거래 394건 가운데 301건은 보유자 상한을 시험한 장면의 거래입니다(시험 지갑 98개 사용). 거래마다 탐색기 링크가 있어 열어 볼 수 있습니다. 보안 검토는 코드를 쓴 쪽과 분리해 돌린 것이고 외부 감사가 아닙니다.</p>
-  <div class="foot"><span>프로그램 주소 (솔라나 시험용 네트워크): G3QJ3KmrbY97mgg8t7SGwSYYz9MAQ9L7ARwMxBuh5tzk</span><span>8 / 10</span></div>
+  <div class="foot"><span>프로그램 주소 (솔라나 시험용 네트워크): G3QJ3KmrbY97mgg8t7SGwSYYz9MAQ9L7ARwMxBuh5tzk</span><span>9 / 11</span></div>
 </section>
 
 <section class="s">
@@ -150,7 +170,7 @@ code { font:11pt ui-monospace, Menlo, monospace; white-space:nowrap; }
   </div>
   <p style="margin-top:4mm">3단계와 같은 토큰 구조는 이미 쓰입니다. 선라이즈(Sunrise)를 통해 나온 백팩 증권의 토큰화 주식이 그&nbsp;예이고, 카미노는 주택담보대출·무역금융·토큰화 주식을 담보로 받습니다.</p>
   <p class="sub">3단계는 옮긴 뒤까지 한국 거주자를 막는 방식이 법령해석으로 확인될 때 엽니다.</p>
-  <div class="foot"><span>출처: 백팩 증권 지원 문서, 카미노 문서, Solana Compass 2026-07-31·2026-10-28</span><span>9 / 10</span></div>
+  <div class="foot"><span>출처: 백팩 증권 지원 문서, 카미노 문서, Solana Compass 2026-07-31·2026-10-28</span><span>10 / 11</span></div>
 </section>
 
 <section class="s">
@@ -162,7 +182,7 @@ code { font:11pt ui-monospace, Menlo, monospace; white-space:nowrap; }
   </div>
   <p style="margin-top:7mm"><b>직접 확인하는 방법</b></p>
   <p style="font-size:13pt">저장소의 <code>app/index.html</code>을 브라우저로 열면 거래 기록이 나오고, 버튼을 눌러 선박 자료를 체인의 값과 대조하고 거절되는 거래를 직접 시험할 수 있습니다. 지갑은 필요 없습니다. <code>node scripts/state.mjs</code>로 체인 상태를 읽고, <code>node scripts/verify-report.mjs</code>로 선박 보고 자료를 체인의 값과 대조합니다.</p>
-  <div class="foot"><span>부산 RWA: 인프라 펀드 토큰화</span><span>10 / 10</span></div>
+  <div class="foot"><span>부산 RWA: 인프라 펀드 토큰화</span><span>11 / 11</span></div>
 </section>
 </body>
 </html>
