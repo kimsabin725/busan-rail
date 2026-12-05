@@ -103,7 +103,7 @@ footer code { font-size:12px; word-break:break-all; }
 <main>
   <div class="tag">솔라나 devnet에서 시험 거래로 돌린 시범 · 시험용 USDC</div>
   <h1>부산 RWA: 인프라 펀드 토큰화</h1>
-  <p class="lede">부산의 실물자산(RWA)을 담은 펀드에 해외 투자자가 토큰으로 투자하게 하는 서비스입니다. 토큰은 역외 SPC가 발행하고, SPC 수탁기관이 서명한 한도까지만 나옵니다. 실적 연동 자산의 분배는 보고 자료의 해시가 체인에 올라가야 실행되고, 누구나 자료 파일을 체인의 값과 대조할 수 있습니다. 그 밖에 이 프로그램은 자격을 확인받은 지갑만 청약하게 하고, 목표에 못 미치면 전액 돌려주고, 승인된 지갑끼리만 옮기게 합니다. 아래 숫자는 지금 체인에서 읽은 값입니다.</p>
+  <p class="lede">부산의 실물자산(RWA)을 담은 펀드에 해외 투자자가 토큰으로 투자하게 하는 서비스입니다. 토큰은 역외 SPC가 발행하고, SPC 수탁기관이 서명한 한도까지만 나옵니다. 실적 연동 자산의 분배는 보고 자료의 해시가 체인에 올라가야 실행되고, 누구나 자료 파일을 체인의 값과 대조할 수 있습니다. 그 밖에 이 프로그램은 자격을 확인받은 지갑만 청약하게 하고, 목표에 못 미치면 전액 돌려주고, 승인된 지갑으로만 옮기게 합니다. 아래 숫자는 지금 체인에서 읽은 값입니다.</p>
 
   <section class="nums" aria-label="현재 상태">
     <div class="num"><b id="n-issued">–</b><span>발행량 / SPC 수탁 서명 한도 (단위)</span></div>
@@ -181,7 +181,7 @@ document.getElementById("pid").textContent = DATA.program;
 document.querySelectorAll("a[data-f]").forEach((a) => { const s = FLOW[a.dataset.f]; if (s) { a.href = tx(s); a.target = "_blank"; a.rel = "noopener"; } else a.remove(); });
 
 const reasons = { BlockedJurisdiction: "승인할 수 없는 거주지", NotVerifier: "자격 확인 기관이 아님", AccountNotInitialized: "승인 기록이 없는 지갑", ExceedsProceeds: "꺼낼 수 있는 돈이 없음", HolderLimitExceeded: "1인 보유 상한 초과", Oversubscribed: "목표 초과", CapExceeded: "SPC 수탁 서명 한도 초과", NotCustodian: "SPC 수탁기관이 아님", frozen: "동결된 계좌", ReportRequired: "실적 보고 없음", "already in use": "이미 분배한 기간", NotEligible: "자격이 취소된 지갑", ConstraintTokenOwner: "청약자의 계좌가 아님", RefundNotAllowed: "본인만 환불 가능", TooManyHolders: "보유자 수 상한 도달", CapBelowIssued: "이미 발행된 양보다 낮은 한도", insufficient: "대금 부족", NotReporter: "보고 기관이 아님", UnitsPledged: "담보로 잡힌 단위", PledgeNotDue: "기한 전", NotLender: "대주가 아님" };
-const titles = { "1 자격": "자격을 확인받은 지갑만 들어옵니다", "2 무산 회차": "목표에 못 미치면 전액 돌아갑니다", "3 성사 회차": "SPC 수탁기관이 서명한 한도 안에서만 발행됩니다", "4 이전": "승인된 지갑 사이에서만 옮겨집니다", "5 분배": "보유량대로 분배됩니다", "6 자격 취소": "자격이 취소된 지갑으로는 옮길 수 없고, 그 지갑이 넘기고 나갈 수는 있습니다", "7 자산 추가 편입": "자산을 더 담으면 SPC 수탁기관이 한도를 올린 만큼만 더 발행됩니다", "8 보유자 상한": "보유자가 100명이 되면 101번째는 들어오지 못합니다", "9 동시 교환": "토큰과 대금이 한 거래로 맞바뀌고, 한쪽이 안 되면 둘 다 무효입니다", "10 선박 실적 보고": "실적에 연동하는 몫은 선박 보고 자료가 체인에 고정된 뒤에만 분배됩니다", "11 담보": "토큰을 팔지 않고 맡긴 채 달러를 빌립니다" };
+const titles = { "1 자격": "자격을 확인받은 지갑만 들어옵니다", "2 무산 회차": "목표에 못 미치면 전액 돌아갑니다", "3 성사 회차": "SPC 수탁기관이 서명한 한도 안에서만 발행됩니다", "4 이전": "승인된 지갑으로만 옮겨집니다", "5 분배": "보유량대로 분배됩니다", "6 자격 취소": "자격이 취소된 지갑으로는 옮길 수 없고, 그 지갑이 넘기고 나갈 수는 있습니다", "7 자산 추가 편입": "자산을 더 담으면 SPC 수탁기관이 한도를 올린 만큼만 더 발행됩니다", "8 보유자 상한": "보유자가 100명이 되면 101번째는 들어오지 못합니다", "9 동시 교환": "토큰과 대금이 한 거래로 맞바뀌고, 한쪽이 안 되면 둘 다 무효입니다", "10 선박 실적 보고": "실적에 연동하는 몫은 선박 보고 자료가 체인에 고정된 뒤에만 분배됩니다", "11 담보": "토큰을 팔지 않고 맡긴 채 달러를 빌립니다" };
 const root = document.getElementById("scenes");
 for (const key of Object.keys(titles)) {
   const rows = DATA.log.filter((l) => l.scene === key);

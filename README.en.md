@@ -10,7 +10,7 @@ The structure borrows the premises of Korea's Financial Services Commission inte
 
 - Anchor program `programs/rail`: 19 instructions, 34 LiteSVM tests.
 - Eight separate review passes (run apart from the code author; not an external audit). The fourth to seventh covered only the pledge instructions added later; one high, five medium and two low issues were fixed. The seventh pass confirmed the sixth-pass fix; the fixes for its own medium and low findings were re-reviewed in the eighth pass, which found nothing above low. The first found one high and four medium issues, the second one medium issue; all were fixed. The third found nothing above low; the two low findings are listed as known limits in `docs/DESIGN.md`.
-- Deployed on devnet: `G3QJ3KmrbY97mgg8t7SGwSYYz9MAQ9L7ARwMxBuh5tzk`. Eleven scenes were run as 394 test transactions, 31 of which are rejections recorded on chain. Scene 8 fills the 100-holder limit with 98 test wallets and accounts for 301 of them. Links are in `notes/devnet-run-*.md`.
+- Deployed on devnet: `G3QJ3KmrbY97mgg8t7SGwSYYz9MAQ9L7ARwMxBuh5tzk`. Eleven scenes were run as 394 test transactions, 31 of which are rejections recorded on chain. Scene 8 uses 98 test wallets (97 fill the 100-holder limit; the 98th is rejected, then enters a freed slot) and accounts for 301 of them. Links are in `notes/devnet-run-*.md`.
 - One static page, `app/index.html`, shows the run and reads the live state from devnet.
 
 ## What the program enforces
@@ -19,7 +19,7 @@ The structure borrows the premises of Korea's Financial Services Commission inte
 2. Subscription money stays in a program vault. If a round misses its target, anyone can trigger the refund and the money can only go back to the subscriber.
 3. Units are issued only within a ceiling signed by the SPC custodian key, which must differ from the issuer key (the SPC manager).
 4. The issuer can withdraw only the money behind units that were actually issued.
-5. Units move only between admitted wallets, with both sides signing (enforcing a pledge after its due date is the one exception). Token accounts are frozen outside the program (Token-2022, default account state).
+5. Units can be transferred only to admitted wallets, with both sides signing (enforcing a pledge after its due date is the one exception). Token accounts are frozen outside the program (Token-2022, default account state).
 6. Distributions are paid pro rata in the settlement currency set by the SPC (USDC in the demo). A performance-linked asset cannot pay without a report hash for the period.
 
 ## Check it without keys
