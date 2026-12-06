@@ -6,7 +6,7 @@ A service that lets offshore investors invest, through tokens, in a fund holding
 
 A demonstration of an offshore token window for a Korean private fund. The fund is designed to start with a lease receivable on ship environmental-compliance equipment in Busan and grow toward fleet-level equipment receivables and Busan port infrastructure. An offshore SPC (a Singapore VCC sub-fund by default) buys units of that onshore fund and issues its own shares as tokens on Solana, to offshore professional investors only.
 
-The structure borrows the premises of Korea's Financial Services Commission interpretation No. 260142 (20 Aug 2026), which addressed a domestic money market fund bought by an offshore fund; applying it to a real-asset fund would need its own interpretation. Investors buy tokens of an offshore SPC run by a separate manager; the SPC buys the Korean fund through a Korean securities firm, which converts USD to KRW. It is a demonstration: there is no real fund and there are no real investors.
+The structure borrows the premises of Korea's Financial Services Commission interpretation No. 260142 (20 Aug 2026), which addressed a domestic money market fund bought by an offshore fund; applying it to a real-asset fund would need its own interpretation. Investors buy tokens of an offshore SPC run by a separate manager; the SPC buys the Korean fund through a Korean securities firm, which converts USD to KRW. Offshore money takes the junior 30% of the fund and absorbs losses first, which is what lets the senior tranche be sold to Korean professional investors. In the base case the offshore investor nets about 3.8% a year, which is low on yield alone, and offshore demand has not been tested (see section 4 of `docs/03-경제성.md`). It is a demonstration: there is no real fund and there are no real investors.
 
 ## What runs today
 
@@ -37,6 +37,7 @@ The structure borrows the premises of Korea's Financial Services Commission inte
 
 - All four role keys (issuer = SPC manager, verifier = tokenization partner, custodian = SPC custodian, reporter) and the program upgrade authority are held by the demo operator.
 - The "USDC" is a devnet test token made for this demonstration.
+- The 120 ships in the voyage data and the solar plant used for the report hash are not fund assets; the distribution amounts are demo figures (ship hours times a demo rate of 0.02 USDC per hour).
 - Figures such as lease terms, unit price and ownership shares are assumptions and are marked as such.
 - The Korean asset manager, the SPC manager, the tokenization partner, the real-asset and SPC custodians and the reporter are roles. No company has agreed to take any of them.
 - No legal advice was obtained. Open questions are listed in `docs/DESIGN.md`, section 8.
