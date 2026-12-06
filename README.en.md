@@ -10,10 +10,12 @@ The structure borrows the premises of Korea's Financial Services Commission inte
 
 ## What runs today
 
+- The devnet program (`G3QJ3KmrbY97mgg8t7SGwSYYz9MAQ9L7ARwMxBuh5tzk`) is byte-identical to `target/deploy/rail.so` built with `anchor build` (solana-cli 4.1.2): `solana-verify get-program-hash` and `get-executable-hash` both return `6a5f7268…411e5e` (5 Dec 2026). It is not registered as an OtterSec verified build.
+- 394 test transactions (8 setup, then eleven scenes); all 31 that should be rejected were rejected on chain. Scene 8 (the 100-holder limit, 98 test wallets) accounts for 301 of them. Links are in `notes/devnet-run-*.md`. The runs used earlier binaries as the program was revised; the pledge path touched by the last fix was checked by tests.
+- The report hash and the 4,782.79 USDC payout built from public voyage data for 120 Korean-operated ships match the on-chain values; `node scripts/verify-report.mjs` reproduces the check.
 - Anchor program `programs/rail`: 19 instructions, 34 LiteSVM tests.
-- Eight separate review passes (run apart from the code author; not an external audit). The fourth to seventh covered only the pledge instructions added later; one high, five medium and two low issues were fixed. The seventh pass confirmed the sixth-pass fix; the fixes for its own medium and low findings were re-reviewed in the eighth pass, which found nothing above low. The first found one high and four medium issues, the second one medium issue; all were fixed. The third found nothing above low; the two low findings are listed as known limits in `docs/DESIGN.md`.
-- Deployed on devnet: `G3QJ3KmrbY97mgg8t7SGwSYYz9MAQ9L7ARwMxBuh5tzk`. 394 test transactions in all (8 setup transactions, then eleven scenes), 31 of which are rejections recorded on chain. Scene 8 uses 98 test wallets (97 fill the 100-holder limit; the 98th is rejected, then enters a freed slot) and accounts for 301 of them. Links are in `notes/devnet-run-*.md`. The deployed program is byte-identical to `target/deploy/rail.so` built with `anchor build` on the author's machine (solana-cli 4.1.2): `solana-verify get-program-hash` and `get-executable-hash` both return `6a5f7268…411e5e` (5 Dec 2026). It is not registered as an OtterSec verified build.
-- One static page, `app/index.html`, shows the run and reads the live state from devnet.
+- Eight separate security review passes (run apart from the code author; not an external audit). Passes four to seven covered only the pledge instructions added later, and the eighth re-checked the seventh-pass fixes. Every high and medium finding was fixed; the per-pass record and the remaining low findings are in `docs/DESIGN.md`, section 4.
+- One static page, `app/index.html`, shows the run, reads the live state from devnet, checks the ship report against the chain in the browser, and simulates six transactions without a wallet.
 
 ## What the program enforces
 
