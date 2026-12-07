@@ -22,7 +22,7 @@
 
 | 확인 대상 | 방법 | 결과 |
 |---|---|---|
-| 배포본 | `solana-verify get-program-hash`, `get-executable-hash` | devnet의 프로그램이 작성자 환경의 `anchor build` 결과(`target/deploy/rail.so`)와 바이트 단위로 같다. 둘 다 `6a5f7268…411e5e` (2026-12-05) |
+| 배포본 | `solana-verify build --library-name rail --arch v3` 뒤 `get-program-hash`, `get-executable-hash` | devnet의 프로그램이 이 저장소의 도커 검증 빌드와 바이트 단위로 같다. 둘 다 `d442b2a0…ba0d74dd` (2026-12-07) |
 | 시험 거래 | devnet 열한 장면, `notes/devnet-run-*.md` | 394건. 거절되어야 할 31건이 거절됐다. 거래는 앞선 바이너리로 돌렸다(5절) |
 | 실적 보고 | `scripts/verify-report.mjs` | 선박 120척의 공개 운항 자료(EMSA THETIS-MRV) 해시와 분배액 4,782.7938 USDC를 체인 기록과 대조한다(장면 10) |
 | 프로그램 | `anchor build && cargo test` | LiteSVM 테스트 34개. 네트워크와 키가 필요 없다 |

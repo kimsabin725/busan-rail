@@ -10,7 +10,7 @@ The structure borrows the premises of Korea's Financial Services Commission inte
 
 ## What runs today
 
-- The devnet program (`G3QJ3KmrbY97mgg8t7SGwSYYz9MAQ9L7ARwMxBuh5tzk`) is byte-identical to `target/deploy/rail.so` built with `anchor build` (solana-cli 4.1.2): `solana-verify get-program-hash` and `get-executable-hash` both return `6a5f7268…411e5e` (5 Dec 2026). It is not registered as an OtterSec verified build.
+- The devnet program (`G3QJ3KmrbY97mgg8t7SGwSYYz9MAQ9L7ARwMxBuh5tzk`) is byte-identical to the Docker verifiable build of this repository (`solana-verify build --library-name rail --arch v3`, solana-verifiable-build 4.1.2 image): `solana-verify get-program-hash` and `get-executable-hash` both return `d442b2a0…ba0d74dd` (7 Dec 2026).
 - 394 test transactions (8 setup, then eleven scenes); all 31 that should be rejected were rejected on chain. Scene 8 (the 100-holder limit, 98 test wallets) accounts for 301 of them. Links are in `notes/devnet-run-*.md`. The runs used earlier binaries as the program was revised; the pledge path touched by the last fix was checked by tests.
 - The report hash and the 4,782.79 USDC payout built from public voyage data for 120 Korean-operated ships match the on-chain values; `node scripts/verify-report.mjs` reproduces the check.
 - Anchor program `programs/rail`: 19 instructions, 34 LiteSVM tests.

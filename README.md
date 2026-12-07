@@ -10,7 +10,7 @@
 
 ## 지금 돌아가는 것
 
-- devnet 배포본(`G3QJ3KmrbY97mgg8t7SGwSYYz9MAQ9L7ARwMxBuh5tzk`)이 `anchor build`로 만든 `target/deploy/rail.so`와 바이트 단위로 같다. `solana-verify get-program-hash`와 `get-executable-hash`가 둘 다 `6a5f7268…411e5e`를 출력한다(2026-12-05, solana-cli 4.1.2). OtterSec 검증 빌드로 등록하지는 않았다.
+- devnet 배포본(`G3QJ3KmrbY97mgg8t7SGwSYYz9MAQ9L7ARwMxBuh5tzk`)은 이 저장소를 도커 검증 빌드(`solana-verify build --library-name rail --arch v3`, 이미지 solana-verifiable-build 4.1.2)로 만든 바이너리와 바이트 단위로 같다. `solana-verify get-program-hash`와 `get-executable-hash`가 둘 다 `d442b2a0…ba0d74dd`를 출력한다(2026-12-07).
 - 준비 거래 8건과 열한 장면을 합쳐 시험 거래 394건을 돌렸다. 거절되어야 할 31건은 모두 거절됐다. 301건은 보유자 상한을 시험한 장면 8의 거래다(시험 지갑 98개). 거래마다 탐색기 링크가 있다(`notes/devnet-run-*.md`). 거래는 프로그램을 고쳐 가며 올린 앞선 바이너리에서 돌렸고, 마지막 수정이 닿은 담보 경로는 테스트로 확인했다.
 - 한국 선사 선박 120척의 공개 운항 자료로 만든 보고 해시와 분배액 4,782.79 USDC가 체인의 값과 같다. 누구나 `node scripts/verify-report.mjs`로 대조할 수 있다.
 - 솔라나 Anchor 프로그램 `programs/rail`: 명령 19개. LiteSVM 테스트 34개 통과.
