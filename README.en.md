@@ -2,6 +2,10 @@
 
 **RWA: ship environmental equipment lease receivables first, Busan port infrastructure next**
 
+- Live demo (no install): https://busan-rwa-oido.vercel.app
+- Pitch video: https://youtu.be/zNcaPaBtDQ8
+- Demo video: https://youtu.be/9newypy7MEQ
+
 A service that lets offshore investors invest, through tokens, in a fund holding Busan real-world assets (RWA). Tokens are issued only up to the cap signed by the offshore SPC custodian, and a performance-linked distribution can run only after the report hash for the period is on chain; anyone can check the data file against that hash. The repository name busan-rail is a working title.
 
 A demonstration of an offshore token window for a Korean private fund. The fund is designed to start with a lease receivable on ship environmental-compliance equipment in Busan and grow toward fleet-level equipment receivables and Busan port infrastructure. An offshore SPC (a Singapore VCC sub-fund by default) buys units of that onshore fund and issues its own shares as tokens on Solana, to offshore professional investors only.
