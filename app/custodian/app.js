@@ -32,7 +32,7 @@
     const bar = document.getElementById("cap-bar");
     bar.firstElementChild.style.width = (c.capUnits === 0n ? 0 : Number(c.issuedUnits * 1000n / c.capUnits) / 10) + "%";
     U.fill("cap-pct", "한도 사용 " + U.pct(c.issuedUnits, c.capUnits, 1));
-    U.fill("cap-supply", "지분 민트 공급량 " + U.int(S.supply) + " ", h("span", { class: "tag " + (S.supply === c.issuedUnits ? "ok" : "no") }, S.supply === c.issuedUnits ? "발행량과 일치" : "발행량과 불일치"), U.acct(c.shareMint));
+    U.fill("cap-supply", "체인의 토큰 총량 " + U.int(S.supply) + " ", h("span", { class: "tag " + (S.supply === c.issuedUnits ? "ok" : "no") }, S.supply === c.issuedUnits ? "발행량과 일치" : "발행량과 불일치"), U.acct(c.shareMint));
 
     // 금고 대조
     const due = inv.reduce((t, i) => t + U.claimable(i, c), 0n), gap = S.distVault - due;
@@ -51,7 +51,8 @@
     U.fill("h-verdict", c.holderCount >= c.maxHolders ? h("span", { class: "tag warn" }, "상한 도달") : h("span", { class: "tag ok" }, "여유 " + (c.maxHolders - c.holderCount) + "명"));
     U.fill("h-count", holders + "명 ", h("span", { class: "tag " + (holders === c.holderCount ? "ok" : "no") }, holders === c.holderCount ? "일치" : "불일치"));
     U.fill("h-elig", ok + " / " + (inv.length - ok));
-    U.fill("h-jur", Object.keys(jur).sort().map((k) => k + ": " + jur[k]).join(" · "));
+    const JUR = { 702: "싱가포르", 344: "홍콩" }; // ISO 3166-1 숫자 코드의 이름. 체인에는 숫자만 있다
+    U.fill("h-jur", Object.keys(jur).sort().map((k) => (JUR[k] ? JUR[k] + "(" + k + ")" : k) + " " + jur[k]).join(" · "));
     U.fill("h-price", U.usdc(c.unitPrice, 2) + " USDC");
 
     // 명부
@@ -73,7 +74,7 @@
     try {
       const r = await U.readAccounts([R.configAddr, R.usdcVault, R.distVault, R.config.shareMint]);
       const [cfg, uv, dv, mint] = r.data;
-      if (!cfg || !uv || !dv || !mint) throw new Error("계정을 찾지 못했습니다");
+      if (!cfg || !uv || !dv || !mint) throw new Error("계정 없음");
       S = { ...S, live: true, cfg: U.parseConfig(cfg), usdcVault: U.tokenAmount(uv), distVault: U.tokenAmount(dv), supply: U.mintSupply(mint) };
       U.setConn("live", r.slot); render();
     } catch (e) { U.setConn("saved"); render(); return; }
@@ -87,14 +88,16 @@
   async function attest(cap) {
     const my = ++seq, out = document.getElementById("sim-out"), btns = [document.getElementById("b600"), document.getElementById("b400")];
     const show = (cls, ...kids) => { if (my !== seq) return; out.className = "out " + cls; out.replaceChildren(...kids.flat(Infinity).filter((k) => k != null)); };
-    btns.forEach((b) => { b.disabled = true; }); show("", "한도 " + cap + "단위 서명을 모의 실행하는 중입니다.");
+    btns.forEach((b) => { b.disabled = true; }); show("", "한도 " + cap + "단위 서명 · 모의 실행 중");
     try {
       const r = await U.simulate("attest_holdings", U.le(cap, 8), { custodian: S.cfg.custodian, config: R.configAddr }, S.cfg.custodian);
       if (r.ok) {
         const ev = r.events.HoldingsAttested;
-        show("ok", h("b", null, "통과"), " · 한도 " + cap + "단위 서명", ev ? [" → 프로그램이 돌려준 값: 서명 한도 ", h("b", null, U.int(U.u64(ev, 40))), ", 발행량 ", h("b", null, U.int(U.u64(ev, 48)))] : null, h("span", { class: "dim" }, " · 모의 실행이라 체인 상태는 바뀌지 않았습니다."));
-      } else show("no", h("b", null, "거절"), " · 한도 " + cap + "단위 서명 · " + U.reason(r.code), h("span", { class: "dim" }, " · 프로그램이 돌려준 사유 그대로입니다. 체인 상태는 바뀌지 않았습니다."));
-    } catch (e) { show("no", h("b", null, "실행 못 함"), " · devnet이 응답하지 않았습니다. 잠시 뒤 다시 눌러 주세요. ", h("span", { class: "mono" }, String(e.message || e))); }
+        show("ok", h("span", null, h("b", null, "통과"), " · 한도를 " + cap + "단위로 바꾸는 서명", ev ? [" → 서명 한도 ", h("b", null, U.int(U.u64(ev, 40))), " · 발행량 ", h("b", null, U.int(U.u64(ev, 48)))] : null),
+          h("br"), h("span", { class: "dim" }, "프로그램 응답 · 모의 실행(전송 없음)"));
+      } else show("no", h("span", null, h("b", null, "거절"), " · ", r.code === "CapBelowIssued" ? ["발행량 ", h("b", null, U.int(S.cfg.issuedUnits) + "단위"), "보다 낮은 한도 " + cap + "단위 · 서명 불가"] : (U.reasons && U.reasons[r.code]) || r.code || "거래 실패"),
+          h("br"), h("span", { class: "dim" }, "프로그램 응답 " + (r.code || "") + " · 모의 실행(전송 없음)"));
+    } catch (e) { show("no", h("b", null, "실행 못 함"), " · devnet 응답 없음 · 잠시 뒤 다시 시도 ", h("span", { class: "mono" }, String(e.message || e))); }
     if (my === seq) btns.forEach((b) => { b.disabled = false; });
   }
   document.getElementById("b600").addEventListener("click", () => attest(600));

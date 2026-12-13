@@ -172,5 +172,5 @@
     return H.map((v) => (v >>> 0).toString(16).padStart(8, "0")).join("");
   }
 
-  window.UI = { R, TOK, rpc, sleep, bytes, hex, u32, u64, u128, key, le, parseConfig, parseInvestor, configOf, investorOf, claimable, int, usdc, usdcShort, pct, kst, kstDate, short, period, ex, h, link, addr, txl, acct, fill, money, setConn, readAccounts, tokenAmount, mintSupply, reason, simulate, sha256 };
+  window.UI = { R, TOK, rpc, sleep, bytes, hex, u32, u64, u128, key, le, parseConfig, parseInvestor, configOf, investorOf, claimable, int, usdc, usdcShort, pct, kst, kstDate, short, period, ex, h, link, addr, txl, acct, fill, money, setConn, readAccounts, tokenAmount, mintSupply, reasons, reason, simulate, sha256 };
 })();

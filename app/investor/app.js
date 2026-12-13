@@ -110,7 +110,7 @@
     try {
       const r = await U.readAccounts([R.configAddr, W.investor, W.usdcAta, W.pledge, R.check.report, R.check.record]);
       const [cfg, inv, usdc, pledge, rep, rec] = r.data;
-      if (!cfg || !inv) throw new Error("계정을 찾지 못했습니다");
+      if (!cfg || !inv) throw new Error("계정 없음");
       S = { live: true, cfg: U.parseConfig(cfg), inv: U.parseInvestor(inv), usdc: usdc ? U.tokenAmount(usdc) : null, pledgeOpen: !!pledge, reportHash: rep ? U.hex(rep.subarray(16, 48)) : null, recordAmount: rec ? U.u64(rec, 16) : null };
       U.setConn("live", r.slot);
     } catch (e) { U.setConn("saved"); }
@@ -122,14 +122,16 @@
   async function claim() {
     const my = ++seq, out = document.getElementById("claim-out"), btn = document.getElementById("claim");
     const show = (cls, ...kids) => { if (my !== seq) return; out.hidden = false; out.className = "out " + cls; out.replaceChildren(...kids.flat(Infinity).filter((k) => k != null)); };
-    btn.disabled = true; show("", "분배금 수령을 모의 실행하는 중입니다.");
+    btn.disabled = true; show("", "분배금 수령 · 모의 실행 중");
     try {
       const r = await U.simulate("claim_distribution", new Uint8Array(0), { owner: W.wallet, config: R.configAddr, investor: W.investor, usdc_mint: R.config.usdcMint, owner_usdc: W.usdcAta, dist_vault: R.distVault, token_program: U.TOK }, W.wallet);
       if (r.ok) {
         const ev = r.events.DistributionClaimed, amt = ev ? U.u64(ev, 40) : null, calc = U.claimable(S.inv, S.cfg);
-        show("ok", h("b", null, "통과"), amt == null ? " · 프로그램이 수령을 승인했습니다." : [" · 수령 금액 ", h("b", null, U.usdc(amt, 6) + " USDC"), " (프로그램이 돌려준 값" + (amt === calc ? ", 화면의 받을 분배금과 같음" : ", 화면 값 " + U.usdc(calc, 6) + "과 다름") + ")"], h("span", { class: "dim" }, " · 모의 실행이라 체인 상태는 바뀌지 않았습니다."));
-      } else show("no", h("b", null, "거절"), " · " + U.reason(r.code), h("span", { class: "dim" }, " · 프로그램이 돌려준 사유 그대로입니다. 모의 실행이라 체인 상태는 바뀌지 않았습니다."));
-    } catch (e) { show("no", h("b", null, "실행 못 함"), " · devnet이 응답하지 않았습니다. 잠시 뒤 다시 눌러 주세요. ", h("span", { class: "mono" }, String(e.message || e))); }
+        show("ok", h("span", null, h("b", null, "통과"), amt == null ? " · 수령 승인" : [" · 수령 예정 ", h("b", null, U.usdc(amt, 6) + " USDC"), amt === calc ? " · 화면 값과 일치" : " · 화면 값 " + U.usdc(calc, 6) + "과 불일치"]),
+          h("br"), h("span", { class: "dim" }, "프로그램 응답 · 모의 실행(전송 없음)"));
+      } else show("no", h("span", null, h("b", null, "거절"), " · " + ((U.reasons && U.reasons[r.code]) || r.code || "거래 실패")),
+          h("br"), h("span", { class: "dim" }, "프로그램 응답 " + (r.code || "") + " · 모의 실행(전송 없음)"));
+    } catch (e) { show("no", h("b", null, "실행 못 함"), " · devnet 응답 없음 · 잠시 뒤 다시 시도 ", h("span", { class: "mono" }, String(e.message || e))); }
     if (my === seq) btn.disabled = false;
   }
 
@@ -150,15 +152,15 @@
     const verdict = (ok) => h("span", { class: "tag " + (ok ? "ok" : "no") }, ok ? "일치" : "불일치");
     U.fill("v-src", S.live ? "체인 값 devnet 실시간" : "체인 값 " + U.kstDate(Date.parse(R.builtAt) / 1000) + " 기준");
     U.fill("v-grid",
-      h("div", { class: "hd" }, "자료 해시", h("span", { class: "dim", style: "font-weight:400" }, fileName + " · " + f.rows + "행 · SHA-256"), verdict(sameHash)),
+      h("div", { class: "hd" }, "자료 해시", h("span", { class: "dim", style: "font-weight:400" }, "보고 뒤 파일 변경 여부 · " + fileName + " · SHA-256"), verdict(sameHash)),
       h("div", { class: "k" }, "파일"), h("div", { class: "v", style: "white-space:normal" }, two(local)), h("div", null, U.link("../../" + C.file, "자료")),
       h("div", { class: "k" }, "체인 보고"), h("div", { class: "v", style: "white-space:normal" }, two(S.reportHash)), h("div", null, U.acct(C.report)),
-      h("div", { class: "hd" }, "분배 금액", h("span", { class: "dim", style: "font-weight:400" }, "USDC"), verdict(sameAmt)),
-      h("div", { class: "k" }, "산식"), h("div", { class: "v amt" }, f.usdc == null ? "계산 못 함" : U.usdc(f.usdc, 6)), h("div", null),
+      h("div", { class: "hd" }, "분배 금액", h("span", { class: "dim", style: "font-weight:400" }, "파일로 다시 계산한 값과 체인 기록 · USDC"), verdict(sameAmt)),
+      h("div", { class: "k" }, "다시 계산"), h("div", { class: "v amt" }, f.usdc == null ? "계산 못 함" : U.usdc(f.usdc, 6)), h("div", null),
       h("div", { class: "k" }, "체인 기록"), h("div", { class: "v amt" }, S.recordAmount == null ? "읽지 못함" : U.usdc(S.recordAmount, 6)), h("div", null, U.acct(C.record)));
     const n = (x, dp) => x.toLocaleString("ko-KR", { minimumFractionDigits: dp, maximumFractionDigits: dp });
-    U.fill("v-formula", f.usdc == null ? "이 파일에서는 발전량 합계를 읽지 못했습니다." :
-      "발전량 " + n(f.kwh, 2) + "kWh × " + C.priceKrwPerKwh + "원 − " + C.kw + "kW × " + n(C.opexKrwPerKwYear, 0) + "원 ÷ 12 = " + n(f.krw, 0) + "원, ÷ " + n(C.krwPerUsd, 1) + "원/달러 = " + U.usdc(f.usdc, 6) + " USDC");
+    U.fill("v-formula", f.usdc == null ? "이 파일에서 발전량 합계 읽기 실패" :
+      ["1월 발전량 " + n(f.kwh, 2) + "kWh × 단가 " + C.priceKrwPerKwh + "원", h("br"), "− 운영비 " + C.kw + "kW × 연 " + n(C.opexKrwPerKwYear, 0) + "원 ÷ 12 = " + n(f.krw, 0) + "원", h("br"), "÷ 환율 " + n(C.krwPerUsd, 1) + "원/달러 = " + U.usdc(f.usdc, 6) + " USDC", h("br"), h("span", { class: "dim" }, "시범 분배 · 신항 기존 " + C.kw + "kW 발전소 1월 영업현금(세전)")]);
   }
 
   document.getElementById("claim").addEventListener("click", claim);

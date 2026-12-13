@@ -56,7 +56,7 @@
           <button class="btn" id="b600">한도 600으로 서명</button><span class="tag sim">모의 실행</span>
           <button class="btn line" id="b400" style="margin-left:10px">한도 400으로 낮춤</button><span class="tag sim">모의 실행</span>
         </div>
-        <div class="out idle" id="sim-out">모의 실행 결과가 여기 표시됩니다.</div>
+        <div class="out idle" id="sim-out">모의 실행 결과 표시 자리</div>
       </div>
     </section>
 
@@ -70,7 +70,7 @@
           <dt>청약 금고 잔고 <span id="v-usdc-x"></span></dt><dd id="v-usdc"></dd>
           <dt class="last">발행인 인출 가능액</dt><dd class="last" id="v-proceeds"></dd>
         </dl>
-        <p class="note" style="margin-top:6px">금액 단위 USDC(devnet 시험용 토큰). 차이는 분배 때 생긴 반올림 잔돈으로 금고에 남습니다.</p>
+        <p class="note" style="margin-top:6px">금액 단위 USDC(devnet 시험용 토큰)<br>차이: 분배 때 생긴 반올림 잔돈, 금고에 남음</p>
       </div>
     </section>
 
@@ -85,7 +85,7 @@
         <dl class="rows" style="margin-top:8px">
           <dt>명부에서 센 보유자 (단위 1 이상)</dt><dd id="h-count"></dd>
           <dt>자격 승인 / 취소 계정</dt><dd id="h-elig"></dd>
-          <dt>거주지 코드별 계정</dt><dd id="h-jur"></dd>
+          <dt>거주지별 계정</dt><dd id="h-jur"></dd>
           <dt class="last">단가</dt><dd class="last" id="h-price"></dd>
         </dl>
       </div>
@@ -109,7 +109,7 @@
           <dt>보관 증빙</dt><dd class="dim">연동 전</dd>
           <dt class="last">서명 한도와 보관 수량의 환산</dt><dd class="last dim">프로그램에 없음</dd>
         </dl>
-        <p class="note" style="margin-top:6px">수탁기관이 실제로 보관하는 수익증권 수량과 증빙은 체인에 없어 숫자를 넣지 않았습니다. 국내 수탁 시스템에서 받아 서명 한도와 나란히 놓을 자리입니다.</p>
+        <p class="note" style="margin-top:6px">실제 보관 수량·증빙: 체인에 없어 비워 둠<br>국내 수탁 시스템에서 받아 서명 한도 옆에 표시할 자리</p>
       </div>
     </section>
   </div>
@@ -124,12 +124,12 @@
     <section class="panel">
       <header><h2>회차별 모집</h2><span id="o-sum"></span></header>
       <table><thead><tr><th>회차</th><th class="n">목표</th><th class="n">모집액</th><th>결과</th><th>청약 기한</th><th></th></tr></thead><tbody id="o-rows"></tbody></table>
-      <div class="body" style="border-top:1px solid var(--line2)"><p class="note">성사 회차의 모집액은 환불만큼 줄어든 값이고, 무산 회차의 모집액은 환불 뒤에도 그대로 남습니다.</p></div>
+      <div class="body" style="border-top:1px solid var(--line2)"><p class="note">성사 회차 모집액: 환불만큼 차감<br>무산 회차 모집액: 환불 뒤에도 그대로</p></div>
     </section>
   </div>
 
   <div class="foot">
-    시범 화면입니다. 실제 펀드와 실제 투자자는 없고, 역할 키와 지갑은 모두 시범 운영자가 만든 시험용이며 USDC는 devnet 시험용 토큰입니다. 기관 이름·서명 사유·근거 문서는 체인에 없는 값이라 표시하지 않습니다. 거주지 코드는 ISO 3166 숫자 코드입니다.<br>
+    시범 화면 · 실제 펀드·투자자 없음 · 역할 키와 지갑은 모두 시범 운영자가 만든 시험용, USDC는 devnet 시험용 토큰 · 기관 이름·서명 사유·근거 문서는 체인에 없는 값이라 미표시 · 거주지 코드는 ISO 3166 숫자 코드<br>
     프로그램 <span id="f-pid"></span> · 지분 민트 <span id="f-mint"></span> · 청약 금고 <span id="f-uv"></span> · 분배 금고 <span id="f-dv"></span> · 이력 기준 시각 <span id="f-built"></span> KST
   </div>
 </div>
