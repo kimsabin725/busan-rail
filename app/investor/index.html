@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1280">
+<title>부산 RWA 인프라 펀드 · 투자자</title>
+<link rel="stylesheet" href="common.css">
+<style>
+.kpis { grid-template-columns: 1.1fr .75fr 1.05fr 1.5fr 1.05fr 1.05fr; }
+.main { grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr); align-items: start; }
+.claim { display: flex; align-items: center; gap: 8px; margin-top: 7px; }
+.chk { display: grid; grid-template-columns: 76px minmax(0, 1fr) auto; column-gap: 10px; align-items: center; font-size: 12.5px; }
+.chk > * { padding: 5px 0; }
+.chk .k { color: var(--sub); }
+.chk .v { font-family: var(--mono); font-size: 11.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.chk .v.amt { font-family: var(--sans); font-size: 13.5px; font-weight: 600; }
+.chk .hd { grid-column: 1 / -1; font-weight: 700; font-size: 12.5px; color: var(--ink); padding: 8px 0 2px; border-top: 1px solid var(--line2); margin-top: 6px; display: flex; align-items: center; gap: 8px; }
+.chk .hd:first-child { border-top: 0; margin-top: 0; padding-top: 0; }
+.chk .hd .tag { margin-left: auto; }
+.formula { font-size: 12px; color: var(--sub); margin: 8px 0 0; padding: 7px 10px; background: #faf9f6; border: 1px solid var(--line2); border-radius: 2px; line-height: 1.6; }
+.filepick { font-size: 12px; color: var(--sub); }
+.filepick input { font-size: 12px; max-width: 190px; }
+.stack { display: grid; gap: 12px; }
+</style>
+</head>
+<body>
+<div class="top"><div class="in">
+  <div class="brand">부산 RWA 인프라 펀드</div>
+  <nav class="roles"><a class="on" href="index.html">투자자</a><a href="../custodian/index.html">수탁기관</a></nav>
+  <div class="right"><span class="conn" id="conn"></span><span class="env">devnet 시범 · 시험 지갑</span></div>
+</div></div>
+
+<div class="wrap">
+  <div class="ctx">
+    <h1 id="who"></h1>
+    <span class="seg" id="seg"></span>
+    <span class="kv">지갑<b id="c-wallet"></b></span>
+    <span class="kv">자격<b id="c-elig"></b></span>
+    <span class="kv">거주지 코드<b id="c-jur"></b></span>
+    <span class="kv">담보<b id="c-pledge"></b></span>
+    <span class="sp" id="c-src"></span>
+  </div>
+
+  <section class="kpis">
+    <div class="kpi"><div class="lab">보유 단위</div><div class="val" id="k-units"></div><div class="sub" id="k-units-s"></div></div>
+    <div class="kpi"><div class="lab">지분율</div><div class="val" id="k-share"></div><div class="sub" id="k-share-s"></div></div>
+    <div class="kpi"><div class="lab">1인 상한 대비</div><div class="val" id="k-limit"></div><div class="bar" id="k-limit-bar"><i></i></div></div>
+    <div class="kpi hl"><div class="lab">받을 분배금</div><div class="val" id="k-pending"></div>
+      <div class="claim"><button class="btn" id="claim">분배금 받기</button><span class="tag sim">모의 실행</span><span class="sub" id="k-pending-s" style="margin:0"></span></div></div>
+    <div class="kpi"><div class="lab">수령 누계 (USDC)</div><div class="val" id="k-claimed"></div><div class="sub" id="k-claimed-s"></div></div>
+    <div class="kpi"><div class="lab">결제 통화 잔고 (USDC)</div><div class="val" id="k-usdc"></div><div class="sub" id="k-usdc-s"></div></div>
+  </section>
+  <div class="out" id="claim-out" hidden style="margin:-4px 0 12px"></div>
+
+  <div class="grid main">
+    <div class="stack">
+      <section class="panel">
+        <header><h2>분배 내역</h2><span id="d-sum"></span><span class="r">금액 단위 USDC · 시각 KST</span></header>
+        <table><thead><tr><th>분배 일시</th><th>자산</th><th>기간</th><th class="n">분배 금액</th><th class="n">단위당</th><th>근거 보고 해시</th><th>보고 제출</th><th>거래</th></tr></thead><tbody id="d-rows"></tbody></table>
+      </section>
+      <section class="panel">
+        <header><h2>청약 내역</h2><span id="s-sum"></span></header>
+        <table><thead><tr><th>회차</th><th class="n">청약 금액</th><th>회차 결과</th><th>처리</th><th>청약 일시</th><th>청약 계정</th></tr></thead><tbody id="s-rows"></tbody></table>
+      </section>
+      <section class="panel">
+        <header><h2>거래 이력</h2><span id="h-sum"></span><span class="r">성공한 거래만 · 최근 순</span></header>
+        <table><thead><tr><th>일시</th><th>구분</th><th>내용</th><th class="n">단위</th><th class="n">금액</th><th>거래</th></tr></thead><tbody id="h-rows"></tbody></table>
+      </section>
+    </div>
+    <div class="stack">
+      <section class="panel">
+        <header><h2>분배 근거 대조</h2><span>5호 자산 · 2026-01 · 태양광 발전 기록</span><span class="r" id="v-src"></span></header>
+        <div class="body">
+          <div class="chk" id="v-grid"></div>
+          <p class="formula" id="v-formula"></p>
+          <div class="acts" style="margin-top:9px">
+            <button class="btn line" id="v-run">다시 대조</button>
+            <label class="filepick">다른 파일로 대조 <input type="file" id="v-file" accept=".csv,text/csv"></label>
+          </div>
+          <p class="note" style="margin-top:8px">해시 일치는 이 파일이 체인에 올린 뒤 바뀌지 않았다는 뜻입니다. 산식의 단가·운영비·환율은 체인 밖 값이고, 프로그램은 보고 해시가 있어야 분배를 실행한다는 것까지만 강제합니다.</p>
+        </div>
+      </section>
+      <section class="panel">
+        <header><h2>편입 자산</h2><span>표시 이름 · 체인 등록명</span></header>
+        <table><thead><tr><th>번호</th><th>이름</th><th>종류</th><th>등록일</th><th>계정</th></tr></thead><tbody id="a-rows"></tbody></table>
+      </section>
+    </div>
+  </div>
+
+  <div class="foot">
+    시범 화면입니다. 실제 펀드와 실제 투자자는 없고, 지갑은 시범이 만든 시험 지갑이며 USDC는 devnet 시험용 토큰입니다. 기준가·평가액·수익률·원화 환산·다음 분배 예정일은 체인에 없는 값이라 표시하지 않습니다. 자산 표시 이름은 화면에서 붙인 표기이고, 나라 이름은 ISO 3166 코드의 표기입니다.<br>
+    프로그램 <span id="f-pid"></span> · 지분 민트 <span id="f-mint"></span> · 분배 금고 <span id="f-vault"></span> · 이력 기준 시각 <span id="f-built"></span> KST
+  </div>
+</div>
+
+<script src="../vendor/solana-web3-1.95.3.iife.min.js"></script>
+<script src="data.js"></script>
+<script src="common.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1280">
+<title>부산 RWA 인프라 펀드 · 수탁기관</title>
+<link rel="stylesheet" href="common.css">
+<style>
+.r1 { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1fr); }
+.r2 { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1.2fr) minmax(0, .9fr); }
+.r3 { grid-template-columns: minmax(0, 2.35fr) minmax(0, 1fr); align-items: start; }
+.r1 .panel { display: flex; flex-direction: column; }
+.r1 .body { flex: 1; }
+.trio { display: grid; grid-template-columns: repeat(3, 1fr); }
+.trio > div { border-left: 1px solid var(--line2); padding-left: 16px; }
+.trio > div:first-child { border-left: 0; padding-left: 0; }
+.trio .val { font-size: 30px; }
+.under { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--sub); margin-top: 8px; }
+.under .r { margin-left: auto; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 8px; }
+.pair .val { font-size: 22px; }
+.acts { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line2); }
+#reg { max-height: 432px; }
+#sim-out { min-height: 54px; }
+</style>
+</head>
+<body>
+<div class="top"><div class="in">
+  <div class="brand">부산 RWA 인프라 펀드</div>
+  <nav class="roles"><a href="../investor/index.html">투자자</a><a class="on" href="index.html">수탁기관</a></nav>
+  <div class="right"><span class="conn" id="conn"></span><span class="env">devnet 시범 · 시험 지갑</span></div>
+</div></div>
+
+<div class="wrap">
+  <div class="ctx">
+    <h1>수탁기관</h1>
+    <span class="kv">수탁기관 키<b id="c-cust"></b></span>
+    <span class="kv">발행인 키<b id="c-issuer"></b></span>
+    <span id="c-diff"></span>
+    <span class="kv">한도 서명 권한<b>수탁기관 키</b></span>
+    <span class="sp" id="c-src"></span>
+  </div>
+
+  <div class="grid r1">
+    <section class="panel">
+      <header><h2>발행 한도</h2><span>수탁기관이 서명한 한도까지만 발행</span><span class="r" id="cap-acct"></span></header>
+      <div class="body">
+        <div class="trio">
+          <div><div class="lab">발행량</div><div class="val" id="k-issued"></div></div>
+          <div><div class="lab">서명 한도</div><div class="val" id="k-cap"></div></div>
+          <div><div class="lab">남은 한도</div><div class="val" id="k-left"></div></div>
+        </div>
+        <div class="bar big navy" id="cap-bar"><i></i></div>
+        <div class="under"><span id="cap-pct"></span><span class="r" id="cap-supply"></span></div>
+        <div class="acts">
+          <button class="btn" id="b600">한도 600으로 서명</button><span class="tag sim">모의 실행</span>
+          <button class="btn line" id="b400" style="margin-left:10px">한도 400으로 낮춤</button><span class="tag sim">모의 실행</span>
+        </div>
+        <div class="out idle" id="sim-out">모의 실행 결과가 여기 표시됩니다.</div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <header><h2>금고 대조</h2><span>분배 금고와 미수령 분배금</span><span class="r" id="v-verdict"></span></header>
+      <div class="body">
+        <dl class="rows">
+          <dt>분배 금고 잔고 <span id="v-dist-x"></span></dt><dd id="v-dist"></dd>
+          <dt id="v-sum-l">미수령 분배금 합</dt><dd id="v-sum"></dd>
+          <dt class="sum">차이 (금고 − 미수령)</dt><dd class="sum" id="v-gap"></dd>
+          <dt>청약 금고 잔고 <span id="v-usdc-x"></span></dt><dd id="v-usdc"></dd>
+          <dt class="last">발행인 인출 가능액</dt><dd class="last" id="v-proceeds"></dd>
+        </dl>
+        <p class="note" style="margin-top:6px">금액 단위 USDC(devnet 시험용 토큰). 차이는 분배 때 생긴 반올림 잔돈으로 금고에 남습니다.</p>
+      </div>
+    </section>
+
+    <section class="panel">
+      <header><h2>보유자 상한</h2><span>명부에서 센 값과 대조</span><span class="r" id="h-verdict"></span></header>
+      <div class="body">
+        <div class="pair">
+          <div><div class="lab">보유자 수 / 상한</div><div class="val" id="k-holders"></div></div>
+          <div><div class="lab">1인 보유 상한</div><div class="val" id="k-per"></div></div>
+        </div>
+        <div class="bar big" id="h-bar"><i></i></div>
+        <dl class="rows" style="margin-top:8px">
+          <dt>명부에서 센 보유자 (단위 1 이상)</dt><dd id="h-count"></dd>
+          <dt>자격 승인 / 취소 계정</dt><dd id="h-elig"></dd>
+          <dt>거주지 코드별 계정</dt><dd id="h-jur"></dd>
+          <dt class="last">단가</dt><dd class="last" id="h-price"></dd>
+        </dl>
+      </div>
+    </section>
+  </div>
+
+  <div class="grid r2">
+    <section class="panel">
+      <header><h2>한도 서명 이력</h2><span id="a-sum"></span><span class="r">시각 KST</span></header>
+      <table><thead><tr><th>서명 일시</th><th class="n">서명 한도</th><th class="n">당시 발행량</th><th>서명 키</th><th>거래</th></tr></thead><tbody id="a-rows"></tbody></table>
+    </section>
+    <section class="panel">
+      <header><h2>거절된 한도 변경 시도</h2><span id="r-sum"></span></header>
+      <table><thead><tr><th>일시</th><th class="n">요청 한도</th><th>서명 키</th><th>거절 사유</th><th>거래</th></tr></thead><tbody id="r-rows"></tbody></table>
+    </section>
+    <section class="panel offchain">
+      <header><h2>국내 수탁 시스템 연동 자리 (체인 밖)</h2></header>
+      <div class="body">
+        <dl class="rows">
+          <dt>보관 중인 국내 펀드 수익증권 수량</dt><dd class="dim">연동 전</dd>
+          <dt>보관 증빙</dt><dd class="dim">연동 전</dd>
+          <dt class="last">서명 한도와 보관 수량의 환산</dt><dd class="last dim">프로그램에 없음</dd>
+        </dl>
+        <p class="note" style="margin-top:6px">수탁기관이 실제로 보관하는 수익증권 수량과 증빙은 체인에 없어 숫자를 넣지 않았습니다. 국내 수탁 시스템에서 받아 서명 한도와 나란히 놓을 자리입니다.</p>
+      </div>
+    </section>
+  </div>
+
+  <div class="grid r3">
+    <section class="panel">
+      <header><h2>보유자 명부</h2><span id="g-sum"></span><span class="r" id="g-src"></span></header>
+      <div class="scroll" id="reg">
+        <table><thead><tr><th class="n">순번</th><th>지갑</th><th>구분</th><th>거주지 코드</th><th>자격</th><th class="n">보유 단위</th><th class="n">지분율</th><th class="n">1인 상한 대비</th><th class="n">받을 분배금</th><th class="n">수령 누계</th><th>명부 계정</th></tr></thead><tbody id="g-rows"></tbody></table>
+      </div>
+    </section>
+    <section class="panel">
+      <header><h2>회차별 모집</h2><span id="o-sum"></span></header>
+      <table><thead><tr><th>회차</th><th class="n">목표</th><th class="n">모집액</th><th>결과</th><th>청약 기한</th><th></th></tr></thead><tbody id="o-rows"></tbody></table>
+      <div class="body" style="border-top:1px solid var(--line2)"><p class="note">성사 회차의 모집액은 환불만큼 줄어든 값이고, 무산 회차의 모집액은 환불 뒤에도 그대로 남습니다.</p></div>
+    </section>
+  </div>
+
+  <div class="foot">
+    시범 화면입니다. 실제 펀드와 실제 투자자는 없고, 역할 키와 지갑은 모두 시범 운영자가 만든 시험용이며 USDC는 devnet 시험용 토큰입니다. 기관 이름·서명 사유·근거 문서는 체인에 없는 값이라 표시하지 않습니다. 거주지 코드는 ISO 3166 숫자 코드입니다.<br>
+    프로그램 <span id="f-pid"></span> · 지분 민트 <span id="f-mint"></span> · 청약 금고 <span id="f-uv"></span> · 분배 금고 <span id="f-dv"></span> · 이력 기준 시각 <span id="f-built"></span> KST
+  </div>
+</div>
+
+<script src="../vendor/solana-web3-1.95.3.iife.min.js"></script>
+<script src="data.js"></script>
+<script src="common.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

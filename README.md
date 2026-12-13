@@ -1,6 +1,8 @@
 # 부산 RWA: 인프라 펀드 토큰화
 
-**RWA 첫 자산은 선박 환경 설비 리스채권, 다음은 부산항 인프라**
+**결선 중심 자산은 부산신항 창고 지붕 태양광(1차안은 선박 설비 리스채권), 다음은 부산항 인프라**
+
+> 결선 보완(요청 2026-12-10): 운영팀 요청에 따라 중심 자산을 부산신항 창고 지붕 태양광으로 바꿨다. 사업성은 [`docs/06-태양광사업성.md`](docs/06-태양광사업성.md)가 우선하고, 결선 장표는 [`docs/결선발표_v2.pdf`](docs/결선발표_v2.pdf)다. 아래의 리스채권 서술과 수익률(3.8% 등)은 1차 제출안이다.
 
 - 라이브 데모(설치 없이 바로 보기): https://busan-rwa-oido.vercel.app
 - 피칭 영상: https://youtu.be/zNcaPaBtDQ8
@@ -15,7 +17,7 @@
 ## 지금 돌아가는 것
 
 - devnet 배포본(`G3QJ3KmrbY97mgg8t7SGwSYYz9MAQ9L7ARwMxBuh5tzk`)은 이 저장소를 도커 검증 빌드(`solana-verify build --library-name rail --arch v3`, 이미지 solana-verifiable-build 4.1.2)로 만든 바이너리와 바이트 단위로 같다. `solana-verify get-program-hash`와 `get-executable-hash`가 둘 다 `d442b2a0…ba0d74dd`를 출력한다(2026-12-07).
-- 준비 거래 8건과 열한 장면을 합쳐 시험 거래 394건을 실행했다. 거절되어야 할 31건은 모두 거절됐다. 301건은 보유자 상한을 시험한 장면 8의 거래다(시험 지갑 98개). 거래마다 탐색기 링크가 있다(`notes/devnet-run-*.md`). 거래는 프로그램을 고쳐 가며 올린 앞선 바이너리에서 실행했고, 마지막 수정이 닿은 담보 경로는 테스트로 확인했다.
+- 시험 거래 400건을 실행했다(준비 거래 8건과 장면 1~11이 394건, 결선 요청 뒤 장면 12가 6건). 거절되어야 할 32건은 모두 거절됐다. 301건은 보유자 상한을 시험한 장면 8의 거래다(시험 지갑 98개). 거래마다 탐색기 링크가 있다(`notes/devnet-run-*.md`). 결선 요청 뒤 돌린 장면 12(태양광 실적 분배, 거래 6건)의 기록은 `notes/devnet-run-2026-12-11T08-07-51-solar.md`다. 거래는 프로그램을 고쳐 가며 올린 앞선 바이너리에서 실행했고, 마지막 수정이 닿은 담보 경로는 테스트로 확인했다.
 - 한국 선사 선박 120척의 공개 운항 자료로 만든 보고 해시와 분배액 4,782.79 USDC가 체인의 값과 같다. 누구나 `node scripts/verify-report.mjs`로 대조할 수 있다.
 - 솔라나 Anchor 프로그램 `programs/rail`: 명령 19개. LiteSVM 테스트 34개 통과.
 - 코드를 쓴 쪽과 분리한 보안 검토를 8회 실시해 나온 높음·중간 지적을 모두 고쳤다. 외부 감사는 아니다. 차수별 기록과 남은 낮음은 `docs/DESIGN.md` 4절에 있다.
@@ -36,12 +38,13 @@
 2. `npm install && node scripts/state.mjs`로 체인 상태를 직접 읽는다. 공개 RPC가 응답하지 않으면 `RPC_URL=<주소>`를 앞에 붙여 다른 RPC를 쓴다.
 3. `anchor build && cargo test`로 테스트 34개를 로컬에서 실행한다. 네트워크와 키가 필요 없다.
 4. `node scripts/verify-report.mjs`로 `data/`의 선박 보고 자료 해시가 체인에 고정된 값과 같은지 대조한다.
+5. `node scripts/verify-report.mjs 5 202601 data/kospo_202601.csv`로 장면 12(태양광 1월분)의 해시와 산식 금액을 대조한다.
 
 English: [README.en.md](README.en.md)
 
 ## 설계 문서
 
-`docs/01-펀드개요.md`(펀드 조건), `docs/02-조문대응표.md`(조문 대응), `docs/03-경제성.md`(수익률과 규모), `docs/04-자산취득경로비교.md`, `docs/05-동일인성점검표.md`.
+`docs/01-펀드개요.md`(펀드 조건), `docs/02-조문대응표.md`(조문 대응), `docs/03-경제성.md`(수익률과 규모), `docs/04-자산취득경로비교.md`, `docs/05-동일인성점검표.md`, `docs/06-태양광사업성.md`(결선 보완 사업성).
 
 ## 빌드와 테스트
 
@@ -56,6 +59,7 @@ anchor build && cargo test
 
 - 이 저장소의 숫자(리스 상환 일정, 단가, 지분율)는 가상이다. 실제 데이터는 그렇게 표시한 곳에만 쓴다.
 - 장면 5의 보고 자료는 부산신항 태양광 2026년 2월 발전 기록(공공데이터포털 15043388)이다. 이 발전소는 펀드 자산이 아니고 분배액은 가상이다.
+- 장면 12의 분배액 528.92 USDC는 같은 신항 기존 115kW 설비의 2026년 1월 영업현금(부채 상환 전·세전)을 산식으로 계산한 값이다. 펀드 분배액이 아니고, 이 발전소는 펀드 자산이 아니다.
 - 장면 10의 보고 자료는 EMSA THETIS-MRV 공개 배출 보고서 2025년분(v96)에서 한국 선사가 운항하는 선박 120척의 행을 뽑은 것이다(`data/emsa_thetis-mrv_2025_v96_korean-operators.csv`). 이 선박들은 펀드 자산이 아니고, 분배액은 해상 시간 합계에 시범용 요율(시간당 0.02 USDC)을 곱한 값이다. 출처: https://mrv.emsa.europa.eu/#public/emission-report
 - 투자자 A, B, C, D와 시험 지갑 98개, devnet USDC는 모두 이 시범이 만든 것이다. 역할 열쇠 넷과 업그레이드 권한은 시범 운영자가 갖고 있다.
 - 운용사, 역외 SPC 운용사, 토큰화 파트너, 수탁, 보고자는 자리이며 어느 회사와도 협의한 바 없다.
@@ -67,6 +71,8 @@ anchor build && cargo test
 npm install
 ISSUER_KEY=<발행인 키 파일> node scripts/demo.mjs    # 장면 1~6. 발행인 키가 필요하다. 이미 실행한 주소에서는 다시 실행되지 않는다
 ISSUER_KEY=<발행인 키 파일> node scripts/demo-more.mjs    # 장면 7~11. 장면 1~6 직후 상태에서 한 번만 실행된다
+ISSUER_KEY=<발행인 키 파일> node scripts/demo-solar.mjs  # 장면 12. 자산 4개 상태에서 한 번만
+node scripts/verify-report.mjs 5 202601 data/kospo_202601.csv   # 장면 12 대조: 태양광 1월 발전 기록의 해시와 산식 금액 528.924207 USDC를 체인 값과 견준다. 키 없이 돌릴 수 있다
 node scripts/build-screen.mjs   # 최근 실행으로 app/index.html 생성
 node scripts/state.mjs   # 체인 상태 읽기. 키 없이 누구나 돌릴 수 있다
 ```

@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>증권 · 부산 RWA (발표용 예시 화면)</title>
+<link rel="stylesheet" href="broker.css">
+</head>
+<body>
+<div id="stage">
+  <div class="phone">
+    <div class="screen">
+      <div class="statusbar">
+        <span class="time">9:41</span>
+        <span class="island"></span>
+        <span class="sys">
+          <svg width="18" height="12" viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx=".7"/><rect x="5" y="5.5" width="3" height="6.5" rx=".7"/><rect x="10" y="3" width="3" height="9" rx=".7"/><rect x="15" y="0" width="3" height="12" rx=".7"/></svg>
+          <svg width="16" height="12" viewBox="0 0 16 12"><path d="M8 2.3c2.3 0 4.4.9 6 2.4l1-1.1A10.2 10.2 0 0 0 8 .8C5.300.8 2.800 1.900 1 3.600l1 1.100a8.600 8.600 0 0 1 6-2.400z"/><path d="M8 5.800c1.400 0 2.600.500 3.600 1.400l1-1.100A6.900 6.900 0 0 0 8 4.300c-1.800 0-3.400.700-4.600 1.800l1 1.100c1-.900 2.200-1.400 3.600-1.400z"/><path d="M8 9.200c.600 0 1.100.200 1.500.600L8 11.500 6.500 9.800c.400-.400.900-.600 1.500-.600z"/></svg>
+          <svg width="26" height="12" viewBox="0 0 26 12"><rect x=".5" y=".5" width="22" height="11" rx="3" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="19" height="8" rx="1.800"/><rect x="24" y="4" width="1.800" height="4" rx=".9" opacity=".45"/></svg>
+        </span>
+      </div>
+
+      <!-- 1. 금융상품 메뉴 -->
+      <section class="view" id="v1">
+        <header class="appbar">
+          <div class="brand"><span class="mark"><i></i><i></i></span><b>증권</b></div>
+          <div class="appbar-r">
+            <svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.500"/><path d="M16 16l4.500 4.500"/></svg>
+            <svg class="ic" viewBox="0 0 24 24"><path d="M6 17V11a6 6 0 0 1 12 0v6l1.500 2h-15z"/><path d="M10 21h4"/></svg>
+          </div>
+        </header>
+        <div class="searchrow"><div class="searchbox"><svg class="ic sm" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.500"/><path d="M16 16l4.500 4.500"/></svg>메뉴명, 화면번호 검색</div></div>
+        <div class="menu2">
+          <ul class="rail">
+            <li>처음<br>오셨나요</li>
+            <li class="on">금융상품</li>
+            <li>주식<br>선물옵션</li>
+            <li>뱅킹·카드</li>
+            <li>온라인지점</li>
+          </ul>
+          <ul class="mlist">
+            <li><div><b>펀드</b><small>추천펀드 · 펀드검색/신규매수 · 펀드거래</small></div><span class="chev"></span></li>
+            <li><div><b>연금저축펀드</b><small>계좌 안내 · 한도 설정 · 연금개시</small></div><span class="chev"></span></li>
+            <li><div><b>중개형 ISA</b><small>안내 · 가입절차 · FAQ</small></div><span class="chev"></span></li>
+            <li><div><b>신탁</b><small>신탁공시</small></div><span class="chev"></span></li>
+            <li><div><b>외화RP</b><small>안내 · 계좌잔고 · 매매내역</small></div><span class="chev"></span></li>
+            <li><div><b>CMA</b><small>소개 · 거래 · 이자지급 시뮬레이션</small></div><span class="chev"></span></li>
+            <li><div><b>퇴직연금</b><small>사업자 공시</small></div><span class="chev"></span></li>
+            <li><div><b>Wrap</b><small>안내 · 본사운용 · 지점운용</small></div><span class="chev"></span></li>
+            <li><div><b>ELS/DLS</b><small>금주 청약상품 · 상품검색 · 청약신청</small></div><span class="chev"></span></li>
+            <li><div><b>채권안내</b><small>채권거래안내</small></div><span class="chev"></span></li>
+            <li><div><b>전자 매출채권 유동화</b><small>상품구조도 · 실행 흐름</small></div><span class="chev"></span></li>
+            <li class="new" data-go="2"><div><b>부산 RWA<em>NEW</em></b><small>전문투자자 전용 · 청약상품 · 실적 공시</small></div><span class="chev"></span></li>
+          </ul>
+        </div>
+        <nav class="tabbar">
+          <a><svg class="ic" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5.500v-6h-5v6H4z"/></svg>홈</a>
+          <a><svg class="ic" viewBox="0 0 24 24"><path d="M12 4l2.500 5.200 5.500.800-4 4 1 5.700-5-2.700-5 2.700 1-5.700-4-4 5.500-.800z"/></svg>관심종목</a>
+          <a><svg class="ic" viewBox="0 0 24 24"><path d="M5 19V9M10 19V5M15 19v-7M20 19v-11"/></svg>주식주문</a>
+          <a class="on"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3.500v8.500h8.500"/><path d="M12 3.500a8.500 8.500 0 1 0 8.500 8.500"/><path d="M15 3.900a8.500 8.500 0 0 1 5.100 5.100H15z"/></svg>금융상품</a>
+          <a><svg class="ic" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>전체메뉴</a>
+        </nav>
+      </section>
+
+      <!-- 2. 부산 RWA 목록 -->
+      <section class="view" id="v2">
+        <header class="appbar sub">
+          <button class="back" data-go="1" aria-label="이전"></button>
+          <h1>부산 RWA</h1>
+          <div class="appbar-r"><svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.500"/><path d="M16 16l4.500 4.500"/></svg></div>
+        </header>
+        <div class="seg"><a class="on">청약상품</a><a>보유잔고</a><a>공시</a><a>안내</a></div>
+        <div class="scroll">
+          <div class="qual">
+            <svg viewBox="0 0 24 24" class="ic chk"><circle cx="12" cy="12" r="9"/><path d="M8 12.300l2.700 2.700L16 9.500"/></svg>
+            <div><b>전문투자자 전용 · 자격 확인 완료</b><small>자격이 확인된 고객에게만 보이는 목록입니다.<br>자본시장법 제249조의5</small></div>
+          </div>
+          <div class="chips" id="chips"><a class="on" data-f="all">전체</a><a data-f="energy">에너지</a><a data-f="ship">해운</a><a data-f="logi">물류</a></div>
+          <div class="listhead"><span>전체 <b id="cnt">6</b>건</span><span class="sort">청약상태순<i class="dn"></i></span></div>
+
+          <article class="pcard" data-go="3" data-type="energy">
+            <div class="badges"><span class="bd fill">청약예정</span><span class="bd line">전문투자자 전용</span><span class="bd gray">폐쇄형</span></div>
+            <h2>부산신항 창고 지붕 태양광<br>일반 사모투자신탁</h2>
+            <p class="und">기초자산 <b>발전 SPC 지분</b> · 전기 판매 20년 고정가격계약</p>
+            <dl class="kv3">
+              <div><dt>수익률</dt><dd class="mute">설정 전</dd></div>
+              <div><dt>위험등급</dt><dd class="mute">산정 전</dd></div>
+              <div><dt>펀드 규모</dt><dd>90억 원</dd></div>
+            </dl>
+            <table class="mini">
+              <tr><th>가입 대상</th><td>전문투자자</td></tr>
+              <tr><th>총보수</th><td>연 1%</td></tr>
+              <tr><th>청약 기간</th><td>설정 전</td></tr>
+              <tr><th>설정일</th><td>설정 전</td></tr>
+            </table>
+            <div class="cardbtn"><button class="ghost">관심등록</button><button class="solid" data-go="3">상품상세</button></div>
+          </article>
+
+          <article class="pcard soon" data-type="ship">
+            <div class="badges"><span class="bd gray">준비 중</span><span class="bd type">해운</span></div>
+            <h2>선박 설비 리스</h2>
+            <p class="und">기초자산 <b>선박 환경설비 리스료(고정)</b> + <b>연료 절감 설비(실적 연동)</b></p>
+            <table class="mini"><tr><th>청약 일정</th><td>미정</td></tr></table>
+            <div class="cardbtn"><button class="ghost">관심등록</button></div>
+          </article>
+
+          <article class="pcard soon" data-type="energy">
+            <div class="badges"><span class="bd gray">준비 중</span><span class="bd type">에너지</span></div>
+            <h2>산단 · 항만 유휴부지 태양광</h2>
+            <p class="und">기초자산 <b>발전 SPC 지분</b> · 전기 판매</p>
+            <table class="mini"><tr><th>청약 일정</th><td>미정</td></tr></table>
+            <div class="cardbtn"><button class="ghost">관심등록</button></div>
+          </article>
+
+          <article class="pcard soon" data-type="logi">
+            <div class="badges"><span class="bd gray">준비 중</span><span class="bd type">물류</span></div>
+            <h2>전동화 하역 장비 리스</h2>
+            <p class="und">기초자산 <b>터미널 운영사 리스료</b></p>
+            <table class="mini"><tr><th>청약 일정</th><td>미정</td></tr></table>
+            <div class="cardbtn"><button class="ghost">관심등록</button></div>
+          </article>
+
+          <article class="pcard soon" data-type="logi">
+            <div class="badges"><span class="bd gray">준비 중</span><span class="bd type">물류</span></div>
+            <h2>배후단지 물류센터 임대</h2>
+            <p class="und">기초자산 <b>임대료</b></p>
+            <table class="mini"><tr><th>청약 일정</th><td>미정</td></tr></table>
+            <div class="cardbtn"><button class="ghost">관심등록</button></div>
+          </article>
+
+          <article class="pcard soon" data-type="ship">
+            <div class="badges"><span class="bd gray">준비 중</span><span class="bd type">해운</span></div>
+            <h2>선박 단기 대출</h2>
+            <p class="und">기초자산 <b>달러 대출 원리금</b></p>
+            <table class="mini"><tr><th>청약 일정</th><td>미정</td></tr></table>
+            <div class="cardbtn"><button class="ghost">관심등록</button></div>
+          </article>
+
+          <p class="fine">이 목록의 상품은 전문투자자 전용 일반 사모집합투자기구입니다. 이 상품은 예금자보호법에 따라 보호되지 않으며 원금 손실이 발생할 수 있습니다.</p>
+        </div>
+      </section>
+
+      <!-- 3. 상품 상세 -->
+      <section class="view" id="v3">
+        <header class="appbar sub">
+          <button class="back" data-go="2" aria-label="이전"></button>
+          <h1>상품상세</h1>
+          <div class="appbar-r"><svg class="ic" viewBox="0 0 24 24"><path d="M12 4l2.500 5.200 5.500.800-4 4 1 5.700-5-2.700-5 2.700 1-5.700-4-4 5.500-.800z"/></svg></div>
+        </header>
+        <div class="scroll" id="s3">
+          <div class="dhead">
+            <div class="badges"><span class="bd fill">청약예정</span><span class="bd line">전문투자자 전용</span><span class="bd gray">폐쇄형</span></div>
+            <h2>부산신항 창고 지붕 태양광<br>일반 사모투자신탁</h2>
+            <p class="und">일반 사모집합투자기구(투자신탁) · 부산 RWA</p>
+            <dl class="kv3 big">
+              <div><dt>수익률</dt><dd class="mute">설정 전</dd></div>
+              <div><dt>위험등급</dt><dd class="mute">산정 전</dd></div>
+              <div><dt>펀드 규모</dt><dd>90억 원</dd></div>
+            </dl>
+          </div>
+
+          <div class="warnbox">
+            <b>가입 전 꼭 확인하세요</b>
+            <ul>
+              <li>실적배당형 상품으로 원금 손실이 발생할 수 있습니다.</li>
+              <li>폐쇄형이라 만기 전 환매할 수 없습니다.</li>
+              <li>분배금은 발전량에 따라 달라집니다. 같은 신항 기존 설비의 실측에 출력이 약 2할 낮았던 기간(2022.7~2023.10)이 있습니다.</li>
+              <li>대출 원리금을 먼저 갚고 남은 현금을 받는 지분 투자입니다.</li>
+            </ul>
+          </div>
+
+          <div class="dtabs" id="dtabs"><a class="on" data-sec="sec-info">상품정보</a><a data-sec="sec-asset">기초자산</a><a data-sec="sec-perf">실적·공시</a><a data-sec="sec-doc">서류·유의사항</a></div>
+
+          <div class="sec" id="sec-info">
+            <h3>위험등급</h3>
+            <div class="risk">
+              <div class="risknote"><b>산정 전</b>판매사 산정 후 표시됩니다</div>
+              <div class="riskbar"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i></div>
+              <div class="risklbl"><span>매우높은위험</span><span>매우낮은위험</span></div>
+              <table class="tbl">
+                <tr><th>상품 위험등급</th><td class="mute">산정 전</td></tr>
+                <tr><th>적합 투자성향</th><td class="mute">산정 전</td></tr>
+                <tr><th>유동성위험</th><td>환매불가</td></tr>
+              </table>
+            </div>
+
+            <h3>펀드 정보</h3>
+            <table class="tbl">
+              <tr><th>운용사</th><td class="mute">미정</td></tr>
+              <tr><th>신탁업자(수탁)</th><td class="mute">미정</td></tr>
+              <tr><th>일반사무관리회사</th><td class="mute">미정</td></tr>
+              <tr><th>청약 기간</th><td class="mute">설정 전</td></tr>
+              <tr><th>설정일</th><td class="mute">설정 전</td></tr>
+              <tr><th>가입형태</th><td>거치식</td></tr>
+              <tr><th>가입 대상</th><td>전문투자자</td></tr>
+              <tr><th>기대수익률</th><td class="mute">핵심상품설명서 참조</td></tr>
+              <tr><th>총보수</th><td>연 1% (펀드 지분 기준)</td></tr>
+              <tr><th>판매수수료</th><td class="mute">미정</td></tr>
+              <tr><th>환매</th><td>불가 (폐쇄형)</td></tr>
+              <tr><th>기준가격</th><td class="mute">설정 전</td></tr>
+            </table>
+          </div>
+
+          <div class="sec" id="sec-asset">
+            <h3>기초자산·구조</h3>
+            <table class="tbl">
+              <tr><th>투자대상</th><td>부산신항 배후단지 창고 지붕 태양광<br>발전 SPC 지분</td></tr>
+              <tr><th>설비 규모</th><td>약 23.3MW</td></tr>
+              <tr><th>준공</th><td>2027~2028년 예정</td></tr>
+              <tr><th>현금 원천</th><td>전기 판매<br>20년 고정가격계약 (SMP+REC)</td></tr>
+              <tr><th>전력 구매자</th><td>공급의무자 (발전 공기업 등)</td></tr>
+            </table>
+            <div class="struct">
+              <div class="st-top"><span>발전 SPC 사업</span><b>300억 원</b></div>
+              <div class="st-bar"><span class="loan">대출 210억 원</span><span class="eq">펀드 지분 90억 원</span></div>
+              <div class="st-leg"><span>70% · 18년 분할 상환 · 먼저 받음</span><span>30% · 나중에 받음</span></div>
+            </div>
+          </div>
+
+          <div class="sec" id="sec-perf">
+            <h3>같은 신항 기존 설비 실측<small>연간 발전량, MWh</small></h3>
+            <div class="chart" id="chart"></div>
+            <p class="cap">남부발전 부산신항 태양광(115kW) 실측 · 공공데이터 15043388<br>같은 신항에서 운영 중인 설비의 기록이며, 편입 예정 설비의 실적이 아닙니다.</p>
+
+            <h3>실적 자료 체인 대조</h3>
+            <div class="chain">
+              <div class="ch-row"><span>2026년 1월 발전 기록 (31일치)</span><b>6,561.12kWh</b></div>
+              <div class="ch-row"><span>보고 해시 (SHA-256)</span><code>8db710b9…7d2983</code></div>
+              <div class="ch-row"><span>체인 등록</span><b class="ok"><svg viewBox="0 0 24 24" class="ic chk sm"><circle cx="12" cy="12" r="9"/><path d="M8 12.300l2.700 2.700L16 9.500"/></svg>솔라나 devnet · 일치</b></div>
+              <p>운용 실적 자료의 해시를 체인에 올려, 받은 자료가 원본과 같은지 누구나 대조할 수 있습니다.</p>
+            </div>
+          </div>
+
+          <div class="sec" id="sec-doc">
+            <h3>서류 내려받기</h3>
+            <ul class="docs">
+              <li class="na"><span class="pdf">PDF</span>핵심상품설명서<em>판매사 검증 전</em></li>
+              <li class="na"><span class="pdf">PDF</span>집합투자규약<em>설정 전</em></li>
+              <li class="na"><span class="pdf">PDF</span>자산운용보고서<em>설정 후 제공</em></li>
+            </ul>
+
+            <h3>유의사항</h3>
+            <ul class="notice">
+              <li>가입하시기 전에 핵심상품설명서와 집합투자규약을 반드시 읽어 보시기 바랍니다.</li>
+              <li>이 상품은 예금자보호법에 따라 보호되지 않습니다.</li>
+              <li>실적배당형 상품으로 운용 결과에 따라 원금 손실(0~100%)이 발생할 수 있으며, 손실은 투자자에게 귀속됩니다.</li>
+              <li>과거의 운용실적이 미래의 수익률을 보장하지 않습니다.</li>
+              <li>이 상품은 전문투자자 전용 일반 사모집합투자기구입니다. 적합성·적정성 원칙은 일반금융소비자에게 적용되는 절차라 전문금융소비자인 고객님께는 적용되지 않습니다.</li>
+              <li>같은 신항 기존 설비 실측 기준: 2013~2025년 연간.</li>
+              <li>준법감시인 심사필: 심사 전</li>
+            </ul>
+            <p class="demo">발표용 예시 · 설정된 펀드가 아니며 금액은 가정</p>
+          </div>
+        </div>
+        <div class="cta"><button class="ghost">관심등록</button><button class="solid" data-go="4">청약하기</button></div>
+      </section>
+
+      <!-- 4. 청약 -->
+      <section class="view" id="v4">
+        <header class="appbar sub">
+          <button class="back" data-go="3" aria-label="이전"></button>
+          <h1>청약신청</h1>
+          <div class="appbar-r"></div>
+        </header>
+        <div class="scroll">
+          <ol class="steps">
+            <li class="done">투자자정보<br>확인</li>
+            <li class="done">전문투자자<br>확인</li>
+            <li class="done">설명서<br>교부</li>
+            <li class="on">청약<br>신청</li>
+          </ol>
+
+          <div class="sumbox">
+            <small>청약 상품</small>
+            <b>부산신항 창고 지붕 태양광 일반 사모투자신탁</b>
+            <table class="tbl tight">
+              <tr><th>가입 자격</th><td>전문투자자 <span class="okt">확인 완료</span></td></tr>
+              <tr><th>청약 기간</th><td class="mute">설정 전</td></tr>
+              <tr><th>위험등급</th><td class="mute">산정 전</td></tr>
+            </table>
+          </div>
+
+          <div class="field">
+            <label>출금계좌</label>
+            <div class="select">종합매매 ***-**-******<i class="dn"></i></div>
+          </div>
+
+          <div class="field">
+            <label for="amt">가입 금액</label>
+            <div class="amt"><input id="amt" inputmode="numeric" value="300,000,000" autocomplete="off"><span>원</span></div>
+            <div class="amt-sub"><span id="amtko">3억 원</span><span>전문투자자 전용 상품입니다</span></div>
+            <div class="quick"><button data-add="10000000">+1천만</button><button data-add="50000000">+5천만</button><button data-add="100000000">+1억</button><button data-add="0">초기화</button></div>
+          </div>
+
+          <div class="agree">
+            <label class="all"><input type="checkbox" id="ckall"><span class="box"></span>전체 확인</label>
+            <label><input type="checkbox" class="ck"><span class="box"></span><em>필수</em>핵심상품설명서를 받고 내용을 확인했습니다</label>
+            <label><input type="checkbox" class="ck"><span class="box"></span><em>필수</em>원금 손실 가능성과 환매 불가(폐쇄형) 설명을 들었습니다</label>
+            <label><input type="checkbox" class="ck"><span class="box"></span><em>필수</em>전문금융소비자로 가입하며 이 상품이 전문투자자 전용임을 확인했습니다</label>
+            <label><input type="checkbox" class="ck"><span class="box"></span><em>필수</em>집합투자규약을 확인했습니다</label>
+          </div>
+          <p class="fine">이 상품은 예금자보호법에 따라 보호되지 않으며, 원금 손실이 발생할 수 있습니다. 발표용 예시 · 설정된 펀드가 아니며 금액은 가정</p>
+        </div>
+        <div class="cta one"><button class="solid" id="submit">청약하기</button></div>
+      </section>
+
+      <!-- 5. 청약 완료 -->
+      <section class="view" id="v5">
+        <header class="appbar sub">
+          <span class="back-sp"></span>
+          <h1>청약완료</h1>
+          <div class="appbar-r"></div>
+        </header>
+        <div class="scroll">
+          <div class="donebox">
+            <svg class="ckmark" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="60"/><path d="M35 62.500l17 17L86 44.500"/></svg>
+            <h2>청약 신청이 완료되었습니다</h2>
+            <p>청약 결과는 청약 내역에서 확인하실 수 있습니다.</p>
+          </div>
+          <div class="sumbox done-sum">
+            <table class="tbl tight">
+              <tr><th>상품명</th><td>부산신항 창고 지붕 태양광<br>일반 사모투자신탁</td></tr>
+              <tr><th>신청 금액</th><td><b id="doneamt">300,000,000원</b></td></tr>
+              <tr><th>가입 자격</th><td>전문투자자</td></tr>
+              <tr><th>청약 기간</th><td class="mute">설정 전</td></tr>
+            </table>
+          </div>
+          <p class="fine">이 상품은 예금자보호법에 따라 보호되지 않으며, 원금 손실이 발생할 수 있습니다. 발표용 예시 · 설정된 펀드가 아니며 실제 청약은 접수되지 않습니다</p>
+        </div>
+        <div class="cta"><button class="ghost" id="hist">청약 내역 보기</button><button class="solid" data-go="2">확인</button></div>
+      </section>
+
+      <div class="toast" id="toast"></div>
+      <span class="homebar"></span>
+    </div>
+  </div>
+  <div class="dots" id="dots"><a data-go="1"></a><a data-go="2"></a><a data-go="3"></a><a data-go="4"></a><a data-go="5"></a></div>
+  <p class="disclaimer">발표용 예시 화면 · 실제 서비스가 아닙니다</p>
+</div>
+<script src="broker.js"></script>
+</body>
+</html>
