@@ -1,0 +1,1128 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>부산 RWA: 인프라 펀드 토큰화 · 결선 발표</title>
+<style>
+@page { size: 256mm 144mm; margin: 0; }
+:root { --ink:#16202a; --sub:#566373; --line:#d9dee5; --navy:#0d3b5c; --sea:#e8f1f6; --no:#b3372f; --ok:#1f7a4d; }
+* { box-sizing: border-box; }
+html, body { margin:0; padding:0; background:#fff; color:var(--ink); font:15pt/1.55 "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif; word-break:keep-all; text-wrap:pretty; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+.s { width:256mm; height:144mm; padding:12mm 15mm 11mm; position:relative; page-break-after:always; overflow:hidden; }
+.s:last-child { page-break-after:auto; }
+.k { font-size:10.5pt; letter-spacing:.08em; color:var(--navy); font-weight:700; }
+h1 { font-size:42pt; line-height:1.2; margin:20mm 0 7mm; letter-spacing:-.01em; }
+h2 { text-wrap:balance; font-size:23pt; line-height:1.3; margin:1.5mm 0 5mm; color:var(--navy); letter-spacing:-.01em; }
+p { margin:0 0 4mm; }
+.subt { font-size:18pt; font-weight:700; color:var(--navy); margin:-3mm 0 7mm; letter-spacing:-.01em; }
+.lede { font-size:19pt; line-height:1.55; max-width:215mm; }
+.sub { color:var(--sub); font-size:11pt; line-height:1.5; }
+.foot { position:absolute; left:15mm; right:15mm; bottom:5mm; display:flex; justify-content:space-between; font-size:9pt; color:var(--sub); }
+.row { display:grid; gap:4mm; }
+.c2 { grid-template-columns:1fr 1fr; } .c3 { grid-template-columns:repeat(3,1fr); } .c4 { grid-template-columns:repeat(4,1fr); } .c5 { grid-template-columns:repeat(5,1fr); }
+.box { border:0.7pt solid var(--line); border-radius:3mm; padding:4mm; font-size:12.5pt; line-height:1.5; }
+.box.on { background:var(--sea); border-color:var(--navy); }
+.box small { display:block; font-size:9.5pt; font-weight:700; color:var(--navy); letter-spacing:.04em; margin-bottom:1.5mm; }
+.box b { display:block; font-size:15pt; margin-bottom:2mm; }
+.num b { font-size:30pt; line-height:1.1; color:var(--navy); font-variant-numeric:tabular-nums; }
+.num span { display:block; font-size:11pt; color:var(--sub); margin-top:2mm; line-height:1.4; }
+.chain { display:grid; grid-template-columns:1fr 6mm 1fr 6mm 1fr 6mm 1fr; align-items:stretch; margin:4mm 0 5mm; }
+.chain.c5 { grid-template-columns:1fr 4mm 1fr 4mm 1fr 4mm 1fr 4mm 1fr; }
+.chain.c5 .box { font-size:11pt; padding:3.2mm; }
+.chain.c5 .box b { font-size:13.5pt; }
+.arrow { display:flex; align-items:center; justify-content:center; color:var(--navy); font-size:17pt; }
+table { width:100%; border-collapse:collapse; font-size:13pt; line-height:1.45; }
+th, td { text-align:left; vertical-align:top; padding:3mm 3.5mm; border-bottom:0.6pt solid var(--line); }
+th { color:var(--navy); border-bottom:1pt solid var(--navy); white-space:nowrap; }
+td.k2 { font-weight:700; white-space:nowrap; }
+td.n, th.n { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
+tr.hl td { background:var(--sea); font-weight:600; }
+.no { color:var(--no); font-weight:700; } .ok { color:var(--ok); font-weight:700; }
+table.tight td, table.tight th { padding-top:2.1mm; padding-bottom:2.1mm; }
+code { font:11pt ui-monospace, Menlo, monospace; white-space:nowrap; }
+
+.card { border:0.7pt solid var(--line); border-radius:3mm; padding:4mm 4.5mm; }
+.tag { font-size:9.5pt; font-weight:700; letter-spacing:.05em; color:var(--navy); }
+.ct { font-size:14pt; font-weight:700; line-height:1.35; margin:1mm 0 2mm; }
+.cb { font-size:11pt; line-height:1.5; color:var(--sub); }
+.big { font-size:30pt; font-weight:800; color:var(--navy); line-height:1.05; letter-spacing:-.02em; white-space:nowrap; }
+.pill { display:inline-block; border-radius:10mm; padding:.6mm 3mm; font-size:10pt; font-weight:700; }
+.st1 { background:#dcebf3; color:#0d3b5c; } .st2 { background:#e6f2ea; color:#1f7a4d; } .st3 { background:#f6ead9; color:#8a5a12; }
+.step { flex:1; border:0.7pt solid var(--line); border-radius:3mm; padding:3.2mm 3.5mm; position:relative; }
+.step .n { display:inline-block; width:6.5mm; height:6.5mm; border-radius:50%; background:var(--navy); color:#fff; font-size:10.5pt; font-weight:700; text-align:center; line-height:6.5mm; margin-right:1.5mm; }
+.step .t { font-size:13.5pt; font-weight:700; }
+.step .r { font-size:10.5pt; line-height:1.45; margin-top:2mm; color:var(--ink); }
+.step .x { font-size:10pt; line-height:1.4; margin-top:2mm; padding-top:2mm; border-top:0.6pt dashed var(--line); color:var(--no); font-weight:600; }
+.ar { align-self:center; color:var(--navy); font-size:15pt; font-weight:700; padding:0 1.2mm; }
+.s h2 { font-size:21pt; }
+.foot span:last-child { white-space:nowrap; margin-left:4mm; }
+table.ac td, table.ac th { padding:1.5mm 2.6mm; }
+table.pa td, table.pa th { padding-top:1.5mm; padding-bottom:1.5mm; }
+</style>
+
+</head>
+<body>
+<section class="s">
+  <div style="position:absolute;right:-30mm;top:-30mm"><svg viewBox="0 0 80.00 76.75" style="width:128mm;height:122.8mm;display:block;overflow:visible" fill="none" stroke="#0d3b5c" stroke-linecap="round" stroke-linejoin="round">
+<path d="M38.50,56.22 L38.47,56.24 M21.71,53.73 L19.97,57.90 M36.23,55.61 L35.66,54.26 L36.67,53.17 L36.41,52.09 M64.87,39.61 L64.73,36.73 L64.23,36.31 L62.80,36.35 L61.71,38.54 L60.98,38.26 L61.38,37.01 L60.91,36.53 L58.78,35.98 L57.07,34.70 L58.21,33.05 L58.82,30.85 L57.51,29.24 L56.61,29.06 L56.58,27.51 L54.91,26.43 M49.82,48.51 L48.34,47.11 L48.24,45.62 L47.16,43.48 M52.79,46.16 L52.72,46.11 M49.37,16.02 L52.65,17.45 L52.83,18.67 L51.72,20.74 L52.04,21.31 L51.12,24.59 L54.37,24.62 L54.12,25.77 L54.91,26.43 M53.06,43.48 L50.94,40.51 L50.40,38.48 M42.41,47.38 L42.54,49.63 M42.41,47.38 L38.77,46.47 L38.14,47.84 L36.09,48.79 M42.41,47.38 L42.23,45.98 L43.44,46.07 L44.82,45.21 L45.30,44.15 M54.91,26.43 L53.27,29.59 L52.13,31.00 L50.81,31.57 L50.95,33.57 L49.55,34.21 M34.09,47.99 L36.09,48.79 M34.09,47.99 L33.02,47.74 L32.67,50.05 L32.00,50.99 M34.09,47.99 L34.84,47.21 L34.51,46.53 L34.96,45.39 L33.98,43.78 L34.33,42.72 L33.84,41.33 L35.11,40.11 L35.84,40.15 L35.63,38.49 M38.06,56.33 L38.10,56.32 M36.09,48.79 L36.41,52.09 M31.94,29.56 L31.66,34.63 L30.64,35.67 L31.03,35.96 L30.47,36.68 M39.01,53.25 L36.41,52.09 M26.21,51.43 L25.56,50.07 M41.74,31.12 L40.21,34.76 L39.14,35.73 L39.18,36.46 M41.74,31.12 L44.48,31.11 L45.98,32.00 L45.82,32.87 L49.55,34.21 M41.74,31.12 L41.67,30.39 L39.53,30.15 L40.31,28.29 L39.44,27.14 L39.92,25.60 L37.97,24.70 L38.91,23.88 L40.23,20.81 M25.56,50.07 L22.39,53.51 L21.74,53.60 M25.56,50.07 L26.27,47.75 L26.37,39.60 L29.51,36.82 L30.47,36.68 M32.00,50.99 L30.39,50.53 L29.16,52.10 L27.21,51.24 L26.32,51.44 M32.00,50.99 L32.85,53.21 L33.95,54.22 L33.37,55.48 L33.92,55.44 L34.55,56.61 L34.09,59.74 L33.15,59.07 L33.01,59.44 M39.18,36.46 L39.78,37.26 M39.18,36.46 L37.76,36.50 L35.63,38.49 M36.23,55.62 L36.42,56.13 M39.78,37.26 L41.69,37.81 L44.89,36.29 L45.84,37.22 L49.62,38.13 L50.35,39.37 M39.78,37.26 L40.29,39.08 L41.90,39.23 L42.19,40.47 L43.32,40.78 L43.58,40.06 L44.62,40.84 L45.15,41.66 L44.56,43.27 L45.30,44.15 M47.16,43.48 L45.30,44.15 M47.16,43.48 L46.77,42.63 L47.52,41.58 L47.57,40.07 L48.95,39.90 L49.71,40.76 L50.35,39.37 M30.47,36.68 L30.84,37.32 L31.36,37.05 L32.27,37.72 L33.52,37.58 L33.61,38.25 L35.63,38.49 M50.40,38.48 L50.35,39.37 M50.40,38.48 L50.54,35.94 L49.76,35.41 L49.55,34.21" stroke-width="0.18" stroke-opacity="0.07"/>
+<path d="M38.50,56.22 L39.42,55.84 L39.96,56.20 L39.76,55.81 L40.05,55.47 L40.44,56.16 L40.31,55.37 L41.39,55.07 L43.43,56.47 L44.66,58.17 L44.49,58.44 L45.51,60.25 L45.36,59.23 L47.08,59.00 L47.08,59.63 L46.56,60.25 L44.84,60.79 L45.51,61.40 L45.48,60.75 L45.95,62.32 L47.43,63.02 L46.78,64.55 L46.04,64.99 L45.16,64.69 L45.08,63.75 L44.41,62.89 L43.41,63.26 L42.72,62.49 L43.06,62.01 L42.43,61.30 L41.22,61.17 L37.51,58.23 L37.68,57.70 L37.35,57.45 L38.03,57.30 L37.39,57.20 L37.17,56.57 L37.50,56.38 L38.12,56.86 L38.06,56.33 M38.50,56.22 L38.28,55.69 L38.57,55.06 L38.26,54.56 L38.93,54.94 L39.15,54.65 L38.55,54.19 L38.64,53.96 L39.29,54.19 L38.72,53.75 L39.01,53.25 M21.71,53.73 L21.74,53.60 M21.71,53.73 L21.74,53.60 M36.23,55.61 L36.23,55.62 M36.23,55.61 L36.23,55.62 M64.87,39.61 L64.52,40.15 L64.24,39.86 L63.46,40.28 L63.07,42.83 L62.56,42.95 L62.92,43.24 L62.33,43.96 L61.72,43.86 L60.60,44.83 L58.96,43.98 L57.62,44.04 L56.57,44.47 L56.28,45.37 L55.89,45.39 L55.77,44.83 L56.18,44.28 L55.57,44.49 L55.23,45.08 L54.60,44.87 L53.36,43.59 L53.82,44.64 L52.79,46.16 M64.87,39.61 L65.64,39.81 L65.93,38.72 L66.42,38.76 L66.80,39.29 L67.51,38.88 L67.36,38.06 L68.35,36.97 L68.62,35.86 L68.34,35.33 L68.84,33.37 L68.09,32.18 L69.73,32.22 L70.26,31.12 L70.16,30.60 L70.79,30.18 L70.52,29.06 L70.96,28.92 L71.19,27.85 L71.99,27.21 L71.77,24.61 L70.83,25.03 L70.55,24.61 L69.82,25.13 L69.18,24.96 L68.97,24.19 L69.29,23.75 L70.38,23.95 L70.63,22.43 L71.92,22.51 L72.32,21.93 L72.36,21.01 L73.10,20.55 L72.64,19.37 L73.24,18.79 L73.23,17.91 L73.61,17.74 L73.67,17.21 L73.25,17.47 L73.08,16.72 L73.38,16.16 L73.10,16.44 L72.80,15.83 L73.12,15.74 L73.85,13.33 L76.45,11.89 L77.40,12.54 L77.41,13.12 L77.18,13.09 L77.67,13.51 L79.14,13.49 L79.71,12.89 L79.36,12.66 L80.00,11.33 L79.43,10.43 L78.22,10.10 L77.37,9.16 L77.02,9.48 L76.14,9.03 L76.75,8.24 L76.87,7.26 L76.25,6.24 L76.66,4.49 L76.11,4.38 L75.64,3.12 L74.32,1.68 L73.85,0.42 L72.50,0.74 L71.78,0.28 L71.34,0.99 L70.15,0.57 L69.42,1.01 L69.21,1.60 L68.52,1.35 L66.41,1.91 L65.00,1.44 L63.71,0.00 L62.65,1.27 L63.53,2.47 L63.38,4.15 L62.70,4.76 L62.61,5.32 L61.38,5.84 L60.20,7.13 L58.54,6.63 L57.77,6.19 L57.65,5.73 L56.59,5.68 L56.33,5.04 L55.78,4.76 L54.07,4.31 L52.91,4.40 L52.60,5.65 L53.17,6.20 L53.39,7.14 L52.26,8.24 L52.04,10.81 L51.24,11.45 L50.87,12.68 L50.06,13.25 L49.80,15.31 L49.37,16.02 M49.82,48.51 L51.26,48.08 L52.79,46.16 M49.82,48.51 L50.62,49.01 L50.36,49.37 L50.58,49.53 L51.20,48.80 L52.21,51.51 L52.33,53.46 L51.65,55.52 L50.43,55.28 L50.00,54.73 L48.39,55.63 L47.13,55.47 L46.99,53.86 L46.69,53.81 L46.00,53.94 L46.03,54.62 L44.05,54.62 L42.84,53.83 L43.27,53.15 L43.02,52.92 L43.87,52.10 L43.63,51.72 L43.20,51.80 L43.75,51.06 L42.55,50.92 L42.77,50.35 L42.54,49.63 M49.37,16.02 L48.58,15.80 L47.50,16.31 L46.27,16.39 L43.77,18.91 L42.51,18.61 L41.73,17.84 L40.44,19.29 L40.23,20.81 M53.06,43.48 L53.72,44.65 L52.72,46.11 M53.06,43.48 L52.85,43.59 L53.50,44.64 L52.27,45.10 L52.72,45.34 L51.81,45.28 L51.47,44.85 L50.81,45.25 L50.34,46.11 L50.40,46.47 L50.76,46.46 L50.75,47.67 L49.85,48.34 L51.10,48.09 L52.72,46.11 M38.06,56.33 L37.62,55.89 L36.42,56.13 M38.10,56.32 L38.00,55.99 L38.30,55.88 L38.47,56.24 M38.10,56.32 L38.32,56.55 L38.47,56.24 M19.97,57.90 L22.69,59.50 L24.63,59.52 L25.41,64.42 L25.93,65.40 L26.76,65.61 L26.47,67.08 L26.94,68.21 L27.28,67.42 L27.92,67.28 L28.03,66.72 L27.05,66.73 L27.61,66.72 L28.07,66.22 L27.56,65.85 L27.55,65.37 L28.11,65.06 L29.52,65.31 L29.60,64.51 L28.17,64.24 L28.06,63.61 L28.68,63.88 L29.90,63.03 L30.46,63.36 L30.79,65.06 L32.52,65.23 L31.58,62.30 L31.55,59.96 L31.18,59.11 L31.24,58.40 L31.87,58.56 L32.03,59.07 L32.56,59.06 L32.18,58.50 L32.90,57.98 L33.01,59.44 M19.97,57.90 L18.58,58.35 L18.56,59.24 L15.92,59.30 L16.74,53.17 L17.51,51.85 L16.76,51.62 L14.60,59.31 L14.28,62.29 L13.83,62.96 L12.48,62.67 L10.21,61.10 L10.39,60.80 L10.89,61.09 L12.67,61.10 L12.77,59.26 L6.44,59.09 L6.30,61.81 L6.76,61.56 L6.86,60.08 L7.31,60.20 L7.64,61.14 L9.60,61.24 L10.21,62.16 L8.17,63.04 L8.86,64.54 L9.02,66.50 L8.76,68.04 L7.80,68.61 L7.09,71.03 L6.59,71.33 L6.61,72.00 L7.48,73.20 L7.04,74.42 L7.43,75.01 L5.28,76.75 L5.64,75.51 L4.33,75.57 L4.40,74.31 L3.84,74.20 L3.87,73.54 L4.69,73.37 L4.03,72.74 L4.90,72.40 L5.07,71.82 L3.85,71.02 L2.74,70.87 L2.65,70.31 L1.91,70.52 L1.66,69.88 L3.29,69.62 L3.23,68.74 L2.47,68.69 L2.17,68.07 L2.75,68.03 L2.88,66.77 L2.08,66.06 L1.91,65.46 L0.60,65.13 L0.47,64.13 L1.83,63.80 L1.88,63.01 L2.21,63.21 L4.53,62.72 L4.74,61.76 L4.41,60.99 L5.82,60.50 L5.81,59.05 L2.47,58.76 L2.05,57.74 L4.90,57.87 L5.44,57.32 L6.08,57.93 L6.16,57.48 L4.86,56.34 L4.56,55.53 L4.88,54.92 L6.74,54.92 L7.59,53.96 L7.72,52.82 L6.88,52.25 L6.19,49.65 L5.27,49.91 L3.42,49.07 L2.12,47.84 L2.02,47.25 L1.34,47.28 L1.28,46.41 L0.09,45.01 L0.06,44.20 L1.12,44.20 L1.93,43.71 L2.35,44.00 L3.48,43.74 L5.05,44.62 L6.86,43.95 L7.79,44.20 L8.31,42.80 L10.23,42.28 L11.35,42.50 L11.20,44.14 L12.03,45.32 L12.71,45.39 L12.66,43.85 L13.64,43.83 L13.64,43.42 L12.13,41.38 L12.35,40.97 L13.56,41.50 L13.77,39.42 L12.90,38.41 L12.93,37.50 L12.02,35.82 L14.17,33.53 L14.95,33.31 L16.12,33.64 L18.26,33.27 L17.45,32.30 L18.15,31.73 L18.05,32.21 L18.27,31.75 L18.60,31.82 L19.37,33.12 L20.04,33.54 L22.43,31.37 L23.68,30.80 L24.87,31.49 L25.97,31.34 L29.58,30.64 L31.94,29.56 M31.94,29.56 L34.04,24.34 L34.29,22.10 L36.63,20.97 L38.46,21.61 L39.22,20.76 L40.23,20.81 M39.01,53.25 L39.38,52.30 L40.12,52.82 L40.28,52.62 L39.63,52.12 L39.81,51.66 L40.58,52.26 L39.92,51.38 L40.15,50.80 L40.98,50.45 L40.54,51.34 L41.09,51.86 L42.54,49.63 M26.21,51.43 L26.32,51.44 M26.21,51.43 L26.32,51.44 M36.42,56.13 L36.61,57.73 L36.17,59.89 L35.78,60.11 L35.37,59.61 L34.82,60.18 L35.59,61.26 L35.99,62.64 L34.81,63.56 L34.71,64.39 L33.63,64.73 L34.32,64.37 L33.98,64.42 L33.62,62.51 L34.19,62.04 L33.18,60.84 L33.01,59.44" stroke-width="0.26" stroke-opacity="0.13"/>
+</svg></div>
+    <div class="k" style="position:relative">부산 블록체인 해커톤 2026 · BUSAN RWA 트랙 · 결선</div>
+  <h1 style="font-size:48pt;line-height:1.15;margin:11mm 0 5mm;white-space:nowrap;position:relative">부산 RWA: 인프라 펀드 토큰화</h1>
+  <p style="font-size:20pt;font-weight:600;line-height:1.4;color:var(--sub);margin:0;white-space:nowrap;position:relative">부산항의 친환경 인프라를 세계 투자자가 투자하는 자산으로 만듭니다</p>
+  <div style="position:absolute;left:15mm;right:0;bottom:14mm">
+    <div style="display:grid;grid-template-columns:47mm 47mm 36mm 36mm 36mm;column-gap:6mm;align-items:end;border-bottom:0.9pt solid #9fb0be;padding-bottom:0.6mm"><div style="display:flex;justify-content:center;align-items:flex-end;opacity:1"><svg style="width:47mm;height:auto;display:block;overflow:visible" viewBox="0 0 720 440" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <defs><clipPath><rect x="150" y="290" width="70" height="0"/></clipPath></defs>
+    <circle cx="184" cy="232" r="92" fill="#dcebf3"/>
+    <g fill="#d9dee5"><circle cx="198" cy="172" r="11"/><circle cx="220" cy="150" r="15"/><circle cx="250" cy="130" r="20"/></g>
+    <g>
+      <g><rect class="ct" data-i="0" x="226" y="262" width="60" height="26" rx="3" fill="#b9c4ce"/><rect class="ct" data-i="1" x="226" y="234" width="60" height="26" rx="3" fill="#9aa8b5"/><rect class="ct" data-i="2" x="226" y="206" width="60" height="26" rx="3" fill="#d9dee5"/><rect class="ct" data-i="3" x="290" y="262" width="60" height="26" rx="3" fill="#7d93a6"/><rect class="ct" data-i="4" x="290" y="234" width="60" height="26" rx="3" fill="#b9c4ce"/><rect class="ct" data-i="5" x="290" y="206" width="60" height="26" rx="3" fill="#9aa8b5"/><rect class="ct" data-i="6" x="290" y="178" width="60" height="26" rx="3" fill="#d9dee5"/><rect class="ct" data-i="7" x="354" y="262" width="60" height="26" rx="3" fill="#d9dee5"/><rect class="ct" data-i="8" x="354" y="234" width="60" height="26" rx="3" fill="#7d93a6"/><rect class="ct" data-i="9" x="354" y="206" width="60" height="26" rx="3" fill="#b9c4ce"/><rect class="ct" data-i="10" x="354" y="178" width="60" height="26" rx="3" fill="#9aa8b5"/><rect class="ct" data-i="11" x="418" y="262" width="60" height="26" rx="3" fill="#9aa8b5"/><rect class="ct" data-i="12" x="418" y="234" width="60" height="26" rx="3" fill="#d9dee5"/><rect class="ct" data-i="13" x="418" y="206" width="60" height="26" rx="3" fill="#7d93a6"/><rect class="ct" data-i="14" x="482" y="262" width="60" height="26" rx="3" fill="#b9c4ce"/><rect class="ct" data-i="15" x="482" y="234" width="60" height="26" rx="3" fill="#9aa8b5"/><rect class="ct" data-i="16" x="482" y="206" width="60" height="26" rx="3" fill="#d9dee5"/><rect class="ct" data-i="17" x="482" y="178" width="60" height="26" rx="3" fill="#7d93a6"/><rect class="ct" data-i="18" x="546" y="262" width="60" height="26" rx="3" fill="#7d93a6"/><rect class="ct" data-i="19" x="546" y="234" width="60" height="26" rx="3" fill="#b9c4ce"/></g>
+      <rect x="164" y="196" width="40" height="94" rx="5" fill="#9aa8b5"/>
+      <rect x="164" y="196" width="40" height="94" rx="5" fill="#0d3b5c" clip-path="url(#scrClip)"/>
+      <rect x="164" y="208" width="40" height="10" fill="#fff" opacity=".85"/>
+      <rect x="58" y="170" width="96" height="120" rx="5" fill="#fff" stroke="#16202a" stroke-width="4"/>
+      <rect x="46" y="162" width="120" height="14" rx="4" fill="#16202a"/>
+      <rect x="70" y="188" width="72" height="14" rx="3" fill="#34444f"/>
+      <path d="M70,220 H142 M70,242 H142 M70,264 H142" stroke="#c4d0da" stroke-width="4"/>
+      <path d="M106,162 V136" stroke="#16202a" stroke-width="4"/><rect x="88" y="128" width="36" height="9" rx="4" fill="#16202a"/><path d="M118,162 V150" stroke="#16202a" stroke-width="4"/>
+      <path d="M30,290 H616 L700,262 L668,350 Q660,372 636,372 H66 Q44,372 40,350 Z" fill="#34444f"/>
+      <path d="M42,338 H672" stroke="#7d93a6" stroke-width="4"/>
+      <path d="M648,300 H672" stroke="#c4d0da" stroke-width="4"/>
+    </g>
+    <path class="draw" d="M0,396 Q42,380 84,396 T168,396 T252,396 T336,396 T420,396 T504,396 T588,396 T672,396" stroke="#8fa3b3" stroke-width="3"/>
+    <path class="draw" d="M40,424 Q82,408 124,424 T208,424 T292,424 T376,424 T460,424 T544,424 T628,424" stroke="#c4d0da" stroke-width="3"/>
+    <g><path d="M184,192 V96" stroke="#0d3b5c" stroke-width="3.5"/><circle cx="184" cy="192" r="6" fill="#0d3b5c"/></g>
+  </svg></div><div style="display:flex;justify-content:center;align-items:flex-end;opacity:1"><svg style="width:47mm;height:auto;display:block;overflow:visible" viewBox="0 40 720 400" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="590" cy="150" r="84" fill="#d6e9dd"/>
+<path d="M560.0,250.0 L680.0,166.0 L680.0,262.0 L560.0,346.0 Z" fill="#9aa8b5"/>
+<rect x="40" y="250" width="520" height="96" fill="#d9dee5"/>
+<rect x="40" y="336" width="520" height="10" fill="#34444f"/>
+<path d="M560.0,336.0 L680.0,252.0 L680.0,262.0 L560.0,346.0 Z" fill="#2a3842"/>
+<rect x="66" y="294" width="42" height="42" rx="2" fill="#7d93a6"/>
+<path d="M70,307 H104 M70,320 H104" stroke="#b9c4ce" stroke-width="2.5"/>
+<rect x="136" y="294" width="42" height="42" rx="2" fill="#7d93a6"/>
+<path d="M140,307 H174 M140,320 H174" stroke="#b9c4ce" stroke-width="2.5"/>
+<rect x="206" y="294" width="42" height="42" rx="2" fill="#7d93a6"/>
+<path d="M210,307 H244 M210,320 H244" stroke="#b9c4ce" stroke-width="2.5"/>
+<rect x="276" y="294" width="42" height="42" rx="2" fill="#7d93a6"/>
+<path d="M280,307 H314 M280,320 H314" stroke="#b9c4ce" stroke-width="2.5"/>
+<rect x="346" y="294" width="42" height="42" rx="2" fill="#7d93a6"/>
+<path d="M350,307 H384 M350,320 H384" stroke="#b9c4ce" stroke-width="2.5"/>
+<rect x="416" y="294" width="42" height="42" rx="2" fill="#7d93a6"/>
+<path d="M420,307 H454 M420,320 H454" stroke="#b9c4ce" stroke-width="2.5"/>
+<rect x="486" y="294" width="42" height="42" rx="2" fill="#7d93a6"/>
+<path d="M490,307 H524 M490,320 H524" stroke="#b9c4ce" stroke-width="2.5"/>
+<path d="M30.2,252.5 L562.6,252.5 L689.8,163.5 L157.4,163.5 Z" fill="#b9c4ce"/>
+<path d="M30.2,252.5 L562.6,252.5 L562.6,262.5 L30.2,262.5 Z" fill="#7d93a6"/>
+<path d="M562.6,252.5 L689.8,163.5 L689.8,173.5 L562.6,262.5 Z" fill="#566f82"/>
+<path d="M66.4,242.4 L118.4,242.4 L145.6,223.4 L93.6,223.4 Z" fill="#1f7a4d"/>
+<path d="M92.4,242.4 L119.6,223.4" stroke="#4f9a74" stroke-width="1.5"/>
+<path d="M128.8,242.4 L180.8,242.4 L208.0,223.4 L156.0,223.4 Z" fill="#1f7a4d"/>
+<path d="M154.8,242.4 L182.0,223.4" stroke="#4f9a74" stroke-width="1.5"/>
+<path d="M191.2,242.4 L243.2,242.4 L270.4,223.4 L218.4,223.4 Z" fill="#1f7a4d"/>
+<path d="M217.2,242.4 L244.4,223.4" stroke="#4f9a74" stroke-width="1.5"/>
+<path d="M253.6,242.4 L305.6,242.4 L332.8,223.4 L280.8,223.4 Z" fill="#1f7a4d"/>
+<path d="M279.6,242.4 L306.8,223.4" stroke="#4f9a74" stroke-width="1.5"/>
+<path d="M316.0,242.4 L368.0,242.4 L395.2,223.4 L343.2,223.4 Z" fill="#1f7a4d"/>
+<path d="M342.0,242.4 L369.2,223.4" stroke="#4f9a74" stroke-width="1.5"/>
+<path d="M378.4,242.4 L430.4,242.4 L457.6,223.4 L405.6,223.4 Z" fill="#1f7a4d"/>
+<path d="M404.4,242.4 L431.6,223.4" stroke="#4f9a74" stroke-width="1.5"/>
+<path d="M440.8,242.4 L492.8,242.4 L520.0,223.4 L468.0,223.4 Z" fill="#1f7a4d"/>
+<path d="M466.8,242.4 L494.0,223.4" stroke="#4f9a74" stroke-width="1.5"/>
+<path d="M503.2,242.4 L555.2,242.4 L582.4,223.4 L530.4,223.4 Z" fill="#1f7a4d"/>
+<path d="M529.2,242.4 L556.4,223.4" stroke="#4f9a74" stroke-width="1.5"/>
+<path d="M102.0,217.5 L154.0,217.5 L181.2,198.5 L129.2,198.5 Z" fill="#1f7a4d"/>
+<path d="M128.0,217.5 L155.2,198.5" stroke="#4f9a74" stroke-width="1.5"/>
+<path d="M164.4,217.5 L216.4,217.5 L243.6,198.5 L191.6,198.5 Z" fill="#1f7a4d"/>
+<path d="M190.4,217.5 L217.6,198.5" stroke="#4f9a74" stroke-width="1.5"/>
+<path d="M226.8,217.5 L278.8,217.5 L306.0,198.5 L254.0,198.5 Z" fill="#1f7a4d"/>
+<path d="M252.8,217.5 L280.0,198.5" stroke="#4f9a74" stroke-width="1.5"/>
+<path d="M289.2,217.5 L341.2,217.5 L368.4,198.5 L316.4,198.5 Z" fill="#1f7a4d"/>
+<path d="M315.2,217.5 L342.4,198.5" stroke="#4f9a74" stroke-width="1.5"/>
+<path d="M351.6,217.5 L403.6,217.5 L430.8,198.5 L378.8,198.5 Z" fill="#1f7a4d"/>
+<path d="M377.6,217.5 L404.8,198.5" stroke="#4f9a74" stroke-width="1.5"/>
+<path d="M414.0,217.5 L466.0,217.5 L493.2,198.5 L441.2,198.5 Z" fill="#1f7a4d"/>
+<path d="M440.0,217.5 L467.2,198.5" stroke="#4f9a74" stroke-width="1.5"/>
+<path d="M476.4,217.5 L528.4,217.5 L555.6,198.5 L503.6,198.5 Z" fill="#1f7a4d"/>
+<path d="M502.4,217.5 L529.6,198.5" stroke="#4f9a74" stroke-width="1.5"/>
+<path d="M538.8,217.5 L590.8,217.5 L618.0,198.5 L566.0,198.5 Z" fill="#1f7a4d"/>
+<path d="M564.8,217.5 L592.0,198.5" stroke="#4f9a74" stroke-width="1.5"/>
+<path d="M137.6,192.6 L189.6,192.6 L216.8,173.6 L164.8,173.6 Z" fill="#1f7a4d"/>
+<path d="M163.6,192.6 L190.8,173.6" stroke="#4f9a74" stroke-width="1.5"/>
+<path d="M200.0,192.6 L252.0,192.6 L279.2,173.6 L227.2,173.6 Z" fill="#1f7a4d"/>
+<path d="M226.0,192.6 L253.2,173.6" stroke="#4f9a74" stroke-width="1.5"/>
+<path d="M262.4,192.6 L314.4,192.6 L341.6,173.6 L289.6,173.6 Z" fill="#1f7a4d"/>
+<path d="M288.4,192.6 L315.6,173.6" stroke="#4f9a74" stroke-width="1.5"/>
+<path d="M324.8,192.6 L376.8,192.6 L404.0,173.6 L352.0,173.6 Z" fill="#1f7a4d"/>
+<path d="M350.8,192.6 L378.0,173.6" stroke="#4f9a74" stroke-width="1.5"/>
+<path d="M387.2,192.6 L439.2,192.6 L466.4,173.6 L414.4,173.6 Z" fill="#1f7a4d"/>
+<path d="M413.2,192.6 L440.4,173.6" stroke="#4f9a74" stroke-width="1.5"/>
+<path d="M449.6,192.6 L501.6,192.6 L528.8,173.6 L476.8,173.6 Z" fill="#1f7a4d"/>
+<path d="M475.6,192.6 L502.8,173.6" stroke="#4f9a74" stroke-width="1.5"/>
+<path d="M512.0,192.6 L564.0,192.6 L591.2,173.6 L539.2,173.6 Z" fill="#1f7a4d"/>
+<path d="M538.0,192.6 L565.2,173.6" stroke="#4f9a74" stroke-width="1.5"/>
+<path d="M574.4,192.6 L626.4,192.6 L653.6,173.6 L601.6,173.6 Z" fill="#1f7a4d"/>
+<path d="M600.4,192.6 L627.6,173.6" stroke="#4f9a74" stroke-width="1.5"/>
+<rect x="392" y="362" width="118" height="32" rx="3" fill="#7d93a6"/>
+<path d="M412,368 V388 M432,368 V388 M452,368 V388 M472,368 V388 M492,368 V388" stroke="#9aa8b5" stroke-width="2.5"/>
+<rect x="392" y="394" width="150" height="5" rx="2" fill="#16202a"/>
+<path d="M516,372 H534 Q540,372 542,378 L546,388 V396 H516 Z" fill="#34444f"/>
+<path d="M524,377 H534 L538,387 H524 Z" fill="#c4d0da"/>
+<circle cx="406" cy="401" r="7" fill="#16202a"/><circle cx="406" cy="401" r="2.5" fill="#9aa8b5"/>
+<circle cx="422" cy="401" r="7" fill="#16202a"/><circle cx="422" cy="401" r="2.5" fill="#9aa8b5"/>
+<circle cx="494" cy="401" r="7" fill="#16202a"/><circle cx="494" cy="401" r="2.5" fill="#9aa8b5"/>
+<circle cx="532" cy="401" r="7" fill="#16202a"/><circle cx="532" cy="401" r="2.5" fill="#9aa8b5"/>
+<path d="M20,409 H700" stroke="#8fa3b3" stroke-width="3"/>
+<path d="M60,428 H130 M170,428 H240 M280,428 H350 M390,428 H460 M500,428 H570 M610,428 H660" stroke="#c4d0da" stroke-width="3"/>
+<g><path d="M279,208 V96" stroke="#1f7a4d" stroke-width="3.5"/><circle cx="279" cy="208" r="6" fill="#fff" stroke="#1f7a4d" stroke-width="3.5"/></g>
+</svg></div><div style="display:flex;justify-content:center;align-items:flex-end;opacity:1"><svg style="width:36mm;height:auto;display:block;overflow:visible" viewBox="0 40 720 400" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="150" cy="190" r="84" fill="#d6e9dd"/>
+<rect x="468" y="252" width="60" height="26" rx="3" fill="#bcd3e0"/>
+<rect x="468" y="224" width="60" height="26" rx="3" fill="#8fb3cb"/>
+<rect x="468" y="196" width="60" height="26" rx="3" fill="#dbe7ee"/>
+<rect x="532" y="252" width="60" height="26" rx="3" fill="#5f8fb0"/>
+<rect x="532" y="224" width="60" height="26" rx="3" fill="#bcd3e0"/>
+<rect x="532" y="196" width="60" height="26" rx="3" fill="#8fb3cb"/>
+<rect x="532" y="168" width="60" height="26" rx="3" fill="#dbe7ee"/>
+<rect x="596" y="252" width="60" height="26" rx="3" fill="#dbe7ee"/>
+<rect x="596" y="224" width="60" height="26" rx="3" fill="#5f8fb0"/>
+<rect x="412" y="196" width="40" height="84" rx="5" fill="#8fb3cb"/><rect x="412" y="208" width="40" height="10" fill="#fff" opacity=".85"/>
+<rect x="318" y="176" width="84" height="104" rx="5" fill="#fff" stroke="#16202a" stroke-width="4"/>
+<rect x="306" y="168" width="108" height="14" rx="4" fill="#16202a"/>
+<rect x="330" y="194" width="60" height="14" rx="3" fill="#34444f"/>
+<path d="M330,226 H390 M330,248 H390" stroke="#c4d0da" stroke-width="4"/>
+<path d="M360,168 V142" stroke="#16202a" stroke-width="4"/><rect x="342" y="134" width="36" height="9" rx="4" fill="#16202a"/>
+<path d="M292,280 H636 L706,256 L680,350 Q672,372 648,372 H324 Q302,372 298,350 Z" fill="#34444f"/>
+<path d="M299,338 H683" stroke="#5f8fb0" stroke-width="4"/>
+<rect x="318" y="296" width="26" height="22" rx="3" fill="#dfe6ec"/><circle cx="331" cy="307" r="5" fill="#1f7a4d"/>
+<rect x="14" y="300" width="244" height="100" fill="#bcd3e0"/>
+<rect x="14" y="300" width="244" height="12" fill="#34444f"/>
+<rect x="246" y="312" width="12" height="88" fill="#5f8fb0"/>
+<rect x="254" y="322" width="12" height="40" rx="4" fill="#16202a"/>
+<path d="M40,340 H220 M40,366 H220" stroke="#8fb3cb" stroke-width="3"/>
+<path d="M214,300 V286 H208 V278 H234 V286 H228 V300 Z" fill="#16202a"/>
+<rect x="92" y="170" width="92" height="130" rx="6" fill="#1f7a4d"/>
+<rect x="84" y="162" width="108" height="14" rx="4" fill="#34444f"/>
+<rect x="104" y="188" width="68" height="62" rx="4" fill="#dfe6ec"/>
+<circle cx="138" cy="219" r="22" fill="#1f7a4d"/><path d="M141.4,202.9 L128.8,221.3 L136.8,221.3 L134.6,235.1 L147.2,216.7 L139.2,216.7 Z" fill="#fff"/>
+<path d="M104,266 H172 M104,280 H150" stroke="#9fb0be" stroke-width="4"/>
+<path d="M184,268 C226,268 232,300 262,318 S310,326 322,308" stroke="#1f7a4d" stroke-width="6"/>
+<rect x="178" y="259" width="14" height="18" rx="3" fill="#16202a"/>
+<path d="M250,396 Q292,380 334,396 T418,396 T502,396 T586,396 T670,396" stroke="#8fa3b3" stroke-width="3"/>
+<path d="M40,424 Q82,408 124,424 T208,424 T292,424 T376,424 T460,424 T544,424 T628,424" stroke="#c4d0da" stroke-width="3"/>
+</svg></div><div style="display:flex;justify-content:center;align-items:flex-end;opacity:1"><svg style="width:36mm;height:auto;display:block;overflow:visible" viewBox="0 40 720 400" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="572" cy="170" r="84" fill="#dfe6ec"/>
+<rect x="166" y="367" width="96" height="40" rx="3" fill="#bcd3e0"/>
+<path d="M190,375 V399 M214,375 V399 M238,375 V399" stroke="#fff" stroke-width="2.5" opacity=".45"/>
+<rect x="166" y="325" width="96" height="40" rx="3" fill="#5f8fb0"/>
+<path d="M190,333 V357 M214,333 V357 M238,333 V357" stroke="#fff" stroke-width="2.5" opacity=".45"/>
+<rect x="166" y="283" width="96" height="40" rx="3" fill="#dbe7ee"/>
+<path d="M190,291 V315 M214,291 V315 M238,291 V315" stroke="#fff" stroke-width="2.5" opacity=".45"/>
+<rect x="266" y="367" width="96" height="40" rx="3" fill="#8fb3cb"/>
+<path d="M290,375 V399 M314,375 V399 M338,375 V399" stroke="#fff" stroke-width="2.5" opacity=".45"/>
+<rect x="366" y="367" width="96" height="40" rx="3" fill="#dbe7ee"/>
+<path d="M390,375 V399 M414,375 V399 M438,375 V399" stroke="#fff" stroke-width="2.5" opacity=".45"/>
+<rect x="366" y="325" width="96" height="40" rx="3" fill="#8fb3cb"/>
+<path d="M390,333 V357 M414,333 V357 M438,333 V357" stroke="#fff" stroke-width="2.5" opacity=".45"/>
+<rect x="466" y="367" width="96" height="40" rx="3" fill="#5f8fb0"/>
+<path d="M490,375 V399 M514,375 V399 M538,375 V399" stroke="#fff" stroke-width="2.5" opacity=".45"/>
+<rect x="466" y="325" width="96" height="40" rx="3" fill="#dbe7ee"/>
+<path d="M490,333 V357 M514,333 V357 M538,333 V357" stroke="#fff" stroke-width="2.5" opacity=".45"/>
+<rect x="466" y="283" width="96" height="40" rx="3" fill="#8fb3cb"/>
+<path d="M490,291 V315 M514,291 V315 M538,291 V315" stroke="#fff" stroke-width="2.5" opacity=".45"/>
+<rect x="104" y="118" width="26" height="270" fill="#0d3b5c"/>
+<rect x="78" y="382" width="78" height="14" rx="4" fill="#0d3b5c"/>
+<circle cx="92" cy="400" r="8" fill="#16202a"/><circle cx="92" cy="400" r="3" fill="#8fb3cb"/>
+<circle cx="142" cy="400" r="8" fill="#16202a"/><circle cx="142" cy="400" r="3" fill="#8fb3cb"/>
+<rect x="576" y="118" width="26" height="270" fill="#0d3b5c"/>
+<rect x="550" y="382" width="78" height="14" rx="4" fill="#0d3b5c"/>
+<circle cx="564" cy="400" r="8" fill="#16202a"/><circle cx="564" cy="400" r="3" fill="#8fb3cb"/>
+<circle cx="614" cy="400" r="8" fill="#16202a"/><circle cx="614" cy="400" r="3" fill="#8fb3cb"/>
+<path d="M130,170 L166,130 M576,170 L540,130" stroke="#0d3b5c" stroke-width="8"/>
+<rect x="80" y="96" width="546" height="30" rx="4" fill="#0d3b5c"/>
+<path d="M92,118 H614" stroke="#5f8fb0" stroke-width="4"/>
+<rect x="276" y="126" width="76" height="20" rx="4" fill="#16202a"/>
+<rect x="352" y="126" width="34" height="34" rx="4" fill="#dfe6ec" stroke="#16202a" stroke-width="4"/>
+<path d="M290,146 V222 M338,146 V222" stroke="#0d3b5c" stroke-width="3"/>
+<rect x="262" y="222" width="104" height="10" rx="3" fill="#16202a"/>
+<rect x="266" y="234" width="96" height="40" rx="3" fill="#5f8fb0"/>
+<path d="M290,242 V266 M314,242 V266 M338,242 V266" stroke="#fff" stroke-width="2.5" opacity=".45"/>
+<circle cx="117" cy="236" r="30" fill="#1f7a4d"/><path d="M121.5,215.0 L105.0,239.0 L115.5,239.0 L112.5,257.0 L129.0,233.0 L118.5,233.0 Z" fill="#fff"/>
+<rect x="18" y="356" width="38" height="52" rx="4" fill="#0d3b5c"/><rect x="12" y="350" width="50" height="10" rx="3" fill="#0d3b5c"/>
+<path d="M56,378 C72,378 70,398 82,392" stroke="#1f7a4d" stroke-width="5"/>
+<path d="M6,409 H706" stroke="#8fa3b3" stroke-width="3"/>
+<path d="M60,428 H130 M170,428 H240 M280,428 H350 M390,428 H460 M500,428 H570 M610,428 H660" stroke="#c4d0da" stroke-width="3"/>
+</svg></div><div style="display:flex;justify-content:center;align-items:flex-end;opacity:1"><svg style="width:36mm;height:auto;display:block;overflow:visible" viewBox="0 40 720 400" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="596" cy="150" r="84" fill="#d6e9dd"/>
+<path d="M210,264 H602 L654,246 H262 Z" fill="#dfe6ec"/>
+<path d="M296,214 V252" stroke="#7d93a6" stroke-width="5"/>
+<path d="M236,252 V264" stroke="#34444f" stroke-width="5"/>
+<path d="M452,214 V252" stroke="#7d93a6" stroke-width="5"/>
+<path d="M392,252 V264" stroke="#34444f" stroke-width="5"/>
+<path d="M608,214 V252" stroke="#7d93a6" stroke-width="5"/>
+<path d="M548,252 V264" stroke="#34444f" stroke-width="5"/>
+<path d="M196,250 H588 L648,208 H256 Z" fill="#1f7a4d"/>
+<path d="M252.0,250 L312.0,208 M308.0,250 L368.0,208 M364.0,250 L424.0,208 M420.0,250 L480.0,208 M476.0,250 L536.0,208 M532.0,250 L592.0,208 M226.0,229.0 H618.0" stroke="#4f9a74" stroke-width="2"/>
+<path d="M196,250 H588 V257 H196 Z" fill="#34444f"/>
+<path d="M588,250 L648,208 V215 L588,257 Z" fill="#2a3842"/>
+<path d="M132,332 H524 L576,314 H184 Z" fill="#dfe6ec"/>
+<path d="M218,282 V320" stroke="#7d93a6" stroke-width="5"/>
+<path d="M158,320 V332" stroke="#34444f" stroke-width="5"/>
+<path d="M374,282 V320" stroke="#7d93a6" stroke-width="5"/>
+<path d="M314,320 V332" stroke="#34444f" stroke-width="5"/>
+<path d="M530,282 V320" stroke="#7d93a6" stroke-width="5"/>
+<path d="M470,320 V332" stroke="#34444f" stroke-width="5"/>
+<path d="M118,318 H510 L570,276 H178 Z" fill="#1f7a4d"/>
+<path d="M174.0,318 L234.0,276 M230.0,318 L290.0,276 M286.0,318 L346.0,276 M342.0,318 L402.0,276 M398.0,318 L458.0,276 M454.0,318 L514.0,276 M148.0,297.0 H540.0" stroke="#4f9a74" stroke-width="2"/>
+<path d="M118,318 H510 V325 H118 Z" fill="#34444f"/>
+<path d="M510,318 L570,276 V283 L510,325 Z" fill="#2a3842"/>
+<path d="M54,400 H446 L498,382 H106 Z" fill="#dfe6ec"/>
+<path d="M140,350 V388" stroke="#7d93a6" stroke-width="5"/>
+<path d="M80,388 V400" stroke="#34444f" stroke-width="5"/>
+<path d="M296,350 V388" stroke="#7d93a6" stroke-width="5"/>
+<path d="M236,388 V400" stroke="#34444f" stroke-width="5"/>
+<path d="M452,350 V388" stroke="#7d93a6" stroke-width="5"/>
+<path d="M392,388 V400" stroke="#34444f" stroke-width="5"/>
+<path d="M40,386 H432 L492,344 H100 Z" fill="#1f7a4d"/>
+<path d="M96.0,386 L156.0,344 M152.0,386 L212.0,344 M208.0,386 L268.0,344 M264.0,386 L324.0,344 M320.0,386 L380.0,344 M376.0,386 L436.0,344 M70.0,365.0 H462.0" stroke="#4f9a74" stroke-width="2"/>
+<path d="M40,386 H432 V393 H40 Z" fill="#34444f"/>
+<path d="M432,386 L492,344 V351 L432,393 Z" fill="#2a3842"/>
+<rect x="560" y="336" width="70" height="72" rx="5" fill="#5d7385"/><rect x="552" y="328" width="86" height="12" rx="4" fill="#34444f"/>
+<rect x="572" y="352" width="46" height="34" rx="3" fill="#dfe6ec"/><path d="M597.9,355.7 L587.4,370.9 L594.0,370.9 L592.1,382.3 L602.6,367.1 L596.0,367.1 Z" fill="#1f7a4d"/>
+<path d="M20,409 H700" stroke="#8fa3b3" stroke-width="3"/>
+<path d="M60,428 H130 M170,428 H240 M280,428 H350 M390,428 H460 M500,428 H570 M610,428 H660" stroke="#c4d0da" stroke-width="3"/>
+</svg></div></div>
+    <div style="display:grid;grid-template-columns:47mm 47mm 36mm 36mm 36mm;column-gap:6mm;margin-top:3mm"><div style="text-align:center;font-size:12pt;font-weight:700;color:#0d3b5c;white-space:nowrap">선박 환경 설비 리스채권</div><div style="text-align:center;font-size:12pt;font-weight:700;color:#1f7a4d;white-space:nowrap">부산신항 창고 지붕 태양광</div><div style="text-align:center;font-size:12pt;font-weight:700;color:#34444f;white-space:nowrap">육상 전원 설비</div><div style="text-align:center;font-size:12pt;font-weight:700;color:#34444f;white-space:nowrap">전동화 하역 장비</div><div style="text-align:center;font-size:12pt;font-weight:700;color:#34444f;white-space:nowrap">유휴부지 태양광</div></div>
+  </div>
+  <div class="foot"><span></span><span style="display:none">0 / 0</span></div>
+</section>
+
+
+<section class="s">
+  <div class="k">문제</div>
+  <h2>부산 실물자산 토큰화의 세 가지 문제</h2>
+  <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4mm"><div class="card"><div class="tag">문제 1 · 먼저 살 주체</div><div class="ct">자산을 먼저 사 줄 주체가 필요합니다</div><div class="cb">설비든 발전소든 누군가 먼저<br>사거나 지어야 합니다.<br>토큰증권 발행은 그다음입니다.</div></div><div class="card"><div class="tag">문제 2 · 규모</div><div class="ct">소규모 발행으로는 사업성이 나오지 않습니다</div><div style="font-size:10.5pt;color:var(--sub);margin-top:1.2mm">30억&nbsp;원을 발행하면</div><div style="display:flex;align-items:center;gap:2mm;margin-top:1.3mm"><div style="width:13mm;height:4.5mm;border-radius:1mm;background:#0d3b5c"></div><span style="font-size:10.5pt;font-weight:700;color:var(--navy);white-space:nowrap">수수료 수입 · 6천만&nbsp;원</span></div><div style="display:flex;align-items:center;gap:2mm;margin-top:1.3mm"><div style="width:24mm;height:4.5mm;border-radius:1mm;background:#b9cfdd"></div><span style="font-size:10.5pt;font-weight:700;color:var(--navy);white-space:nowrap">법률 자문 등 비용 · 1억&nbsp;원 이상</span></div><div class="cb" style="margin-top:2mm">수백억&nbsp;원은 돼야 한다는 견해입니다.</div></div><div class="card"><div class="tag">문제 3 · 해외 투자자</div><div class="ct">해외 투자자는 자기 지갑으로<br>살 수 없습니다</div><div style="margin:1mm 0 2mm;white-space:nowrap"><span class="pill st2">국내 증권 계좌</span> <span class="pill" style="border:1pt dashed #8a97a5;color:#566373">해외 지갑 ✕</span></div><div class="cb">국내 토큰증권은 국내 증권 계좌에만<br>기록됩니다(2027년 2월 시행).<br>지갑으로 팔려면 해외 발행이 필요합니다.</div></div></div>
+  <div style="margin-top:2.5mm;background:#0d3b5c;border-radius:4mm;padding:2.6mm 3.5mm"><div style="display:flex;align-items:stretch"><div style="flex:1;border-radius:3mm;padding:2.6mm 5mm;background:rgba(255,255,255,.1);color:#fff"><div style="font-size:9.5pt;font-weight:700;letter-spacing:.06em;color:#9fc3d8">근거 · 금융위원회 회신 (2026년 8월)</div><div style="font-size:14pt;font-weight:700;margin-top:.8mm">MMF를 담은 역외 펀드의 토큰</div><div style="font-size:10.5pt;line-height:1.45;margin-top:1mm;color:#d5e3ec">역외 기관이 해외 투자자에게만 판매하는 구조는<br>전자증권법 적용 대상이 아닌 것으로 판단</div></div><div style="font-size:22pt;font-weight:700;color:#fff;padding:0 3mm;align-self:center">→</div><div style="flex:1;border-radius:3mm;padding:2.6mm 5mm;background:#fff;color:#16202a"><div style="font-size:9.5pt;font-weight:700;letter-spacing:.06em;color:#0d3b5c">이 설계</div><div style="font-size:14pt;font-weight:700;margin-top:.8mm">같은 구조에 실물자산 펀드를 담음</div><div style="font-size:10.5pt;line-height:1.45;margin-top:1mm;color:#566373">회신의 전제에 맞춰 설계했고, 법령해석은 다음 단계에서 확인</div></div></div>
+  <div class="foot"><span>문제 1·2는 선박 설비 토큰증권 사례 발표(2026년 10월 금융포럼, CEO스코어데일리 2026-10-22), 문제 3은 개정 전자증권법 제22조 · 금융위원회 법령해석 회신 260142</span><span>2 / 17</span></div>
+</section>
+
+
+<section class="s">
+  <div class="k">구조</div>
+  <h2>해외 투자자가 부산 인프라 펀드에 투자하는 구조</h2>
+  <div style="position:relative;width:226mm;height:70mm">
+    <!-- 나라 머리말 -->
+    <div style="position:absolute;top:0;left:0;width:32mm;font-size:11pt;line-height:5mm;font-weight:700;color:var(--sub)">해외</div>
+    <div style="position:absolute;top:0;left:58mm;width:32mm;font-size:11pt;line-height:5mm;font-weight:700;color:var(--sub);white-space:nowrap">싱가포르 (후보)</div>
+    <div style="position:absolute;top:0;left:116mm;width:32mm;font-size:11pt;line-height:5mm;font-weight:700;color:var(--sub)">한국</div>
+    <div style="position:absolute;top:0;left:174mm;width:52mm;font-size:11pt;line-height:5mm;font-weight:700;color:var(--sub);white-space:nowrap">부산항 · 부산신항</div>
+
+    <!-- 솔라나 띠: 해외 투자자와 역외 SPC 사이 구간 -->
+    <div style="position:absolute;left:32.8mm;top:8mm;width:24.4mm;height:34mm;background:#eef2f5;border-radius:2mm"></div>
+    <div style="position:absolute;left:32mm;top:20mm;width:26mm;text-align:center;font-size:11pt;line-height:5mm;font-weight:700;color:var(--sub);white-space:nowrap">솔라나에서<br>처리</div>
+
+    <!-- 돈이 지나가는 주체 넷 -->
+    <div style="position:absolute;left:0;top:6mm;width:32mm;height:38mm;background:#fff;border:1.3pt solid #16202a;border-radius:2.4mm;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center"><div style="font-size:15pt;font-weight:700;line-height:1.3;white-space:nowrap;letter-spacing:-.02em">해외 투자자</div><div style="font-size:12pt;color:var(--sub);line-height:1.35;margin-top:1mm">전문투자자</div></div>
+    <div style="position:absolute;left:58mm;top:6mm;width:32mm;height:38mm;background:#fff;border:1.3pt solid #16202a;border-radius:2.4mm;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center"><div style="font-size:15pt;font-weight:700;line-height:1.3;white-space:nowrap;letter-spacing:-.02em">역외 SPC</div><div style="font-size:12pt;color:var(--sub);line-height:1.35;margin-top:1mm">운용사가<br>토큰 발행</div></div>
+    <div style="position:absolute;left:116mm;top:6mm;width:32mm;height:38mm;background:#fff;border:1.3pt solid #16202a;border-radius:2.4mm;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center"><div style="font-size:15pt;font-weight:700;line-height:1.3;white-space:nowrap;letter-spacing:-.02em">국내 펀드</div><div style="font-size:12pt;color:var(--sub);line-height:1.35;margin-top:1mm">수익증권 발행</div></div>
+    <div style="position:absolute;left:174mm;top:6mm;width:52mm;height:38mm;background:#fff;border:1.3pt solid #16202a;border-radius:2.4mm;padding:1.6mm;gap:1.2mm;display:flex;flex-direction:column">
+      <div style="flex:1.45;background:#e8f1f6;border-left:1.8mm solid #0d3b5c;border-radius:1.2mm;padding:0 1mm 0 2.2mm;display:flex;flex-direction:column;justify-content:center"><div style="font-size:14pt;font-weight:700;line-height:1.3;white-space:nowrap"><span style="font-size:11pt;color:#0d3b5c">자산 1</span> 리스채권</div><div style="font-size:12pt;color:var(--sub);line-height:1.3;letter-spacing:-.02em;white-space:nowrap">리스회사가 설비를<br>사서 선사에 리스</div></div>
+      <div style="flex:1;background:#e6f2ea;border-left:1.8mm solid #1f7a4d;border-radius:1.2mm;padding:0 1mm 0 2.2mm;display:flex;flex-direction:column;justify-content:center"><div style="font-size:14pt;font-weight:700;line-height:1.3;white-space:nowrap"><span style="font-size:11pt;color:#1f7a4d">자산 2</span> 발전 SPC 주식</div><div style="font-size:12pt;color:var(--sub);line-height:1.3;letter-spacing:-.02em;white-space:nowrap">창고 지붕 태양광</div></div>
+    </div>
+
+    <!-- 화살표: 위 = 투자금(남색, 오른쪽으로), 아래 = 수익(금색, 왼쪽으로) -->
+    <svg viewBox="0 0 226 70" style="position:absolute;left:0;top:0;width:226mm;height:70mm" xmlns="http://www.w3.org/2000/svg">
+      <g stroke="#0d3b5c" stroke-width="1" fill="#0d3b5c">
+        <line x1="32" y1="16" x2="55.1" y2="16"/><polygon stroke="none" points="54.6,13.9 58,16 54.6,18.1"/>
+        <line x1="90" y1="16" x2="113.1" y2="16"/><polygon stroke="none" points="112.6,13.9 116,16 112.6,18.1"/>
+        <line x1="148" y1="16" x2="171.1" y2="16"/><polygon stroke="none" points="170.6,13.9 174,16 170.6,18.1"/>
+      </g>
+      <g stroke="#b07a12" stroke-width="1" fill="#b07a12">
+        <line x1="174" y1="34" x2="150.9" y2="34"/><polygon stroke="none" points="151.4,31.9 148,34 151.4,36.1"/>
+        <line x1="116" y1="34" x2="92.9" y2="34"/><polygon stroke="none" points="93.4,31.9 90,34 93.4,36.1"/>
+        <line x1="58" y1="34" x2="34.9" y2="34"/><polygon stroke="none" points="35.4,31.9 32,34 35.4,36.1"/>
+      </g>
+      <!-- 칩을 큰 상자에 매다는 선 -->
+      <g stroke="#b9c2cc" stroke-width="0.35">
+        <line x1="74" y1="44" x2="74" y2="47.5"/>
+        <line x1="132" y1="44" x2="132" y2="47.5"/>
+      </g>
+      <!-- 범례 -->
+      <g stroke="#0d3b5c" stroke-width="1" fill="#0d3b5c"><line x1="0" y1="51.5" x2="8.6" y2="51.5"/><polygon stroke="none" points="8.1,49.4 11.5,51.5 8.1,53.6"/></g>
+      <g stroke="#b07a12" stroke-width="1" fill="#b07a12"><line x1="11.5" y1="59.5" x2="2.9" y2="59.5"/><polygon stroke="none" points="3.4,57.4 0,59.5 3.4,61.6"/></g>
+    </svg>
+
+    <!-- 화살표 이름 -->
+    <div style="position:absolute;left:32mm;top:9.6mm;width:26mm;text-align:center;font-size:12pt;line-height:4.6mm;font-weight:700;color:#0d3b5c;white-space:nowrap">토큰 청약</div>
+    <div style="position:absolute;left:90mm;top:9.6mm;width:26mm;text-align:center;font-size:12pt;line-height:4.6mm;font-weight:700;color:#0d3b5c;white-space:nowrap;letter-spacing:-.02em">수익증권 청약</div>
+    <div style="position:absolute;left:148mm;top:9.6mm;width:26mm;text-align:center;font-size:12pt;line-height:4.6mm;font-weight:700;color:#0d3b5c;white-space:nowrap">자산 매입</div>
+    <div style="position:absolute;left:32mm;top:36.6mm;width:26mm;text-align:center;font-size:12pt;line-height:4.6mm;font-weight:700;color:#b07a12;white-space:nowrap">분배</div>
+    <div style="position:absolute;left:90mm;top:36.6mm;width:26mm;text-align:center;font-size:12pt;line-height:4.6mm;font-weight:700;color:#b07a12;white-space:nowrap">분배금</div>
+    <div style="position:absolute;left:148mm;top:36.6mm;width:26mm;text-align:center;font-size:12pt;line-height:4.6mm;font-weight:700;color:#b07a12;white-space:nowrap;letter-spacing:-.02em">리스료 · 배당</div>
+
+    <!-- 범례 글자 -->
+    <div style="position:absolute;left:14mm;top:49mm;font-size:12pt;line-height:5mm;font-weight:700;color:#0d3b5c;white-space:nowrap">투자금</div>
+    <div style="position:absolute;left:14mm;top:57mm;font-size:12pt;line-height:5mm;font-weight:700;color:#b07a12;white-space:nowrap">수익</div>
+
+    <!-- 확인·서명·보고만 하는 주체: 칩 -->
+    <div style="position:absolute;left:46mm;top:47.5mm;width:max-content;display:flex;flex-direction:column;gap:1.2mm;font-size:11pt;line-height:1.3;color:var(--sub);white-space:nowrap">
+      <div style="background:#eef2f5;border-radius:1.6mm;padding:.8mm 2.4mm"><b style="color:var(--ink)">SPC 수탁기관</b> · 발행 한도 서명</div>
+      <div style="background:#eef2f5;border-radius:1.6mm;padding:.8mm 2.4mm"><b style="color:var(--ink)">토큰화 파트너</b> · 지갑 승인</div>
+    </div>
+    <div style="position:absolute;left:98.5mm;top:47.5mm;width:max-content;display:flex;flex-direction:column;gap:1.2mm;font-size:11pt;line-height:1.3;color:var(--sub);white-space:nowrap">
+      <div style="background:#eef2f5;border-radius:1.6mm;padding:.8mm 2.4mm"><b style="color:var(--ink)">국내 운용사</b> · 펀드 운용 (예: DB자산운용)</div>
+      <div style="background:#eef2f5;border-radius:1.6mm;padding:.8mm 2.4mm"><b style="color:var(--ink)">국내 판매사</b> · 선순위 판매 (예: DB증권)</div>
+      <div style="background:#eef2f5;border-radius:1.6mm;padding:.8mm 2.4mm"><b style="color:var(--ink)">보고 기관</b> · 설비 실적 보고</div>
+    </div>
+  </div>
+  <div class="row c3" style="margin-top:2.5mm;grid-template-columns:79mm 77.5mm minmax(0,1fr)"><div class="card" style="padding:2mm 3mm"><span class="tag" style="font-size:11pt">문제 1의 답 · 먼저 살 주체</span><div style="font-size:12pt;line-height:1.38;margin-top:.4mm">리스회사가 먼저 사거나 개발사가 먼저 짓고,<br>펀드는 그 뒤에 매입합니다</div></div><div class="card" style="padding:2mm 3mm"><span class="tag" style="font-size:11pt">문제 2의 답 · 규모</span><div style="font-size:12pt;line-height:1.38;margin-top:.4mm">리스채권은 여러 선사분을 편입하고,<br>지붕 태양광은 한 사업이 300억&nbsp;원입니다</div></div><div class="card" style="padding:2mm 3mm"><span class="tag" style="font-size:11pt">문제 3의 답 · 해외 투자자</span><div style="font-size:12pt;line-height:1.38;margin-top:.4mm">토큰은 역외 SPC가<br>해외에서 발행합니다</div></div></div>
+  <div class="foot"><span>국내 금융사는 역외 SPC에 출자하지 않습니다 · 회사 이름은 역할을 보여 주는 예입니다</span><span>3 / 17</span></div>
+</section>
+
+
+<section class="s">
+  <div class="k">제도 대응 · MMF 토큰에 대한 금융위원회 법령해석 회신 (2026년 8월)</div>
+  <h2>금융위원회 회신의 조건 네 가지와 대응</h2>
+  <div style="display:flex;margin-bottom:2mm"><div class="tag" style="flex:0 0 82mm">금융위원회 회신(260142)의 조건</div><div style="flex:0 0 11mm"></div><div class="tag">이 설계</div></div><div style="display:flex;align-items:stretch;margin-bottom:1.8mm"><div style="flex:0 0 82mm;background:#eef2f5;border-radius:2.2mm;padding:1.5mm 3.5mm;font-size:11.5pt;line-height:1.38;display:flex;align-items:center;gap:2.5mm"><span style="display:inline-block;width:5.5mm;height:5.5mm;border-radius:50%;background:var(--navy);color:#fff;font-size:9.5pt;font-weight:700;text-align:center;line-height:5.5mm;flex:none">1</span><div>발행인은 국내 금융사와<br>이해관계가 없는 역외 기관</div></div><div class="ar" style="font-size:15pt;padding:0 2.5mm">→</div><div style="flex:1;border:0.9pt solid var(--navy);border-radius:2.2mm;padding:1.5mm 3.5mm;font-size:11.5pt;line-height:1.38;display:flex;justify-content:space-between;align-items:center;gap:3mm"><span>역외 SPC가 국내 판매사·운용사의 계열이 되지 않고,<br>국내 금융사가 출자하지 않도록 설계했습니다</span><span class="pill st1" style="white-space:nowrap">설계에 반영</span></div></div><div style="display:flex;align-items:stretch;margin-bottom:1.8mm"><div style="flex:0 0 82mm;background:#eef2f5;border-radius:2.2mm;padding:1.5mm 3.5mm;font-size:11.5pt;line-height:1.38;display:flex;align-items:center;gap:2.5mm"><span style="display:inline-block;width:5.5mm;height:5.5mm;border-radius:50%;background:var(--navy);color:#fff;font-size:9.5pt;font-weight:700;text-align:center;line-height:5.5mm;flex:none">2</span><div>역외 법에 따른 역외 펀드의 증권을 토큰으로 발행</div></div><div class="ar" style="font-size:15pt;padding:0 2.5mm">→</div><div style="flex:1;border:0.9pt solid var(--navy);border-radius:2.2mm;padding:1.5mm 3.5mm;font-size:11.5pt;line-height:1.38;display:flex;justify-content:space-between;align-items:center;gap:3mm"><span>토큰을 역외 펀드(기본안: 싱가포르 VCC 하위펀드)의 증권으로 설계했습니다</span><span class="pill st1" style="white-space:nowrap">설계에 반영</span></div></div><div style="display:flex;align-items:stretch;margin-bottom:1.8mm"><div style="flex:0 0 82mm;background:#eef2f5;border-radius:2.2mm;padding:1.5mm 3.5mm;font-size:11.5pt;line-height:1.38;display:flex;align-items:center;gap:2.5mm"><span style="display:inline-block;width:5.5mm;height:5.5mm;border-radius:50%;background:var(--navy);color:#fff;font-size:9.5pt;font-weight:700;text-align:center;line-height:5.5mm;flex:none">3</span><div>사모 방식으로 역외 투자자에게만 판매</div></div><div class="ar" style="font-size:15pt;padding:0 2.5mm">→</div><div style="flex:1;border:0.9pt solid var(--navy);border-radius:2.2mm;padding:1.5mm 3.5mm;font-size:11.5pt;line-height:1.38;display:flex;justify-content:space-between;align-items:center;gap:3mm"><span>자격을 확인받은 해외 전문투자자의 지갑만<br>청약할 수 있습니다</span><span class="pill st2" style="white-space:nowrap">프로그램으로 구현</span></div></div><div style="display:flex;align-items:stretch;margin-bottom:1.8mm"><div style="flex:0 0 82mm;background:#eef2f5;border-radius:2.2mm;padding:1.5mm 3.5mm;font-size:11.5pt;line-height:1.38;display:flex;align-items:center;gap:2.5mm"><span style="display:inline-block;width:5.5mm;height:5.5mm;border-radius:50%;background:var(--navy);color:#fff;font-size:9.5pt;font-weight:700;text-align:center;line-height:5.5mm;flex:none">4</span><div>국내 거주자에 대한 재판매를<br>기술적·계약적으로 금지</div></div><div class="ar" style="font-size:15pt;padding:0 2.5mm">→</div><div style="flex:1;border:0.9pt solid var(--navy);border-radius:2.2mm;padding:1.5mm 3.5mm;font-size:11.5pt;line-height:1.38;display:flex;justify-content:space-between;align-items:center;gap:3mm"><span>승인된 지갑 사이의 이전만 실행하고,<br>한국 거주자 지갑의 승인은 거절합니다</span><span class="pill st2" style="white-space:nowrap">기술적 차단 구현</span></div></div><div style="display:flex;align-items:stretch;margin-bottom:1.8mm"><div style="flex:0 0 82mm;background:#eef2f5;border-radius:2.2mm;padding:1.5mm 3.5mm;font-size:11.5pt;line-height:1.38;display:flex;align-items:center;gap:2.5mm"><span style="display:inline-block;width:5.5mm;height:5.5mm;border-radius:50%;background:#8a5a12;color:#fff;font-size:9.5pt;font-weight:700;text-align:center;line-height:5.5mm;flex:none">5</span><div><span style="font-size:10pt;font-weight:700;color:#8a5a12;letter-spacing:.04em">회신과 다른 점</span><br>회신의 기초자산은 국내 MMF</div></div><div class="ar" style="font-size:15pt;padding:0 2.5mm">→</div><div style="flex:1;border:0.9pt solid var(--navy);border-radius:2.2mm;padding:1.5mm 3.5mm;font-size:11.5pt;line-height:1.38;display:flex;justify-content:space-between;align-items:center;gap:3mm"><span>이 설계의 기초자산은<br><span style="white-space:nowrap">국내 일반 사모펀드(실물자산 펀드)의 수익증권입니다</span></span><span class="pill st3" style="white-space:nowrap">법령해석 확인 예정</span></div></div>
+  <div class="foot"><span>출처: 금융위원회 법령해석 회신 260142 (2026-08-20) · 조문별 검토: 저장소의 조문 대응표(docs/02), 동일인성 점검표(docs/05)</span><span>4 / 17</span></div>
+</section>
+
+
+<section class="s">
+  <div class="k" style="display:flex;align-items:center;justify-content:space-between"><span><span style="display:inline-block;background:#0d3b5c;color:#fff;border-radius:1.6mm;padding:.5mm 2.6mm;margin-right:2.5mm;letter-spacing:.04em">자산 1</span><span style="color:#0d3b5c">선박 환경 설비 리스채권</span></span><span style="letter-spacing:.02em"><span style="margin-left:3mm;color:#0d3b5c;font-weight:800">배경</span><span style="margin-left:3mm;color:#7d8995;font-weight:600">구조</span><span style="margin-left:3mm;color:#7d8995;font-weight:600">수익률</span></span></div>
+  <h2>첫 자산은 선박 탈황장치(스크러버) 리스채권으로 가정했습니다</h2>
+  <div style="margin-top:1mm;border-radius:3.5mm;overflow:hidden">
+    <div style="background:#e8f1f6;display:grid;grid-template-columns:86mm 4mm minmax(0,1fr);column-gap:2.5mm;align-items:center;padding:3.6mm 6mm 4.8mm 7mm">
+      <div style="min-width:0"><svg style="width:100%;height:auto;overflow:visible;display:block" viewBox="0 40 720 400" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <defs><clipPath><rect x="150" y="290" width="70" height="0"/></clipPath></defs>
+    <circle cx="184" cy="232" r="92" fill="#dcebf3"/>
+    <g fill="#d9dee5"><circle cx="198" cy="172" r="11"/><circle cx="220" cy="150" r="15"/><circle cx="250" cy="130" r="20"/></g>
+    <g>
+      <g><rect class="ct" data-i="0" x="226" y="262" width="60" height="26" rx="3" fill="#b9c4ce"/><rect class="ct" data-i="1" x="226" y="234" width="60" height="26" rx="3" fill="#9aa8b5"/><rect class="ct" data-i="2" x="226" y="206" width="60" height="26" rx="3" fill="#d9dee5"/><rect class="ct" data-i="3" x="290" y="262" width="60" height="26" rx="3" fill="#7d93a6"/><rect class="ct" data-i="4" x="290" y="234" width="60" height="26" rx="3" fill="#b9c4ce"/><rect class="ct" data-i="5" x="290" y="206" width="60" height="26" rx="3" fill="#9aa8b5"/><rect class="ct" data-i="6" x="290" y="178" width="60" height="26" rx="3" fill="#d9dee5"/><rect class="ct" data-i="7" x="354" y="262" width="60" height="26" rx="3" fill="#d9dee5"/><rect class="ct" data-i="8" x="354" y="234" width="60" height="26" rx="3" fill="#7d93a6"/><rect class="ct" data-i="9" x="354" y="206" width="60" height="26" rx="3" fill="#b9c4ce"/><rect class="ct" data-i="10" x="354" y="178" width="60" height="26" rx="3" fill="#9aa8b5"/><rect class="ct" data-i="11" x="418" y="262" width="60" height="26" rx="3" fill="#9aa8b5"/><rect class="ct" data-i="12" x="418" y="234" width="60" height="26" rx="3" fill="#d9dee5"/><rect class="ct" data-i="13" x="418" y="206" width="60" height="26" rx="3" fill="#7d93a6"/><rect class="ct" data-i="14" x="482" y="262" width="60" height="26" rx="3" fill="#b9c4ce"/><rect class="ct" data-i="15" x="482" y="234" width="60" height="26" rx="3" fill="#9aa8b5"/><rect class="ct" data-i="16" x="482" y="206" width="60" height="26" rx="3" fill="#d9dee5"/><rect class="ct" data-i="17" x="482" y="178" width="60" height="26" rx="3" fill="#7d93a6"/><rect class="ct" data-i="18" x="546" y="262" width="60" height="26" rx="3" fill="#7d93a6"/><rect class="ct" data-i="19" x="546" y="234" width="60" height="26" rx="3" fill="#b9c4ce"/></g>
+      <rect x="164" y="196" width="40" height="94" rx="5" fill="#9aa8b5"/>
+      <rect x="164" y="196" width="40" height="94" rx="5" fill="#0d3b5c" clip-path="url(#scrClip)"/>
+      <rect x="164" y="208" width="40" height="10" fill="#fff" opacity=".85"/>
+      <rect x="58" y="170" width="96" height="120" rx="5" fill="#fff" stroke="#16202a" stroke-width="4"/>
+      <rect x="46" y="162" width="120" height="14" rx="4" fill="#16202a"/>
+      <rect x="70" y="188" width="72" height="14" rx="3" fill="#34444f"/>
+      <path d="M70,220 H142 M70,242 H142 M70,264 H142" stroke="#c4d0da" stroke-width="4"/>
+      <path d="M106,162 V136" stroke="#16202a" stroke-width="4"/><rect x="88" y="128" width="36" height="9" rx="4" fill="#16202a"/><path d="M118,162 V150" stroke="#16202a" stroke-width="4"/>
+      <path d="M30,290 H616 L700,262 L668,350 Q660,372 636,372 H66 Q44,372 40,350 Z" fill="#34444f"/>
+      <path d="M42,338 H672" stroke="#7d93a6" stroke-width="4"/>
+      <path d="M648,300 H672" stroke="#c4d0da" stroke-width="4"/>
+    </g>
+    <path class="draw" d="M0,396 Q42,380 84,396 T168,396 T252,396 T336,396 T420,396 T504,396 T588,396 T672,396" stroke="#8fa3b3" stroke-width="3"/>
+    <path class="draw" d="M40,424 Q82,408 124,424 T208,424 T292,424 T376,424 T460,424 T544,424 T628,424" stroke="#c4d0da" stroke-width="3"/>
+    <g><path d="M184,192 V96" stroke="#0d3b5c" stroke-width="3.5"/><circle cx="184" cy="192" r="6" fill="#0d3b5c"/><text x="184" y="80" font-size="38" font-weight="700" fill="#0d3b5c" stroke="none" text-anchor="middle">스크러버</text></g>
+  </svg></div>
+      <svg viewBox="0 0 10 12" style="width:3.3mm;height:4mm;display:block;align-self:start;margin-top:4.5mm"><path d="M1,1 V11 L9,6 Z" fill="#0d3b5c"/></svg>
+      <div style="min-width:0">
+        <div style="display:grid;grid-template-columns:13mm 46mm minmax(0,1fr);column-gap:3.5mm;align-items:center;background:#fff;border-radius:2.5mm;padding:0 4.5mm;height:13.4mm"><span style="font-size:11pt;font-weight:700;color:#0d3b5c;letter-spacing:.04em">규제</span><span style="font-size:22pt;font-weight:800;color:#0d3b5c;letter-spacing:-.02em;line-height:1;white-space:nowrap">0.5%</span><span style="font-size:12.5pt;line-height:1.38;color:#16202a">2020년부터 선박 연료의 황 상한 (이전 3.5%)</span></div><div style="height:4.2mm;display:flex;align-items:center;padding-left:21.5mm"><svg viewBox="0 0 12 10" style="width:4mm;height:3.3mm;display:block"><path d="M1,1 H11 L6,9 Z" fill="#0d3b5c"/></svg></div><div style="display:grid;grid-template-columns:13mm 46mm minmax(0,1fr);column-gap:3.5mm;align-items:center;background:#fff;border-radius:2.5mm;padding:0 4.5mm;height:13.4mm"><span style="font-size:11pt;font-weight:700;color:#0d3b5c;letter-spacing:.04em">보급</span><span style="font-size:22pt;font-weight:800;color:#0d3b5c;letter-spacing:-.02em;line-height:1;white-space:nowrap">약 31%</span><span style="font-size:12.5pt;line-height:1.38;color:#16202a">스크러버를 단 배 (세계 선복량)</span></div><div style="height:4.2mm;display:flex;align-items:center;padding-left:21.5mm"><svg viewBox="0 0 12 10" style="width:4mm;height:3.3mm;display:block"><path d="M1,1 H11 L6,9 Z" fill="#0d3b5c"/></svg></div><div style="display:grid;grid-template-columns:13mm 46mm minmax(0,1fr);column-gap:3.5mm;align-items:center;background:#fff;border-radius:2.5mm;padding:0 4.5mm;height:13.4mm"><span style="font-size:11pt;font-weight:700;color:#0d3b5c;letter-spacing:.04em">비용</span><span style="font-size:22pt;font-weight:800;color:#0d3b5c;letter-spacing:-.02em;line-height:1;white-space:nowrap">20억~100억<span style="font-size:13pt;font-weight:700;letter-spacing:0"> 원</span></span><span style="font-size:12.5pt;line-height:1.38;color:#16202a">한 척 설치비가 커서 리스로 설치합니다</span></div>
+      </div>
+    </div>
+    <div style="background:#0d3b5c;color:#fff;padding:4.4mm 8mm 4.2mm;position:relative">
+      <div style="position:absolute;top:0;left:119mm;width:0;height:0;border-left:5mm solid transparent;border-right:5mm solid transparent;border-top:4mm solid #e8f1f6"></div>
+      <div style="font-size:12pt;font-weight:700;letter-spacing:.04em;color:#bcd6e6">그래서 펀드가 사는 것</div>
+      <div style="font-size:27pt;font-weight:800;line-height:1.25;letter-spacing:-.01em;margin-top:.3mm;white-space:nowrap">선사가 6년간 내는 스크러버 확정 리스료를 받을 권리</div>
+      <div style="display:flex;gap:9mm;margin-top:2.6mm;padding-top:2.6mm;border-top:0.6pt solid rgba(255,255,255,.35);font-size:13pt;line-height:1.3;white-space:nowrap"><span><b style="color:#bcd6e6;margin-right:2mm">먼저 사는 쪽</b>리스회사가 설비를 먼저 삽니다</span><span><b style="color:#bcd6e6;margin-right:2mm">규모</b>여러 선사의 리스채권을 편입합니다</span></div>
+    </div>
+  </div>
+  <div class="foot"><span>출처: IMO 2020 안내, Clarksons Research(2026년 초), 뉴스토마토 2019(설치비)</span><span>5 / 17</span></div>
+</section>
+
+
+<section class="s">
+  <div class="k" style="display:flex;align-items:center;justify-content:space-between"><span><span style="display:inline-block;background:#0d3b5c;color:#fff;border-radius:1.6mm;padding:.5mm 2.6mm;margin-right:2.5mm;letter-spacing:.04em">자산 1</span><span style="color:#0d3b5c">선박 환경 설비 리스채권</span></span><span style="letter-spacing:.02em"><span style="margin-left:3mm;color:#7d8995;font-weight:600">배경</span><span style="margin-left:3mm;color:#0d3b5c;font-weight:800">구조</span><span style="margin-left:3mm;color:#7d8995;font-weight:600">수익률</span></span></div>
+  <h2>리스회사가 설비를 먼저 사고, 펀드가 그 리스채권을 매입합니다</h2>
+  <div style="position:absolute;left:0;top:0;width:256mm;height:144mm">
+    <svg viewBox="0 0 256 144" style="position:absolute;left:0;top:0;width:256mm;height:144mm" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <marker id="a6n" markerUnits="userSpaceOnUse" markerWidth="3.2" markerHeight="3.2" refX="2.9" refY="1.6" orient="auto"><path d="M0,0 L3.2,1.6 L0,3.2 Z" fill="#0d3b5c"/></marker>
+        <marker id="a6g" markerUnits="userSpaceOnUse" markerWidth="3.2" markerHeight="3.2" refX="2.9" refY="1.6" orient="auto"><path d="M0,0 L3.2,1.6 L0,3.2 Z" fill="#b07a12"/></marker>
+        <marker id="a6b" markerUnits="userSpaceOnUse" markerWidth="5" markerHeight="5" refX="4.2" refY="2.5" orient="auto"><path d="M0,0 L5,2.5 L0,5 Z" fill="#0d3b5c"/></marker>
+      </defs>
+      <line x1="70.5" y1="57.5" x2="99.5" y2="57.5" stroke="#0d3b5c" stroke-width="0.5" marker-end="url(#a6n)"/>
+      <line x1="156.5" y1="57.5" x2="185.5" y2="57.5" stroke="#b07a12" stroke-width="0.6" marker-end="url(#a6g)"/>
+      <path d="M42,72 V83.5 H214 V73.6" fill="none" stroke="#0d3b5c" stroke-width="0.9" stroke-linejoin="round" marker-end="url(#a6b)"/>
+      
+    </svg>
+
+    <div style="position:absolute;left:15mm;top:33.5mm;font-size:12.5pt;line-height:1.3;white-space:nowrap"><span style="font-size:11pt;font-weight:700;color:#0d3b5c;border:0.8pt solid #0d3b5c;border-radius:1.4mm;padding:.2mm 1.8mm;margin-right:2mm">매입 대상</span><b>리스채권</b> = 선사가 배에 단 스크러버의 리스료를 받을 권리 <span style="color:var(--sub)">· 설치 한 건 약 20억&nbsp;원</span></div>
+
+    <div style="position:absolute;left:101mm;top:42mm;width:54mm;height:30mm;border:0.9pt solid #16202a;border-radius:3mm;background:#fff;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center"><div style="font-size:16pt;font-weight:700;line-height:1.3">선사</div><div style="font-size:11.5pt;line-height:1.4;color:var(--sub);white-space:nowrap;margin-top:1mm">설비를 달고 6년 사용(가정)</div></div>
+    <div style="position:absolute;left:15mm;top:42mm;width:54mm;height:30mm;border:0.9pt solid #16202a;border-radius:3mm;background:#fff;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center"><div style="font-size:16pt;font-weight:700;line-height:1.3">리스회사</div><div style="font-size:11.5pt;line-height:1.4;color:var(--sub);white-space:nowrap;margin-top:1mm">설비를 먼저 삽니다</div></div>
+    <div style="position:absolute;left:187mm;top:42mm;width:54mm;height:30mm;border-radius:3mm;background:#0d3b5c;color:#fff;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center"><div style="font-size:16pt;font-weight:700;line-height:1.3">펀드</div><div style="font-size:11.5pt;line-height:1.4;color:#d5e3ec;white-space:nowrap;margin-top:1mm">리스료를 받을 권리 보유</div></div>
+
+    <div style="position:absolute;left:69mm;top:50mm;width:32mm;text-align:center;font-size:12pt;font-weight:700;line-height:1.3;color:#0d3b5c;white-space:nowrap">① 설비 리스</div>
+
+    <div style="position:absolute;left:155mm;top:50mm;width:32mm;text-align:center;font-size:12pt;font-weight:700;line-height:1.3;color:#b07a12;white-space:nowrap">③ 리스료</div>
+    <div style="position:absolute;left:155mm;top:59.6mm;width:32mm;text-align:center;font-size:11pt;font-weight:600;line-height:1.3;color:#b07a12;white-space:nowrap">매입 뒤 펀드로</div>
+
+    <div style="position:absolute;left:69mm;top:75mm;width:118mm;text-align:center;font-size:13pt;font-weight:800;line-height:1.3;color:#0d3b5c;white-space:nowrap"><span style="display:inline-block;background:#0d3b5c;color:#fff;border-radius:1.6mm;padding:.5mm 2.6mm;font-weight:700;margin-right:2.5mm">리스채권</span>② 펀드가 매입합니다</div>
+
+    <div style="position:absolute;left:15mm;top:89.8mm;font-size:12pt;font-weight:700;line-height:1.3;color:#0d3b5c;white-space:nowrap">펀드에 들어온 리스료(리스채권 수익률 연 8% 가정)가 나뉘는 순서</div>
+    <div style="position:absolute;left:15mm;top:97mm;width:226mm;height:23.5mm;display:flex;border-radius:2.5mm;overflow:hidden">
+      <div style="flex:70;min-width:0;background:#c9dbe6;color:#16202a;padding:0 5mm;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center"><div style="font-size:15pt;font-weight:700;line-height:1.35;white-space:nowrap">선순위 70%</div><div style="font-size:12pt;line-height:1.4;white-space:nowrap">국내 전문투자자 · 목표 연 5.5%</div></div>
+      <div style="flex:30;min-width:0;background:#0d3b5c;color:#fff;padding:0 4.5mm;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center"><div style="font-size:15pt;font-weight:800;line-height:1.35;white-space:nowrap">후순위 30% · 90억&nbsp;원</div><div style="font-size:12pt;line-height:1.4;white-space:nowrap">역외 SPC · 해외 투자자</div><div style="font-size:12pt;font-weight:700;line-height:1.4;white-space:nowrap">연 8.8%(세전)</div></div>
+    </div>
+    
+  </div>
+  <div class="foot"><span>펀드 300억&nbsp;원, 중간 가정 · 계산: docs/03-경제성.md 4·5절</span><span>6 / 17</span></div>
+</section>
+
+
+<section class="s">
+  <div class="k" style="display:flex;align-items:center;justify-content:space-between"><span><span style="display:inline-block;background:#0d3b5c;color:#fff;border-radius:1.6mm;padding:.5mm 2.6mm;margin-right:2.5mm;letter-spacing:.04em">자산 1</span><span style="color:#0d3b5c">선박 환경 설비 리스채권</span></span><span style="letter-spacing:.02em"><span style="margin-left:3mm;color:#7d8995;font-weight:600">배경</span><span style="margin-left:3mm;color:#7d8995;font-weight:600">구조</span><span style="margin-left:3mm;color:#0d3b5c;font-weight:800">수익률</span></span></div>
+  <h2>해외 투자자 수령은 연 3.8%이고, 조건이 맞으면 6.8%까지 오릅니다</h2>
+  <div style="display:flex;height:14.5mm;border-radius:2.5mm;overflow:hidden;font-size:14pt;line-height:1.25"><div style="width:70%;min-width:0;background:#e8f1f6;display:flex;align-items:center;justify-content:center;padding:0 5mm;white-space:nowrap"><b>펀드 300억&nbsp;원</b>(가정)<span style="margin:0 3mm;color:#566373">=</span><b>선순위 70%</b><span style="margin:0 2mm;color:#566373">·</span>국내 전문투자자</div><div style="width:30%;min-width:0;background:#0d3b5c;color:#fff;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:0 5mm;white-space:nowrap"><b>후순위 30% · 90억&nbsp;원</b><span>역외 SPC(해외 투자자)</span></div></div>
+  <div style="display:grid;grid-template-columns:minmax(0,1fr) 7mm minmax(0,1fr) 7mm minmax(0,1fr) 7mm 67.8mm;height:26mm;margin-top:3mm"><div style="min-width:0;background:#fff;border:0.7pt solid #d9dee5;border-radius:3mm;padding:0 4mm;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center"><div style="font-size:12pt;font-weight:700;color:#566373;line-height:1.3">리스채권 (가정)</div><div style="font-weight:800;color:#0d3b5c;line-height:1.2;letter-spacing:-.01em;margin-top:.6mm"><span style="font-size:20pt">연 8%</span></div></div><div style="display:flex;align-items:center;justify-content:center;color:#0d3b5c;font-size:16pt;font-weight:700">→</div><div style="min-width:0;background:#fff;border:0.7pt solid #d9dee5;border-radius:3mm;padding:0 4mm;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center"><div style="font-size:12pt;font-weight:700;color:#566373;line-height:1.3">후순위 수익률 (세전)</div><div style="font-weight:800;color:#0d3b5c;line-height:1.2;letter-spacing:-.01em;margin-top:.6mm"><span style="font-size:20pt">연 8.8%</span></div></div><div style="display:flex;align-items:center;justify-content:center;color:#0d3b5c;font-size:16pt;font-weight:700">→</div><div style="min-width:0;background:#eef2f5;border:0.7pt solid #eef2f5;border-radius:3mm;padding:0 4mm;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center"><div style="font-size:11pt;font-weight:700;color:#566373;line-height:1.3;white-space:nowrap">세금·유지비 차감</div><div style="font-weight:800;color:#16202a;line-height:1.2;letter-spacing:-.01em;margin-top:.6mm"><span style="font-size:20pt;line-height:1.25;display:block">약 5.0%p</span></div></div><div style="display:flex;align-items:center;justify-content:center;color:#0d3b5c;font-size:16pt;font-weight:700">→</div><div style="min-width:0;background:#0d3b5c;color:#fff;border-radius:3mm;padding:0 5mm;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center"><div style="font-size:12pt;font-weight:700;line-height:1.3">해외 투자자 수령</div><div style="font-size:34pt;font-weight:800;line-height:1.08;letter-spacing:-.02em;white-space:nowrap"><span style="font-size:17pt;letter-spacing:0;margin-right:1.5mm">연</span>3.8%</div></div></div>
+  <div style="font-size:12pt;line-height:1.3;color:#566373;text-align:right;margin-top:1.6mm;white-space:nowrap">원화 기준 · 6년 보유(가정)</div>
+  <div style="display:flex;gap:6mm;margin-top:3.4mm;align-items:flex-start"><div style="flex:1;min-width:0"><div style="font-size:11pt;font-weight:700;letter-spacing:.03em;color:#0d3b5c;line-height:1.3">수령이 오르는 조건 (위에서부터 하나씩 더함)</div><div style="display:flex;align-items:center;gap:2.5mm;height:7.6mm;margin-top:1.6mm"><div style="flex:0 0 66mm;font-size:12pt;line-height:1.25;white-space:nowrap;color:#16202a;font-weight:700">펀드 300억&nbsp;원 · 중간 가정</div><div style="flex:0 0 60.8mm;height:7.6mm;border-radius:1.2mm;background:#0d3b5c"></div><div style="font-size:15pt;font-weight:800;white-space:nowrap;color:#0d3b5c">3.8%</div></div><div style="display:flex;align-items:center;gap:2.5mm;height:7.6mm;margin-top:1.6mm"><div style="flex:0 0 66mm;font-size:12pt;line-height:1.25;white-space:nowrap;color:#16202a;font-weight:500">+ 역외 SPC 유지비 분담</div><div style="flex:0 0 81.6mm;height:7.6mm;border-radius:1.2mm;background:#b9cedb"></div><div style="font-size:15pt;font-weight:800;white-space:nowrap;color:#16202a">5.1%</div></div><div style="display:flex;align-items:center;gap:2.5mm;height:7.6mm;margin-top:1.6mm"><div style="flex:0 0 66mm;font-size:12pt;line-height:1.25;white-space:nowrap;color:#16202a;font-weight:500">+ 조약 세율 15%</div><div style="flex:0 0 92.8mm;height:7.6mm;border-radius:1.2mm;background:#b9cedb"></div><div style="font-size:15pt;font-weight:800;white-space:nowrap;color:#16202a">5.8%</div></div><div style="display:flex;align-items:center;gap:2.5mm;height:7.6mm;margin-top:1.6mm"><div style="flex:0 0 66mm;font-size:12pt;line-height:1.25;white-space:nowrap;color:#16202a;font-weight:500">+ 펀드 1,000억&nbsp;원 (세 조건 모두)</div><div style="flex:0 0 108.8mm;height:7.6mm;border-radius:1.2mm;background:#6f9bb8"></div><div style="font-size:15pt;font-weight:800;white-space:nowrap;color:#0d3b5c">6.8%</div></div></div></div>
+  <div class="foot"><span>계산: docs/03-경제성.md 4절</span><span>7 / 17</span></div>
+</section>
+
+
+<section class="s">
+  <div class="k" style="display:flex;align-items:center;justify-content:space-between"><span><span style="display:inline-block;background:#1f7a4d;color:#fff;border-radius:1.6mm;padding:.5mm 2.6mm;margin-right:2.5mm;letter-spacing:.04em">자산 2</span><span style="color:#1f7a4d">부산신항 창고 지붕 태양광</span></span><span style="letter-spacing:.02em"><span style="margin-left:3mm;color:#1f7a4d;font-weight:800">배경</span><span style="margin-left:3mm;color:#7d8995;font-weight:600">구조</span><span style="margin-left:3mm;color:#7d8995;font-weight:600">수익률</span></span></div>
+  <h2>둘째 자산은 부산신항 창고 지붕 태양광 발전소로 가정했습니다</h2>
+  <div style="margin-top:1mm;border-radius:3.5mm;overflow:hidden">
+    <div style="background:#e6f2ea;display:grid;grid-template-columns:86mm 4mm minmax(0,1fr);column-gap:2.5mm;align-items:center;padding:3.6mm 6mm 4.8mm 7mm">
+      <div style="min-width:0"><svg style="width:100%;height:auto;overflow:visible;display:block" viewBox="0 40 720 400" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="590" cy="150" r="84" fill="#d6e9dd"/>
+<path d="M560.0,250.0 L680.0,166.0 L680.0,262.0 L560.0,346.0 Z" fill="#9aa8b5"/>
+<rect x="40" y="250" width="520" height="96" fill="#d9dee5"/>
+<rect x="40" y="336" width="520" height="10" fill="#34444f"/>
+<path d="M560.0,336.0 L680.0,252.0 L680.0,262.0 L560.0,346.0 Z" fill="#2a3842"/>
+<rect x="66" y="294" width="42" height="42" rx="2" fill="#7d93a6"/>
+<path d="M70,307 H104 M70,320 H104" stroke="#b9c4ce" stroke-width="2.5"/>
+<rect x="136" y="294" width="42" height="42" rx="2" fill="#7d93a6"/>
+<path d="M140,307 H174 M140,320 H174" stroke="#b9c4ce" stroke-width="2.5"/>
+<rect x="206" y="294" width="42" height="42" rx="2" fill="#7d93a6"/>
+<path d="M210,307 H244 M210,320 H244" stroke="#b9c4ce" stroke-width="2.5"/>
+<rect x="276" y="294" width="42" height="42" rx="2" fill="#7d93a6"/>
+<path d="M280,307 H314 M280,320 H314" stroke="#b9c4ce" stroke-width="2.5"/>
+<rect x="346" y="294" width="42" height="42" rx="2" fill="#7d93a6"/>
+<path d="M350,307 H384 M350,320 H384" stroke="#b9c4ce" stroke-width="2.5"/>
+<rect x="416" y="294" width="42" height="42" rx="2" fill="#7d93a6"/>
+<path d="M420,307 H454 M420,320 H454" stroke="#b9c4ce" stroke-width="2.5"/>
+<rect x="486" y="294" width="42" height="42" rx="2" fill="#7d93a6"/>
+<path d="M490,307 H524 M490,320 H524" stroke="#b9c4ce" stroke-width="2.5"/>
+<path d="M30.2,252.5 L562.6,252.5 L689.8,163.5 L157.4,163.5 Z" fill="#b9c4ce"/>
+<path d="M30.2,252.5 L562.6,252.5 L562.6,262.5 L30.2,262.5 Z" fill="#7d93a6"/>
+<path d="M562.6,252.5 L689.8,163.5 L689.8,173.5 L562.6,262.5 Z" fill="#566f82"/>
+<path d="M66.4,242.4 L118.4,242.4 L145.6,223.4 L93.6,223.4 Z" fill="#1f7a4d"/>
+<path d="M92.4,242.4 L119.6,223.4" stroke="#4f9a74" stroke-width="1.5"/>
+<path d="M128.8,242.4 L180.8,242.4 L208.0,223.4 L156.0,223.4 Z" fill="#1f7a4d"/>
+<path d="M154.8,242.4 L182.0,223.4" stroke="#4f9a74" stroke-width="1.5"/>
+<path d="M191.2,242.4 L243.2,242.4 L270.4,223.4 L218.4,223.4 Z" fill="#1f7a4d"/>
+<path d="M217.2,242.4 L244.4,223.4" stroke="#4f9a74" stroke-width="1.5"/>
+<path d="M253.6,242.4 L305.6,242.4 L332.8,223.4 L280.8,223.4 Z" fill="#1f7a4d"/>
+<path d="M279.6,242.4 L306.8,223.4" stroke="#4f9a74" stroke-width="1.5"/>
+<path d="M316.0,242.4 L368.0,242.4 L395.2,223.4 L343.2,223.4 Z" fill="#1f7a4d"/>
+<path d="M342.0,242.4 L369.2,223.4" stroke="#4f9a74" stroke-width="1.5"/>
+<path d="M378.4,242.4 L430.4,242.4 L457.6,223.4 L405.6,223.4 Z" fill="#1f7a4d"/>
+<path d="M404.4,242.4 L431.6,223.4" stroke="#4f9a74" stroke-width="1.5"/>
+<path d="M440.8,242.4 L492.8,242.4 L520.0,223.4 L468.0,223.4 Z" fill="#1f7a4d"/>
+<path d="M466.8,242.4 L494.0,223.4" stroke="#4f9a74" stroke-width="1.5"/>
+<path d="M503.2,242.4 L555.2,242.4 L582.4,223.4 L530.4,223.4 Z" fill="#1f7a4d"/>
+<path d="M529.2,242.4 L556.4,223.4" stroke="#4f9a74" stroke-width="1.5"/>
+<path d="M102.0,217.5 L154.0,217.5 L181.2,198.5 L129.2,198.5 Z" fill="#1f7a4d"/>
+<path d="M128.0,217.5 L155.2,198.5" stroke="#4f9a74" stroke-width="1.5"/>
+<path d="M164.4,217.5 L216.4,217.5 L243.6,198.5 L191.6,198.5 Z" fill="#1f7a4d"/>
+<path d="M190.4,217.5 L217.6,198.5" stroke="#4f9a74" stroke-width="1.5"/>
+<path d="M226.8,217.5 L278.8,217.5 L306.0,198.5 L254.0,198.5 Z" fill="#1f7a4d"/>
+<path d="M252.8,217.5 L280.0,198.5" stroke="#4f9a74" stroke-width="1.5"/>
+<path d="M289.2,217.5 L341.2,217.5 L368.4,198.5 L316.4,198.5 Z" fill="#1f7a4d"/>
+<path d="M315.2,217.5 L342.4,198.5" stroke="#4f9a74" stroke-width="1.5"/>
+<path d="M351.6,217.5 L403.6,217.5 L430.8,198.5 L378.8,198.5 Z" fill="#1f7a4d"/>
+<path d="M377.6,217.5 L404.8,198.5" stroke="#4f9a74" stroke-width="1.5"/>
+<path d="M414.0,217.5 L466.0,217.5 L493.2,198.5 L441.2,198.5 Z" fill="#1f7a4d"/>
+<path d="M440.0,217.5 L467.2,198.5" stroke="#4f9a74" stroke-width="1.5"/>
+<path d="M476.4,217.5 L528.4,217.5 L555.6,198.5 L503.6,198.5 Z" fill="#1f7a4d"/>
+<path d="M502.4,217.5 L529.6,198.5" stroke="#4f9a74" stroke-width="1.5"/>
+<path d="M538.8,217.5 L590.8,217.5 L618.0,198.5 L566.0,198.5 Z" fill="#1f7a4d"/>
+<path d="M564.8,217.5 L592.0,198.5" stroke="#4f9a74" stroke-width="1.5"/>
+<path d="M137.6,192.6 L189.6,192.6 L216.8,173.6 L164.8,173.6 Z" fill="#1f7a4d"/>
+<path d="M163.6,192.6 L190.8,173.6" stroke="#4f9a74" stroke-width="1.5"/>
+<path d="M200.0,192.6 L252.0,192.6 L279.2,173.6 L227.2,173.6 Z" fill="#1f7a4d"/>
+<path d="M226.0,192.6 L253.2,173.6" stroke="#4f9a74" stroke-width="1.5"/>
+<path d="M262.4,192.6 L314.4,192.6 L341.6,173.6 L289.6,173.6 Z" fill="#1f7a4d"/>
+<path d="M288.4,192.6 L315.6,173.6" stroke="#4f9a74" stroke-width="1.5"/>
+<path d="M324.8,192.6 L376.8,192.6 L404.0,173.6 L352.0,173.6 Z" fill="#1f7a4d"/>
+<path d="M350.8,192.6 L378.0,173.6" stroke="#4f9a74" stroke-width="1.5"/>
+<path d="M387.2,192.6 L439.2,192.6 L466.4,173.6 L414.4,173.6 Z" fill="#1f7a4d"/>
+<path d="M413.2,192.6 L440.4,173.6" stroke="#4f9a74" stroke-width="1.5"/>
+<path d="M449.6,192.6 L501.6,192.6 L528.8,173.6 L476.8,173.6 Z" fill="#1f7a4d"/>
+<path d="M475.6,192.6 L502.8,173.6" stroke="#4f9a74" stroke-width="1.5"/>
+<path d="M512.0,192.6 L564.0,192.6 L591.2,173.6 L539.2,173.6 Z" fill="#1f7a4d"/>
+<path d="M538.0,192.6 L565.2,173.6" stroke="#4f9a74" stroke-width="1.5"/>
+<path d="M574.4,192.6 L626.4,192.6 L653.6,173.6 L601.6,173.6 Z" fill="#1f7a4d"/>
+<path d="M600.4,192.6 L627.6,173.6" stroke="#4f9a74" stroke-width="1.5"/>
+<rect x="392" y="362" width="118" height="32" rx="3" fill="#7d93a6"/>
+<path d="M412,368 V388 M432,368 V388 M452,368 V388 M472,368 V388 M492,368 V388" stroke="#9aa8b5" stroke-width="2.5"/>
+<rect x="392" y="394" width="150" height="5" rx="2" fill="#16202a"/>
+<path d="M516,372 H534 Q540,372 542,378 L546,388 V396 H516 Z" fill="#34444f"/>
+<path d="M524,377 H534 L538,387 H524 Z" fill="#c4d0da"/>
+<circle cx="406" cy="401" r="7" fill="#16202a"/><circle cx="406" cy="401" r="2.5" fill="#9aa8b5"/>
+<circle cx="422" cy="401" r="7" fill="#16202a"/><circle cx="422" cy="401" r="2.5" fill="#9aa8b5"/>
+<circle cx="494" cy="401" r="7" fill="#16202a"/><circle cx="494" cy="401" r="2.5" fill="#9aa8b5"/>
+<circle cx="532" cy="401" r="7" fill="#16202a"/><circle cx="532" cy="401" r="2.5" fill="#9aa8b5"/>
+<path d="M20,409 H700" stroke="#8fa3b3" stroke-width="3"/>
+<path d="M60,428 H130 M170,428 H240 M280,428 H350 M390,428 H460 M500,428 H570 M610,428 H660" stroke="#c4d0da" stroke-width="3"/>
+<g><path d="M279,208 V96" stroke="#1f7a4d" stroke-width="3.5"/><circle cx="279" cy="208" r="6" fill="#fff" stroke="#1f7a4d" stroke-width="3.5"/><text x="279" y="80" font-size="38" font-weight="700" fill="#1f7a4d" stroke="none" text-anchor="middle">지붕 태양광</text></g>
+</svg></div>
+      <svg viewBox="0 0 10 12" style="width:3.3mm;height:4mm;display:block;align-self:start;margin-top:4.5mm"><path d="M1,1 V11 L9,6 Z" fill="#1f7a4d"/></svg>
+      <div style="min-width:0">
+        <div style="display:grid;grid-template-columns:13mm 46mm minmax(0,1fr);column-gap:3.5mm;align-items:center;background:#fff;border-radius:2.5mm;padding:0 4.5mm;height:13.4mm"><span style="font-size:11pt;font-weight:700;color:#1f7a4d;letter-spacing:.04em">계약</span><span style="font-size:22pt;font-weight:800;color:#1f7a4d;letter-spacing:-.02em;line-height:1;white-space:nowrap">20년</span><span style="font-size:12.5pt;line-height:1.38;color:#16202a">발전 공기업 등이 고정가격으로 삽니다</span></div><div style="height:4.2mm;display:flex;align-items:center;padding-left:21.5mm"><svg viewBox="0 0 12 10" style="width:4mm;height:3.3mm;display:block"><path d="M1,1 H11 L6,9 Z" fill="#1f7a4d"/></svg></div><div style="display:grid;grid-template-columns:13mm 46mm minmax(0,1fr);column-gap:3.5mm;align-items:center;background:#fff;border-radius:2.5mm;padding:0 4.5mm;height:13.4mm"><span style="font-size:11pt;font-weight:700;color:#1f7a4d;letter-spacing:.04em">실측</span><span style="font-size:22pt;font-weight:800;color:#1f7a4d;letter-spacing:-.02em;line-height:1;white-space:nowrap">13년</span><span style="font-size:12.5pt;line-height:1.38;color:#16202a">같은 신항 기존 발전소의 발전량 기록</span></div><div style="height:4.2mm;display:flex;align-items:center;padding-left:21.5mm"><svg viewBox="0 0 12 10" style="width:4mm;height:3.3mm;display:block"><path d="M1,1 H11 L6,9 Z" fill="#1f7a4d"/></svg></div><div style="display:grid;grid-template-columns:13mm 46mm minmax(0,1fr);column-gap:3.5mm;align-items:center;background:#fff;border-radius:2.5mm;padding:0 4.5mm;height:13.4mm"><span style="font-size:11pt;font-weight:700;color:#1f7a4d;letter-spacing:.04em">규모</span><span style="font-size:22pt;font-weight:800;color:#1f7a4d;letter-spacing:-.02em;line-height:1;white-space:nowrap">300억<span style="font-size:13pt;font-weight:700;letter-spacing:0"> 원</span></span><span style="font-size:12.5pt;line-height:1.38;color:#16202a">한 사업의 사업비 (가정)</span></div>
+      </div>
+    </div>
+    <div style="background:#1f7a4d;color:#fff;padding:4.4mm 8mm 4.2mm;position:relative">
+      <div style="position:absolute;top:0;left:119mm;width:0;height:0;border-left:5mm solid transparent;border-right:5mm solid transparent;border-top:4mm solid #e6f2ea"></div>
+      <div style="font-size:12pt;font-weight:700;letter-spacing:.04em;color:#c2e2d0">그래서 펀드가 사는 것</div>
+      <div style="font-size:27pt;font-weight:800;line-height:1.25;letter-spacing:-.01em;margin-top:.3mm;white-space:nowrap">가동을 시작한 지붕 발전소의 주식</div>
+      <div style="display:flex;gap:9mm;margin-top:2.6mm;padding-top:2.6mm;border-top:0.6pt solid rgba(255,255,255,.35);font-size:13pt;line-height:1.3;white-space:nowrap"><span><b style="color:#c2e2d0;margin-right:2mm">먼저 사는 쪽</b>개발사가 먼저 짓고, 가동한 뒤에 삽니다</span><span><b style="color:#c2e2d0;margin-right:2mm">규모</b>한 사업이 300억 원입니다</span></div>
+    </div>
+  </div>
+  <div class="foot"><span>웅동 1단계는 부산항 신항 배후단지입니다(경남 창원시 진해구) · 출처: 파이낸셜뉴스 2025-06-11, 공공데이터포털 15043388, 에너지공단 공고</span><span>8 / 17</span></div>
+</section>
+
+
+<section class="s">
+  <div class="k" style="display:flex;align-items:center;justify-content:space-between"><span><span style="display:inline-block;background:#1f7a4d;color:#fff;border-radius:1.6mm;padding:.5mm 2.6mm;margin-right:2.5mm;letter-spacing:.04em">자산 2</span><span style="color:#1f7a4d">부산신항 창고 지붕 태양광</span></span><span style="letter-spacing:.02em"><span style="margin-left:3mm;color:#7d8995;font-weight:600">배경</span><span style="margin-left:3mm;color:#1f7a4d;font-weight:800">구조</span><span style="margin-left:3mm;color:#7d8995;font-weight:600">수익률</span></span></div>
+  <h2>개발사가 발전소를 먼저 짓고, 펀드가 그 발전소의 주식을 매입합니다</h2>
+  <div style="position:absolute;left:0;top:0;width:256mm;height:144mm">
+    <svg viewBox="0 0 256 144" style="position:absolute;left:0;top:0;width:256mm;height:144mm" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <marker id="a9n" markerUnits="userSpaceOnUse" markerWidth="3.2" markerHeight="3.2" refX="2.9" refY="1.6" orient="auto"><path d="M0,0 L3.2,1.6 L0,3.2 Z" fill="#1f7a4d"/></marker>
+        <marker id="a9g" markerUnits="userSpaceOnUse" markerWidth="3.2" markerHeight="3.2" refX="2.9" refY="1.6" orient="auto"><path d="M0,0 L3.2,1.6 L0,3.2 Z" fill="#b07a12"/></marker>
+        <marker id="a9b" markerUnits="userSpaceOnUse" markerWidth="5" markerHeight="5" refX="4.2" refY="2.5" orient="auto"><path d="M0,0 L5,2.5 L0,5 Z" fill="#1f7a4d"/></marker>
+      </defs>
+      <line x1="70.5" y1="57" x2="99.5" y2="57" stroke="#1f7a4d" stroke-width="0.5" marker-end="url(#a9n)"/>
+      <line x1="156" y1="60" x2="185.8" y2="60" stroke="#1f7a4d" stroke-width="0.9" marker-end="url(#a9b)"/>
+      <path d="M83,82 H128 V73.2" fill="none" stroke="#b07a12" stroke-width="0.6" stroke-linejoin="round" marker-end="url(#a9g)"/>
+    </svg>
+
+    <div style="position:absolute;left:15mm;top:33.5mm;font-size:12.5pt;line-height:1.3;white-space:nowrap"><span style="font-size:11pt;font-weight:700;color:#1f7a4d;border:0.8pt solid #1f7a4d;border-radius:1.4mm;padding:.2mm 1.8mm;margin-right:2mm">매입 대상</span><b>발전 SPC 주식</b> = 웅동 1단계 배후단지 입주 기업 39개사의 창고 지붕 발전소 <span style="color:var(--sub)">· 경남 창원시 진해구</span></div>
+
+    <div style="position:absolute;left:15mm;top:42mm;width:54mm;height:30mm;border:0.9pt solid #16202a;border-radius:3mm;background:#fff;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center"><div style="font-size:16pt;font-weight:700;line-height:1.3">지붕 개발사</div><div style="font-size:11.5pt;line-height:1.4;color:var(--sub);white-space:nowrap;margin-top:1mm">발전소를 먼저 짓습니다</div></div>
+    <div style="position:absolute;left:101mm;top:42mm;width:54mm;height:30mm;border:0.9pt solid #16202a;border-radius:3mm;background:#fff;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center"><div style="font-size:16pt;font-weight:700;line-height:1.3">발전 SPC</div><div style="font-size:11.5pt;line-height:1.4;color:var(--sub);white-space:nowrap;margin-top:1mm">사업비 300억&nbsp;원</div></div>
+    <div style="position:absolute;left:187mm;top:42mm;width:54mm;height:30mm;border-radius:3mm;background:#1f7a4d;color:#fff;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center"><div style="font-size:16pt;font-weight:700;line-height:1.3">펀드</div><div style="font-size:11.5pt;line-height:1.4;color:#dcefe3;white-space:nowrap;margin-top:1mm">발전 SPC 주식 90억&nbsp;원</div></div>
+
+    <div style="position:absolute;left:69mm;top:50.3mm;width:32mm;text-align:center;font-size:12pt;font-weight:700;line-height:1.3;color:#1f7a4d;white-space:nowrap">① 짓고 가동</div>
+
+    <div style="position:absolute;left:155mm;top:49.6mm;width:32mm;text-align:center"><span style="display:inline-block;background:#1f7a4d;color:#fff;border-radius:1.6mm;padding:.9mm 3mm;font-size:13pt;font-weight:700;line-height:1.3;white-space:nowrap;margin-right:3mm">주식</span></div>
+    <div style="position:absolute;left:155mm;top:62.6mm;width:32mm;text-align:center;font-size:12pt;font-weight:800;line-height:1.3;color:#1f7a4d;white-space:nowrap">③ 준공 뒤 매입</div>
+
+    <div style="position:absolute;left:15mm;top:77.3mm;width:68mm;height:9.4mm;border:1.1pt solid #b07a12;border-radius:3mm;background:#fbf4e4;display:flex;justify-content:center;align-items:center;white-space:nowrap"><span style="font-size:13pt;font-weight:700;line-height:1.25">공급의무자</span><span style="font-size:11.5pt;line-height:1.25;color:var(--sub);margin-left:1.5mm">(발전 공기업 등)</span></div>
+    <div style="position:absolute;left:132mm;top:74.2mm;font-size:13pt;font-weight:700;line-height:1.3;color:#b07a12;white-space:nowrap">② 20년 고정가격으로 전기를 삽니다</div>
+    <div style="position:absolute;left:132mm;top:80.4mm;font-size:12pt;line-height:1.3;color:var(--sub);white-space:nowrap">전력가격과 인증서 가격을 합친 값(SMP+REC)</div>
+
+    <div style="position:absolute;left:15mm;top:89.8mm;font-size:12pt;font-weight:700;line-height:1.3;color:#1f7a4d;white-space:nowrap">사업비 300억&nbsp;원이 나뉘는 구성</div>
+    <div style="position:absolute;left:15mm;top:97mm;width:226mm;height:23.5mm;display:flex;border-radius:2.5mm;overflow:hidden">
+      <div style="flex:70;min-width:0;background:#cdd6dd;color:#16202a;padding:0 5mm;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center"><div style="font-size:15pt;font-weight:700;line-height:1.35;white-space:nowrap">장기 대출 70% · 210억&nbsp;원</div><div style="font-size:12pt;line-height:1.4;white-space:nowrap">장기 대주 · 18년 분할 · 5.5%(가정)</div></div>
+      <div style="flex:30;min-width:0;background:#1f7a4d;color:#fff;padding:0 4.5mm;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center"><div style="font-size:15pt;font-weight:800;line-height:1.35;white-space:nowrap">펀드 30% · 90억&nbsp;원</div><div style="font-size:12pt;line-height:1.4;white-space:nowrap">발전 SPC 주식</div></div>
+    </div>
+  </div>
+  <div class="foot"><span>지금 신항 지붕을 운영하는 발전사(보도, 협력사 아님): 켑코솔라·세방·솔라원사호·부산도시가스·부산정관에너지·유에스피<br>출처: 브릿지경제 2025-12-04, 녹색경제신문 2026-12-10, 파이낸셜뉴스 2025-06-11, 에너지공단 공고</span><span style="align-self:flex-end">9 / 17</span></div>
+</section>
+
+
+<section class="s">
+  <div class="k" style="display:flex;align-items:center;justify-content:space-between"><span><span style="display:inline-block;background:#1f7a4d;color:#fff;border-radius:1.6mm;padding:.5mm 2.6mm;margin-right:2.5mm;letter-spacing:.04em">자산 2</span><span style="color:#1f7a4d">부산신항 창고 지붕 태양광</span></span><span style="letter-spacing:.02em"><span style="margin-left:3mm;color:#7d8995;font-weight:600">배경</span><span style="margin-left:3mm;color:#7d8995;font-weight:600">구조</span><span style="margin-left:3mm;color:#1f7a4d;font-weight:800">수익률</span></span></div>
+  <h2>13년 실측 발전량으로 계산한 해외 투자자 수령은 연 2.4%입니다</h2>
+  <div style="display:flex;height:14.5mm;border-radius:2.5mm;overflow:hidden;font-size:14pt;line-height:1.25"><div style="width:70%;min-width:0;background:#e6f2ea;display:flex;align-items:center;justify-content:center;padding:0 5mm;white-space:nowrap"><b>사업비 300억&nbsp;원</b>(가정)<span style="margin:0 3mm;color:#566373">=</span><b>장기 대출 210억&nbsp;원</b><span style="margin:0 2mm;color:#566373">·</span>18년 분할 상환<span style="margin:0 2mm;color:#566373">·</span>금리 5.5%</div><div style="width:30%;min-width:0;background:#1f7a4d;color:#fff;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:0 5mm;white-space:nowrap"><b>펀드 90억&nbsp;원</b><span>발전 SPC 주식</span></div></div>
+  <div style="display:grid;grid-template-columns:minmax(0,1fr) 7mm minmax(0,1fr) 7mm minmax(0,1fr) 7mm 67.8mm;height:26mm;margin-top:3mm"><div style="min-width:0;background:#fff;border:0.7pt solid #d9dee5;border-radius:3mm;padding:0 4mm;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center"><div style="font-size:12pt;font-weight:700;color:#566373;line-height:1.3">발전소 수익률 (가정)</div><div style="font-weight:800;color:#1f7a4d;line-height:1.2;letter-spacing:-.01em;margin-top:.6mm"><span style="font-size:20pt">5.0%</span></div></div><div style="display:flex;align-items:center;justify-content:center;color:#1f7a4d;font-size:16pt;font-weight:700">→</div><div style="min-width:0;background:#fff;border:0.7pt solid #d9dee5;border-radius:3mm;padding:0 4mm;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center"><div style="font-size:12pt;font-weight:700;color:#566373;line-height:1.3">펀드 지분 수익률</div><div style="font-weight:800;color:#1f7a4d;line-height:1.2;letter-spacing:-.01em;margin-top:.6mm"><span style="font-size:20pt">6.8%</span></div></div><div style="display:flex;align-items:center;justify-content:center;color:#1f7a4d;font-size:16pt;font-weight:700">→</div><div style="min-width:0;background:#eef2f5;border:0.7pt solid #eef2f5;border-radius:3mm;padding:0 4mm;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center"><div style="font-size:12pt;font-weight:700;color:#566373;line-height:1.3">보수·세금·유지비 차감</div><div style="font-weight:800;color:#16202a;line-height:1.2;letter-spacing:-.01em;margin-top:.6mm"><span style="font-size:20pt">약 4.3%p</span></div></div><div style="display:flex;align-items:center;justify-content:center;color:#1f7a4d;font-size:16pt;font-weight:700">→</div><div style="min-width:0;background:#1f7a4d;color:#fff;border-radius:3mm;padding:0 5mm;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center"><div style="font-size:12pt;font-weight:700;line-height:1.3">해외 투자자 수령</div><div style="font-size:34pt;font-weight:800;line-height:1.08;letter-spacing:-.02em;white-space:nowrap"><span style="font-size:17pt;letter-spacing:0;margin-right:1.5mm">연</span>2.4%</div></div></div>
+  <div style="font-size:12pt;line-height:1.3;color:#566373;text-align:right;margin-top:1.6mm;white-space:nowrap">공정가(kW당 129만&nbsp;원)에 매입 · 원화 기준 · 6년 보유(가정) · 환헤지 미반영</div>
+  <div style="display:flex;gap:6mm;margin-top:3.4mm;align-items:flex-start"><div style="flex:1;min-width:0"><div style="font-size:11pt;font-weight:700;letter-spacing:.03em;color:#1f7a4d;line-height:1.3">실측 자료 · 같은 신항 발전소의 13년 발전량 (연 MWh)</div><svg viewBox="0 0 400 116" style="display:block;width:100%;margin-top:1mm" font-family="Apple SD Gothic Neo, sans-serif"><line x1="40" y1="76.4" x2="394" y2="76.4" stroke="#e3e8ee" stroke-width="0.6"/><text x="35" y="80.6" font-size="12.3" fill="#566373" text-anchor="end">40</text><line x1="40" y1="55.8" x2="394" y2="55.8" stroke="#e3e8ee" stroke-width="0.6"/><text x="35" y="60.0" font-size="12.3" fill="#566373" text-anchor="end">80</text><line x1="40" y1="35.2" x2="394" y2="35.2" stroke="#e3e8ee" stroke-width="0.6"/><text x="35" y="39.4" font-size="12.3" fill="#566373" text-anchor="end">120</text><text x="35" y="101.2" font-size="12.3" fill="#566373" text-anchor="end">0</text><path d="M45.1,97 V36.9 Q45.1,33.9 48.1,33.9 H59.1 Q62.1,33.9 62.1,36.9 V97 Z" fill="#9cc7ae"/><text x="53.6" y="29.9" font-size="12.3" font-weight="700" fill="#16202a" text-anchor="middle">122.5</text><text x="53.6" y="111.0" font-size="12.3" fill="#566373" text-anchor="middle">2013</text><path d="M72.3,97 V40.4 Q72.3,37.4 75.3,37.4 H86.3 Q89.3,37.4 89.3,40.4 V97 Z" fill="#9cc7ae"/><text x="80.8" y="111.0" font-size="12.3" fill="#566373" text-anchor="middle">’14</text><path d="M99.6,97 V39.8 Q99.6,36.8 102.6,36.8 H113.6 Q116.6,36.8 116.6,39.8 V97 Z" fill="#9cc7ae"/><text x="108.1" y="111.0" font-size="12.3" fill="#566373" text-anchor="middle">’15</text><path d="M126.8,97 V42.4 Q126.8,39.4 129.8,39.4 H140.8 Q143.8,39.4 143.8,42.4 V97 Z" fill="#9cc7ae"/><text x="135.3" y="111.0" font-size="12.3" fill="#566373" text-anchor="middle">’16</text><path d="M154.0,97 V37.0 Q154.0,34.0 157.0,34.0 H168.0 Q171.0,34.0 171.0,37.0 V97 Z" fill="#9cc7ae"/><text x="162.5" y="111.0" font-size="12.3" fill="#566373" text-anchor="middle">’17</text><path d="M181.3,97 V45.8 Q181.3,42.8 184.3,42.8 H195.3 Q198.3,42.8 198.3,45.8 V97 Z" fill="#9cc7ae"/><text x="189.8" y="111.0" font-size="12.3" fill="#566373" text-anchor="middle">’18</text><path d="M208.5,97 V39.3 Q208.5,36.3 211.5,36.3 H222.5 Q225.5,36.3 225.5,39.3 V97 Z" fill="#9cc7ae"/><text x="217.0" y="111.0" font-size="12.3" fill="#566373" text-anchor="middle">’19</text><path d="M235.7,97 V44.8 Q235.7,41.8 238.7,41.8 H249.7 Q252.7,41.8 252.7,44.8 V97 Z" fill="#9cc7ae"/><text x="244.2" y="111.0" font-size="12.3" fill="#566373" text-anchor="middle">’20</text><path d="M263.0,97 V43.4 Q263.0,40.4 266.0,40.4 H277.0 Q280.0,40.4 280.0,43.4 V97 Z" fill="#9cc7ae"/><text x="271.5" y="111.0" font-size="12.3" fill="#566373" text-anchor="middle">’21</text><path d="M290.2,97 V47.0 Q290.2,44.0 293.2,44.0 H304.2 Q307.2,44.0 307.2,47.0 V97 Z" fill="#aab4be"/><text x="298.7" y="111.0" font-size="12.3" fill="#566373" text-anchor="middle">’22</text><path d="M317.4,97 V56.7 Q317.4,53.7 320.4,53.7 H331.4 Q334.4,53.7 334.4,56.7 V97 Z" fill="#aab4be"/><text x="325.9" y="49.7" font-size="12.3" font-weight="700" fill="#566373" text-anchor="middle">84.1</text><text x="325.9" y="111.0" font-size="12.3" fill="#566373" text-anchor="middle">’23</text><path d="M344.7,97 V43.0 Q344.7,40.0 347.7,40.0 H358.7 Q361.7,40.0 361.7,43.0 V97 Z" fill="#9cc7ae"/><text x="353.2" y="111.0" font-size="12.3" fill="#566373" text-anchor="middle">’24</text><path d="M371.9,97 V42.1 Q371.9,39.1 374.9,39.1 H385.9 Q388.9,39.1 388.9,42.1 V97 Z" fill="#9cc7ae"/><text x="380.4" y="35.1" font-size="12.3" font-weight="700" fill="#16202a" text-anchor="middle">112.4</text><text x="380.4" y="111.0" font-size="12.3" fill="#566373" text-anchor="middle">2025</text><line x1="40" y1="97" x2="394" y2="97" stroke="#16202a" stroke-width="0.9"/><path d="M298.7,41.0 V22 H325.9 V36.7 M312.3,22 V16" stroke="#aab4be" stroke-width="1" fill="none"/><text x="312.3" y="11" font-size="12.3" fill="#566373" text-anchor="middle">2022~23년은 설비 문제로 감소</text></svg></div><div style="flex:0 0 92mm;min-width:0"><div style="font-size:11pt;font-weight:700;letter-spacing:.03em;color:#1f7a4d;line-height:1.3">수령이 오르는 조건 (하나씩 바꿨을 때)</div><div style="display:flex;align-items:center;gap:2.5mm;height:7.2mm;margin-top:1.5mm"><div style="flex:0 0 41mm;font-size:11.5pt;line-height:1.25;white-space:nowrap;color:#16202a;font-weight:700">기준 · 사업비 300억&nbsp;원</div><div style="flex:0 0 18mm;height:7.2mm;border-radius:1.2mm;background:#1f7a4d"></div><div style="font-size:14pt;font-weight:800;white-space:nowrap;color:#1f7a4d">2.4%</div></div><div style="display:flex;align-items:center;gap:2.5mm;height:7.2mm;margin-top:1.5mm"><div style="flex:0 0 41mm;font-size:11.5pt;line-height:1.25;white-space:nowrap;color:#16202a;font-weight:500">대출 금리 5.0%</div><div style="flex:0 0 24mm;height:7.2mm;border-radius:1.2mm;background:#bcd9c7"></div><div style="font-size:14pt;font-weight:800;white-space:nowrap;color:#16202a">3.2%</div></div><div style="display:flex;align-items:center;gap:2.5mm;height:7.2mm;margin-top:1.5mm"><div style="flex:0 0 41mm;font-size:11.5pt;line-height:1.25;white-space:nowrap;color:#16202a;font-weight:500">사업 규모 1,000억&nbsp;원</div><div style="flex:0 0 29.3mm;height:7.2mm;border-radius:1.2mm;background:#bcd9c7"></div><div style="font-size:14pt;font-weight:800;white-space:nowrap;color:#16202a">3.9%</div></div><div style="display:flex;align-items:center;gap:2.5mm;height:7.2mm;margin-top:1.5mm"><div style="flex:0 0 41mm;font-size:11.5pt;line-height:1.25;white-space:nowrap;color:#16202a;font-weight:500">역외 유지비 분담 (최대)</div><div style="flex:0 0 33mm;height:7.2mm;border-radius:1.2mm;background:#6fb08c"></div><div style="font-size:14pt;font-weight:800;white-space:nowrap;color:#1f7a4d">4.4%</div></div></div></div>
+  <div class="foot"><span>출처: 공공데이터포털 15043388(남부발전 부산신항 태양광 115kW) · 입력값과 출처는 부록 · 계산: docs/06-태양광사업성.md</span><span>10 / 17</span></div>
+</section>
+
+
+<section class="s">
+  <div class="k">확장</div>
+  <h2>두 자산에서 시작해 같은 구조로 부산항 인프라까지 넓힙니다</h2>
+  <div style="position:relative;width:226mm;height:71mm">
+    <svg viewBox="0 0 226 71" style="position:absolute;left:0;top:0;width:226mm;height:71mm" aria-hidden="true">
+      <polygon points="62,9.5 73,7 73,37 62,34.5" fill="#cfe1ec"/>
+      <polygon points="62,43.5 73,41 73,71 62,68.5" fill="#cfe6d8"/>
+      <polygon points="137,7 148,7 148,39 137,37" fill="#cfe1ec"/>
+      <polygon points="137,41 148,39 148,71 137,71" fill="#cfe6d8"/>
+      <g fill="none" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round">
+        <g stroke="#0d3b5c"><path d="M64.3 22H70.2"/><path d="M68.2 19.8 70.6 22 68.2 24.2"/><path d="M139.3 22.5H145.2"/><path d="M143.2 20.3 145.6 22.5 143.2 24.7"/></g>
+        <g stroke="#1f7a4d"><path d="M64.3 56H70.2"/><path d="M68.2 53.8 70.6 56 68.2 58.2"/><path d="M139.3 55.5H145.2"/><path d="M143.2 53.3 145.6 55.5 143.2 57.7"/></g>
+      </g>
+    </svg>
+    <div style="position:absolute;left:0;top:0;width:62mm;font-size:11pt;font-weight:700;color:var(--sub);letter-spacing:.03em;line-height:1.2">지금 · 두 자산</div>
+    <div style="position:absolute;left:73mm;top:0;width:64mm;font-size:11pt;font-weight:700;color:var(--sub);letter-spacing:.03em;line-height:1.2">다음 · 친환경 설비와 재생에너지</div>
+    <div style="position:absolute;left:148mm;top:0;width:78mm;font-size:11pt;font-weight:700;color:var(--sub);letter-spacing:.03em;line-height:1.2">그다음 · 부산항 인프라</div>
+
+    <div style="position:absolute;left:0;top:9.5mm;width:62mm;height:25mm;background:#fff;border:0.7pt solid var(--line);border-left:2.2mm solid #0d3b5c;border-radius:2.5mm 0 0 2.5mm;padding:0 3.5mm;display:flex;flex-direction:column;justify-content:center">
+      <div style="font-size:11pt;font-weight:700;color:#0d3b5c;line-height:1.3">자산 1</div>
+      <div style="font-size:15pt;font-weight:700;line-height:1.35;white-space:nowrap">스크러버 리스채권</div>
+      <div style="font-size:12pt;color:var(--sub);line-height:1.4;white-space:nowrap">선사가 내는 확정 리스료</div>
+    </div>
+    <div style="position:absolute;left:0;top:43.5mm;width:62mm;height:25mm;background:#fff;border:0.7pt solid var(--line);border-left:2.2mm solid #1f7a4d;border-radius:2.5mm 0 0 2.5mm;padding:0 3.5mm;display:flex;flex-direction:column;justify-content:center">
+      <div style="font-size:11pt;font-weight:700;color:#1f7a4d;line-height:1.3">자산 2</div>
+      <div style="font-size:15pt;font-weight:700;line-height:1.35;white-space:nowrap">창고 지붕 태양광</div>
+      <div style="font-size:12pt;color:var(--sub);line-height:1.4;white-space:nowrap">20년 고정가격 전기 판매</div>
+    </div>
+
+    <div style="position:absolute;left:73mm;top:7mm;width:64mm;height:30mm;background:#e8f1f6;border-left:2.2mm solid #0d3b5c;padding:0 4mm;display:flex;flex-direction:column;justify-content:center">
+      <div style="font-size:11pt;font-weight:700;color:#0d3b5c;line-height:1.3">선박 설비</div>
+      <div style="font-size:16pt;font-weight:700;line-height:1.35;margin-top:.8mm">연료 절감 장치<br>육상 전원 설비 리스</div>
+    </div>
+    <div style="position:absolute;left:73mm;top:41mm;width:64mm;height:30mm;background:#e6f2ea;border-left:2.2mm solid #1f7a4d;padding:0 4mm;display:flex;flex-direction:column;justify-content:center">
+      <div style="font-size:11pt;font-weight:700;color:#1f7a4d;line-height:1.3">태양광</div>
+      <div style="font-size:16pt;font-weight:700;line-height:1.35;margin-top:.8mm">산단 · 항만<br>유휴부지 태양광</div>
+    </div>
+
+    <div style="position:absolute;left:148mm;top:7mm;width:78mm;height:64mm;background:#eef2f5;border-radius:0 3mm 3mm 0;border-left:2.2mm solid transparent;border-image:linear-gradient(#0d3b5c 0 50%,#1f7a4d 50% 100%) 1;padding:0 4mm;display:flex;flex-direction:column;justify-content:center;gap:3mm">
+      <div style="background:#fff;border:0.7pt solid var(--line);border-radius:2.5mm;padding:2.2mm 4mm"><div style="font-size:11pt;font-weight:700;color:var(--sub);line-height:1.3">하역 장비</div><div style="font-size:15.5pt;font-weight:700;line-height:1.3;white-space:nowrap">전동화 하역 장비 리스</div></div>
+      <div style="background:#fff;border:0.7pt solid var(--line);border-radius:2.5mm;padding:2.2mm 4mm"><div style="font-size:11pt;font-weight:700;color:var(--sub);line-height:1.3">물류 시설</div><div style="font-size:15.5pt;font-weight:700;line-height:1.3;white-space:nowrap">배후단지 물류센터 임대</div></div>
+      <div style="background:#fff;border:0.7pt solid var(--line);border-radius:2.5mm;padding:2.2mm 4mm"><div style="font-size:11pt;font-weight:700;color:var(--sub);line-height:1.3">도로</div><div style="font-size:15.5pt;font-weight:700;line-height:1.3;white-space:nowrap">항만 도로 지분 · 후순위 인수</div></div>
+    </div>
+  </div>
+
+  <div style="position:relative;width:226mm;height:17mm;margin-top:5mm">
+    <div style="position:absolute;left:0;top:1.85mm;width:226mm;height:.3mm;background:var(--line)"></div>
+    <div style="position:absolute;left:0;top:0;width:4.3mm;height:4mm;background:#16202a"></div>
+    <div style="position:absolute;left:73mm;top:0;width:64mm;height:4mm;background:#16202a"></div>
+    <div style="position:absolute;left:148mm;top:0;width:78mm;height:4mm;background:linear-gradient(90deg,#16202a 0,#16202a 45%,rgba(22,32,42,0) 100%)"></div>
+    <div style="position:absolute;left:0;top:6mm;white-space:nowrap;line-height:1.2"><span style="font-size:19pt;font-weight:800">약 20억&nbsp;원</span><span style="font-size:12pt;color:var(--sub);margin-left:2.5mm">자산 한 건</span></div>
+    <div style="position:absolute;left:73mm;top:6mm;white-space:nowrap;line-height:1.2"><span style="font-size:19pt;font-weight:800">300억&nbsp;원</span><span style="font-size:12pt;color:var(--sub);margin-left:2.5mm">펀드 규모(가정)</span></div>
+    <div style="position:absolute;left:148mm;top:6mm;white-space:nowrap;line-height:1.2"><span style="font-size:19pt;font-weight:800">그 이상</span><span style="font-size:12pt;color:var(--sub);margin-left:2.5mm">자산을 추가로 편입</span></div>
+  </div>
+  <div class="foot"><span>다음 자산은 공개 자료의 사례이며 협의한 곳은 없습니다 · 스크러버 113척 대출 3,623억&nbsp;원(2019년 정부 지원 사업, 이투데이 2019-04-16)</span><span>11 / 17</span></div>
+</section>
+
+
+<section class="s">
+  <div class="k">기대 효과</div>
+  <h2>부산항은 친환경 설비 자금을, 참여 기관은 새 수익을 얻습니다</h2>
+  <div style="display:grid;grid-template-columns:80mm minmax(0,1fr);column-gap:4mm;row-gap:2mm;grid-template-rows:auto 85mm;margin-top:-1mm">
+    <div style="line-height:1.25;border-bottom:1.6pt solid #0d3b5c;padding-bottom:1mm;white-space:nowrap;display:flex;align-items:baseline;gap:2.5mm"><span style="font-size:11pt;font-weight:700;color:#566373">부산항은</span><span style="font-size:16pt;font-weight:800;color:#0d3b5c;letter-spacing:-.01em">친환경 설비 자금</span></div>
+    <div style="line-height:1.25;border-bottom:1.6pt solid #0d3b5c;padding-bottom:1mm;white-space:nowrap;display:flex;align-items:baseline;gap:2.5mm"><span style="font-size:11pt;font-weight:700;color:#566373">참여 기관은</span><span style="font-size:16pt;font-weight:800;color:#0d3b5c;letter-spacing:-.01em">새 수익</span></div>
+
+    <div style="background:#0d3b5c;color:#fff;border-radius:3mm;padding:4.5mm 4.5mm 4mm;display:flex;flex-direction:column;min-width:0">
+      <div style="font-size:18pt;font-weight:800;line-height:1.33;letter-spacing:-.015em;white-space:nowrap">해외 자금이 부산항의<br>환경 설비와 재생에너지에<br>들어옵니다</div>
+      <div style="margin-top:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2.5mm">
+          <div style="background:#fff;border-radius:2mm;border-top:1.6mm solid #7fb0cc;padding:1.6mm 2.8mm 2mm;min-width:0">
+            <div style="font-size:11pt;font-weight:800;color:#0d3b5c;line-height:1.3;white-space:nowrap">자산 1 · 선박 설비</div>
+            <div style="font-size:23pt;font-weight:800;color:#0d3b5c;line-height:1.2;letter-spacing:-.02em;white-space:nowrap">90억&nbsp;원</div>
+            <div style="font-size:11pt;line-height:1.3;color:#566373;white-space:nowrap">해외 자금<br>약 680만 달러</div>
+          </div>
+          <div style="background:#fff;border-radius:2mm;border-top:1.6mm solid #1f7a4d;padding:1.6mm 2.8mm 2mm;min-width:0">
+            <div style="font-size:11pt;font-weight:800;color:#1f7a4d;line-height:1.3;white-space:nowrap">자산 2 · 발전소</div>
+            <div style="font-size:23pt;font-weight:800;color:#1f7a4d;line-height:1.2;letter-spacing:-.02em;white-space:nowrap">90억&nbsp;원</div>
+            <div style="font-size:11pt;line-height:1.3;color:#566373;white-space:nowrap">펀드가 매입<br>발전 SPC 주식</div>
+          </div>
+      </div>
+      <div style="margin-top:3mm;border-top:0.6pt solid rgba(255,255,255,.35);padding-top:2.2mm;white-space:nowrap">
+        <div style="font-size:11pt;line-height:1.3;color:#c5d8e4">펀드가 1,000억&nbsp;원이 되면 해외 자금</div>
+        <div style="font-size:18pt;font-weight:800;line-height:1.25;letter-spacing:-.01em">90억<span style="font-size:13pt;font-weight:700;margin:0 1.2mm;opacity:.7">→</span>300억&nbsp;원</div>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-rows:repeat(4,minmax(0,1fr));gap:2mm;min-width:0">
+      <div class="card" style="padding:0 0 0 4.5mm;display:flex;align-items:center;min-width:0">
+        <div style="flex:1;min-width:0"><div style="font-size:11pt;font-weight:700;color:#566373;line-height:1.25;white-space:nowrap">선사 · 발전소 개발사</div><div style="font-size:12.7pt;font-weight:800;line-height:1.32;margin-top:.5mm;white-space:nowrap;letter-spacing:-.01em">설비 값을 한 번에 내지 않고,<br>지은 발전소는 팔아 다음 발전소를 짓습니다</div></div>
+        <div style="flex:0 0 59mm;align-self:stretch;display:flex;flex-direction:column;justify-content:center;background:#f4f7f9;border-left:0.6pt solid var(--line);border-radius:0 3mm 3mm 0;padding-left:3.5mm"><div style="font-size:17pt;font-weight:800;color:#0d3b5c;line-height:1.2;white-space:nowrap;letter-spacing:-.02em">20억~100억&nbsp;원</div><div style="font-size:11pt;line-height:1.3;color:var(--sub);white-space:nowrap">배 한 척의 설비 값 · 리스로 설치</div></div>
+      </div>
+      <div class="card" style="padding:0 0 0 4.5mm;display:flex;align-items:center;min-width:0">
+        <div style="flex:1;min-width:0"><div style="font-size:11pt;font-weight:700;color:#566373;line-height:1.25;white-space:nowrap">증권사 · 운용사 (예: DB증권 · DB자산운용)</div><div style="font-size:12.7pt;font-weight:800;line-height:1.32;margin-top:.5mm;white-space:nowrap;letter-spacing:-.01em">해외 자금이 들어오는 펀드 상품이 생기고,<br>펀드를 낼 때마다 보수를 받습니다</div></div>
+        <div style="flex:0 0 59mm;align-self:stretch;display:flex;flex-direction:column;justify-content:center;background:#f4f7f9;border-left:0.6pt solid var(--line);border-radius:0 3mm 3mm 0;padding-left:3.5mm"><div style="font-size:17pt;font-weight:800;color:#0d3b5c;line-height:1.2;white-space:nowrap;letter-spacing:-.02em">연 2.4억<span style="font-size:12.5pt;font-weight:700;margin:0 1.1mm;opacity:.6">→</span>8억&nbsp;원</div><div style="font-size:11pt;line-height:1.3;color:var(--sub);white-space:nowrap"><b style="color:#0d3b5c;margin-right:1.3mm">펀드 1개당</b>300억 → 1,000억&nbsp;원</div></div>
+      </div>
+      <div class="card" style="padding:0 0 0 4.5mm;display:flex;align-items:center;min-width:0">
+        <div style="flex:1;min-width:0"><div style="font-size:11pt;font-weight:700;color:#566373;line-height:1.25;white-space:nowrap">솔라나 생태계</div><div style="font-size:12.7pt;font-weight:800;line-height:1.32;margin-top:.5mm;white-space:nowrap;letter-spacing:-.01em">한국 제도권 금융의 참여가 넓어지고,<br>해외 청약금이 USDC로 들어옵니다</div></div>
+        <div style="flex:0 0 59mm;align-self:stretch;display:flex;flex-direction:column;justify-content:center;background:#f4f7f9;border-left:0.6pt solid var(--line);border-radius:0 3mm 3mm 0;padding-left:3.5mm"><div style="font-size:17pt;font-weight:800;color:#0d3b5c;line-height:1.2;white-space:nowrap;letter-spacing:-.02em">약 680만 달러</div><div style="font-size:11pt;line-height:1.3;color:var(--sub);white-space:nowrap">솔라나에서 결제되는 USDC</div></div>
+      </div>
+      <div class="card" style="padding:0 0 0 4.5mm;display:flex;align-items:center;min-width:0">
+        <div style="flex:1;min-width:0"><div style="font-size:11pt;font-weight:700;color:#566373;line-height:1.25;white-space:nowrap">해외 투자자 (전문투자자)</div><div style="font-size:12.7pt;font-weight:800;line-height:1.32;margin-top:.5mm;white-space:nowrap;letter-spacing:-.01em">한국 항만 자산에 자기 지갑으로 투자하고,<br>발행 한도와 분배 근거를 직접 확인합니다</div></div>
+        <div style="flex:0 0 59mm;align-self:stretch;display:flex;flex-direction:column;justify-content:center;background:#f4f7f9;border-left:0.6pt solid var(--line);border-radius:0 3mm 3mm 0;padding-left:3.5mm"><div style="font-size:17pt;font-weight:800;color:#0d3b5c;line-height:1.2;white-space:nowrap;letter-spacing:-.02em">연 3.8%<span style="font-size:12.5pt;font-weight:700;margin:0 1.1mm;opacity:.6">→</span>6.8%</div><div style="font-size:11pt;line-height:1.3;color:var(--sub);white-space:nowrap">자산 1 수령 · 조건 셋이 맞으면<br><span style="color:#1f7a4d;font-weight:700">자산 2 연 2.4% · 커지면 3.9%</span></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>가정 · 펀드 만기와 리스료 수취 기간 6년 · 자산 1은 펀드 300억&nbsp;원, 자산 2는 사업비 300억&nbsp;원 기준</span><span>12 / 17</span></div>
+</section>
+
+
+<section class="s">
+  <div class="k">기술 · 왜 블록체인인가</div>
+  <h2>해외 투자자는 발행 한도, 청약금, 분배 근거를 체인에서 직접 확인합니다</h2>
+  <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4mm">
+    <div style="border:0.7pt solid var(--line);border-top:1.6mm solid #0d3b5c;border-radius:3mm;padding:3.5mm 4mm 4mm;height:72mm;display:flex;flex-direction:column;min-width:0">
+      <div style="font-size:11pt;font-weight:700;color:#0d3b5c;letter-spacing:.04em;line-height:1.3">규칙 1 · 발행 한도</div>
+      <div style="font-size:16pt;font-weight:700;line-height:1.35;margin-top:1.5mm">발행량은 서명된 한도를<br>넘지 않습니다</div>
+      <div style="flex:1;display:flex;align-items:center;min-height:0">
+        <svg viewBox="0 0 64 16" style="display:block;width:100%" xmlns="http://www.w3.org/2000/svg">
+          <text x="46" y="4" font-size="3.9" font-weight="700" fill="#0d3b5c" text-anchor="end">서명된 한도 498단위</text>
+          <rect x="0" y="7" width="46" height="9" rx="1.6" fill="#0d3b5c"/>
+          <text x="43.5" y="13" font-size="4" font-weight="700" fill="#fff" text-anchor="end">발행 498단위</text>
+          <path d="M47.2,5.5 V16" stroke="#0d3b5c" stroke-width="0.7"/>
+          <rect x="48.8" y="7.3" width="14.8" height="8.4" rx="1.6" fill="none" stroke="#b3372f" stroke-width="0.4" stroke-dasharray="1.4 1"/>
+          <text x="56.2" y="13" font-size="4" font-weight="700" fill="#b3372f" text-anchor="middle">거절</text>
+        </svg>
+      </div>
+      <div style="font-size:12pt;line-height:1.5;color:var(--sub)">토큰은 SPC 수탁기관이 서명한<br>한도까지만 발행됩니다</div>
+    </div>
+    <div style="border:0.7pt solid var(--line);border-top:1.6mm solid #0d3b5c;border-radius:3mm;padding:3.5mm 4mm 4mm;height:72mm;display:flex;flex-direction:column;min-width:0">
+      <div style="font-size:11pt;font-weight:700;color:#0d3b5c;letter-spacing:.04em;line-height:1.3">규칙 2 · 청약금</div>
+      <div style="font-size:16pt;font-weight:700;line-height:1.35;margin-top:1.5mm">청약금은 프로그램 금고에<br>보관됩니다</div>
+      <div style="flex:1;display:flex;align-items:center;min-height:0">
+        <div style="width:100%;display:grid;grid-template-columns:minmax(0,1fr) 4.4mm minmax(0,1fr) 4.4mm minmax(0,1fr);align-items:center;font-size:12pt;font-weight:700;line-height:1.3;text-align:center">
+          <div style="height:14mm;border-radius:2mm;background:#dcebf3;color:#0d3b5c;display:flex;align-items:center;justify-content:center;white-space:nowrap">청약금</div>
+          <svg viewBox="0 0 4.4 5" style="width:4.4mm;height:5mm" fill="none" stroke="#0d3b5c" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"><path d="M0.7 2.5H3.6"/><path d="M2.2 1 3.8 2.5 2.2 4"/></svg>
+          <div style="height:14mm;border-radius:2mm;background:#dcebf3;color:#0d3b5c;display:flex;align-items:center;justify-content:center;white-space:nowrap">프로그램<br>금고</div>
+          <svg viewBox="0 0 4.4 5" style="width:4.4mm;height:5mm" fill="none" stroke="#0d3b5c" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"><path d="M0.7 2.5H3.6"/><path d="M2.2 1 3.8 2.5 2.2 4"/></svg>
+          <div style="height:14mm;border-radius:2mm;background:#1a7f86;color:#fff;display:flex;align-items:center;justify-content:center;white-space:nowrap">발행분만<br>지급</div>
+        </div>
+      </div>
+      <div style="font-size:12pt;line-height:1.5;color:var(--sub)">발행된 만큼만 지급되고,<br>모집이 무산되면 환불됩니다</div>
+    </div>
+    <div style="border:0.7pt solid var(--line);border-top:1.6mm solid #0d3b5c;border-radius:3mm;padding:3.5mm 4mm 4mm;height:72mm;display:flex;flex-direction:column;min-width:0">
+      <div style="font-size:11pt;font-weight:700;color:#0d3b5c;letter-spacing:.04em;line-height:1.3">규칙 3 · 분배 근거</div>
+      <div style="font-size:16pt;font-weight:700;line-height:1.35;margin-top:1.5mm">근거 자료의 해시가<br>체인에 기록됩니다</div>
+      <div style="flex:1;display:flex;align-items:center;min-height:0">
+        <div style="width:100%;display:grid;grid-template-columns:minmax(0,1fr) 4.4mm minmax(0,1fr) 4.4mm minmax(0,1fr);align-items:center;font-size:12pt;font-weight:700;line-height:1.3;text-align:center">
+          <div style="height:14mm;border-radius:2mm;background:#dcebf3;color:#0d3b5c;display:flex;align-items:center;justify-content:center;white-space:nowrap">보고 자료</div>
+          <svg viewBox="0 0 4.4 5" style="width:4.4mm;height:5mm" fill="none" stroke="#0d3b5c" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"><path d="M0.7 2.5H3.6"/><path d="M2.2 1 3.8 2.5 2.2 4"/></svg>
+          <div style="height:14mm;border-radius:2mm;background:#dcebf3;color:#0d3b5c;display:flex;align-items:center;justify-content:center;white-space:nowrap">해시 등록</div>
+          <svg viewBox="0 0 4.4 5" style="width:4.4mm;height:5mm" fill="none" stroke="#0d3b5c" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"><path d="M0.7 2.5H3.6"/><path d="M2.2 1 3.8 2.5 2.2 4"/></svg>
+          <div style="height:14mm;border-radius:2mm;background:#1a7f86;color:#fff;display:flex;align-items:center;justify-content:center;white-space:nowrap">분배 실행</div>
+        </div>
+      </div>
+      <div style="font-size:12pt;line-height:1.5;color:var(--sub)">실적 연동 분배는 보고 자료의 해시가<br>등록된 뒤에만 실행됩니다</div>
+    </div>
+  </div>
+  <div style="margin-top:5mm;background:#eef2f5;border-radius:3mm;padding:3.6mm 5mm;display:flex;align-items:center;justify-content:center;font-size:13pt;line-height:1.35;white-space:nowrap">
+    <span><b>역할 키 넷</b>을 따로 둡니다</span>
+    <span style="display:inline-block;width:.3mm;height:5mm;background:#8a97a5;margin:0 6mm"></span>
+    <span>청약과 분배는 <b>스테이블코인</b>으로 결제합니다</span>
+  </div>
+  <div class="foot"><span>태양광은 발전량에 따라 분배가 달라지는 실적 연동 자산이라 규칙 3이 적용됩니다 · 실제 기록 대조는 시연 영상 · 출처: DESIGN.md, devnet 프로그램</span><span>13 / 17</span></div>
+</section>
+
+
+<section class="s">
+  <div class="k">기술 · 토큰의 한 주기</div>
+  <h2>지갑 승인부터 분배까지, 토큰의 한 주기</h2>
+  <div style="display:flex;align-items:stretch">
+    <div style="flex:1 1 0;min-width:0;height:56mm;border:0.7pt solid var(--line);border-radius:3mm;padding:3.5mm 2.4mm 3.5mm 3mm;display:flex;flex-direction:column">
+      <div style="display:flex;align-items:center;white-space:nowrap"><span style="flex:0 0 6.5mm;width:6.5mm;height:6.5mm;border-radius:50%;background:#0d3b5c;color:#fff;font-size:11pt;font-weight:700;text-align:center;line-height:6.5mm;margin-right:1.8mm">1</span><span style="font-size:15pt;font-weight:700;line-height:1.3">지갑 승인</span></div>
+      <div style="font-size:12pt;line-height:1.45;margin-top:3mm;white-space:nowrap">자격을 확인한<br>지갑만 승인합니다</div>
+      <div style="margin-top:auto;padding-top:2.5mm;border-top:0.6pt dashed #c3cad3">
+        <div><span style="display:inline-block;background:#b3372f;color:#fff;border-radius:1.2mm;padding:.2mm 1.8mm;font-size:11pt;font-weight:700;line-height:1.4">거절</span></div>
+        <div style="font-size:12pt;font-weight:700;line-height:1.45;color:#b3372f;margin-top:1.2mm;white-space:nowrap">한국 거주자<br>지갑의 승인</div>
+      </div>
+    </div>
+    <svg viewBox="0 0 6 6" style="flex:0 0 6mm;width:6mm;height:6mm;align-self:center" fill="none" stroke="#0d3b5c" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"><path d="M1 3H4.8"/><path d="M3.1 1.2 5 3 3.1 4.8"/></svg>
+    <div style="flex:1 1 0;min-width:0;height:56mm;border:0.7pt solid var(--line);border-radius:3mm;padding:3.5mm 2.4mm 3.5mm 3mm;display:flex;flex-direction:column">
+      <div style="display:flex;align-items:center;white-space:nowrap"><span style="flex:0 0 6.5mm;width:6.5mm;height:6.5mm;border-radius:50%;background:#0d3b5c;color:#fff;font-size:11pt;font-weight:700;text-align:center;line-height:6.5mm;margin-right:1.8mm">2</span><span style="font-size:15pt;font-weight:700;line-height:1.3">청약</span></div>
+      <div style="font-size:12pt;line-height:1.45;margin-top:3mm;white-space:nowrap">청약금을 프로그램<br>금고에 보관합니다</div>
+      <div style="margin-top:auto;padding-top:2.5mm;border-top:0.6pt dashed #c3cad3">
+        <div><span style="display:inline-block;background:#b3372f;color:#fff;border-radius:1.2mm;padding:.2mm 1.8mm;font-size:11pt;font-weight:700;line-height:1.4">거절</span></div>
+        <div style="font-size:12pt;font-weight:700;line-height:1.45;color:#b3372f;margin-top:1.2mm;white-space:nowrap">모집 무산 뒤<br>SPC 운용사의 인출</div>
+      </div>
+    </div>
+    <svg viewBox="0 0 6 6" style="flex:0 0 6mm;width:6mm;height:6mm;align-self:center" fill="none" stroke="#0d3b5c" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"><path d="M1 3H4.8"/><path d="M3.1 1.2 5 3 3.1 4.8"/></svg>
+    <div style="flex:1 1 0;min-width:0;height:56mm;border:0.7pt solid var(--line);border-radius:3mm;padding:3.5mm 2.4mm 3.5mm 3mm;display:flex;flex-direction:column">
+      <div style="display:flex;align-items:center;white-space:nowrap"><span style="flex:0 0 6.5mm;width:6.5mm;height:6.5mm;border-radius:50%;background:#0d3b5c;color:#fff;font-size:11pt;font-weight:700;text-align:center;line-height:6.5mm;margin-right:1.8mm">3</span><span style="font-size:15pt;font-weight:700;line-height:1.3">발행</span></div>
+      <div style="font-size:12pt;line-height:1.45;margin-top:3mm;white-space:nowrap">서명된 한도까지만<br>발행합니다</div>
+      <div style="margin-top:auto;padding-top:2.5mm;border-top:0.6pt dashed #c3cad3">
+        <div><span style="display:inline-block;background:#b3372f;color:#fff;border-radius:1.2mm;padding:.2mm 1.8mm;font-size:11pt;font-weight:700;line-height:1.4">거절</span></div>
+        <div style="font-size:12pt;font-weight:700;line-height:1.45;color:#b3372f;margin-top:1.2mm;white-space:nowrap">서명이 없는 수령<br>한도를 넘는 발행</div>
+      </div>
+    </div>
+    <svg viewBox="0 0 6 6" style="flex:0 0 6mm;width:6mm;height:6mm;align-self:center" fill="none" stroke="#0d3b5c" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"><path d="M1 3H4.8"/><path d="M3.1 1.2 5 3 3.1 4.8"/></svg>
+    <div style="flex:1 1 0;min-width:0;height:56mm;border:0.7pt solid var(--line);border-radius:3mm;padding:3.5mm 2.4mm 3.5mm 3mm;display:flex;flex-direction:column">
+      <div style="display:flex;align-items:center;white-space:nowrap"><span style="flex:0 0 6.5mm;width:6.5mm;height:6.5mm;border-radius:50%;background:#0d3b5c;color:#fff;font-size:11pt;font-weight:700;text-align:center;line-height:6.5mm;margin-right:1.8mm">4</span><span style="font-size:15pt;font-weight:700;line-height:1.3">이전 · 담보</span></div>
+      <div style="font-size:12pt;line-height:1.45;margin-top:3mm;white-space:nowrap">승인된 지갑끼리<br>이전하고 차입합니다</div>
+      <div style="margin-top:auto;padding-top:2.5mm;border-top:0.6pt dashed #c3cad3">
+        <div><span style="display:inline-block;background:#b3372f;color:#fff;border-radius:1.2mm;padding:.2mm 1.8mm;font-size:11pt;font-weight:700;line-height:1.4">거절</span></div>
+        <div style="font-size:12pt;font-weight:700;line-height:1.45;color:#b3372f;margin-top:1.2mm;white-space:nowrap">미승인 지갑 이전<br>보유자 100명 초과</div>
+      </div>
+    </div>
+    <svg viewBox="0 0 6 6" style="flex:0 0 6mm;width:6mm;height:6mm;align-self:center" fill="none" stroke="#0d3b5c" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"><path d="M1 3H4.8"/><path d="M3.1 1.2 5 3 3.1 4.8"/></svg>
+    <div style="flex:1 1 0;min-width:0;height:56mm;border:0.7pt solid var(--line);border-radius:3mm;padding:3.5mm 2.4mm 3.5mm 3mm;display:flex;flex-direction:column">
+      <div style="display:flex;align-items:center;white-space:nowrap"><span style="flex:0 0 6.5mm;width:6.5mm;height:6.5mm;border-radius:50%;background:#0d3b5c;color:#fff;font-size:11pt;font-weight:700;text-align:center;line-height:6.5mm;margin-right:1.8mm">5</span><span style="font-size:15pt;font-weight:700;line-height:1.3">분배</span></div>
+      <div style="font-size:12pt;line-height:1.45;margin-top:3mm;white-space:nowrap">보유 비율대로<br>분배합니다</div>
+      <div style="margin-top:auto;padding-top:2.5mm;border-top:0.6pt dashed #c3cad3">
+        <div><span style="display:inline-block;background:#b3372f;color:#fff;border-radius:1.2mm;padding:.2mm 1.8mm;font-size:11pt;font-weight:700;line-height:1.4">거절</span></div>
+        <div style="font-size:12pt;font-weight:700;line-height:1.45;color:#b3372f;margin-top:1.2mm;white-space:nowrap">보고 해시가 없는<br>실적 연동 분배</div>
+      </div>
+    </div>
+  </div>
+  <div style="display:grid;grid-template-columns:36mm 36mm 44mm minmax(0,1fr);gap:4mm;margin-top:5mm">
+    <div style="border:0.7pt solid var(--line);border-radius:3mm;padding:0 4mm;height:26mm;display:flex;flex-direction:column;justify-content:center"><div style="font-size:16pt;font-weight:700;line-height:1.3;white-space:nowrap">19개</div><div style="font-size:12pt;color:var(--sub);line-height:1.4;white-space:nowrap">프로그램 명령</div></div>
+    <div style="border:0.7pt solid var(--line);border-radius:3mm;padding:0 4mm;height:26mm;display:flex;flex-direction:column;justify-content:center"><div style="font-size:16pt;font-weight:700;line-height:1.3;white-space:nowrap">34개</div><div style="font-size:12pt;color:var(--sub);line-height:1.4;white-space:nowrap">자동 테스트</div></div>
+    <div style="border:0.7pt solid var(--line);border-radius:3mm;padding:0 4mm;height:26mm;display:flex;flex-direction:column;justify-content:center"><div style="font-size:16pt;font-weight:700;line-height:1.3;white-space:nowrap">400건</div><div style="font-size:12pt;color:var(--sub);line-height:1.4;white-space:nowrap">devnet 시험 거래</div></div>
+    <div style="background:#0d3b5c;color:#fff;border-radius:3mm;padding:0 6mm;height:26mm;display:flex;align-items:center;gap:6mm;min-width:0"><div style="font-size:32pt;font-weight:800;line-height:1.1;letter-spacing:-.01em;white-space:nowrap">32 / 32건</div><div style="font-size:13pt;font-weight:700;line-height:1.4;white-space:nowrap">거절되어야 할 거래를<br>모두 거절했습니다</div></div>
+  </div>
+  <div class="foot"><span>프로그램 밖에서는 토큰 계정이 동결되어 있습니다 (Token-2022 기본 계정 상태) · 시험 거래 2026-11-22·24, 12-11 실행 · 출처: notes/devnet-run-*.md, 자동 테스트</span><span>14 / 17</span></div>
+</section>
+
+
+<section class="s">
+  <div class="k">부록 · 자산 1 입력과 가정의 출처</div>
+  <h2 style="font-size:20pt;margin-bottom:3mm">자산 1 입력값과 출처</h2>
+  <table class="tight pa" style="font-size:10.5pt;line-height:1.35"><tr><th>입력</th><th style="width:58mm">값</th><th>근거</th></tr>
+  <tr><td class="k2">설비 수요</td><td>스크러버를 단 배가<br>세계 선복량의 약 31%</td><td>2020년부터 선박 연료 황 함유량 상한 0.5%(IMO 2020, 이전 3.5%).<br>보급률은 Clarksons Research(2026년 초)</td></tr>
+  <tr><td class="k2">설치비</td><td>척당 20억~100억 원</td><td>뉴스토마토 2019(설치비). 부산 실증에서 보도된 스크러버 한 건은 약 20억 원(CEO스코어데일리 2026-10-22)</td></tr>
+  <tr><td class="k2">리스채권 수익률</td><td>연 8%, 리스 6년</td><td>가정. 차주 등급 BBB+ 기준, BBB+ 회사채 3년물 7.91%(2026-08 보도)</td></tr>
+  <tr><td class="k2">선순위 목표</td><td>연 5.5%, 펀드의 70%</td><td>A급 회사채 5.17%(2026-10). 기관의 선순위 대출 펀드 목표는 보수 차감 후 6.0% 이상(2026-11 공고), 민자 인프라 선순위 대출은 5~6%(2026-02)</td></tr>
+  <tr><td class="k2">보수·예상 손실</td><td>보수와 비용 연 1.0%,<br>예상 신용손실 연 0.5%</td><td>부동산 운용사 총비용 1.10~1.34%(뉴스토마토 2026-07-24). 예상 손실은 가정</td></tr>
+  <tr><td class="k2">세금·역외 유지비</td><td>원천징수 22%,<br>역외 유지비 연 1.5억 원</td><td>조세조약 적용 전 세율. 유지비는 싱가포르 VCC를 외부 인가 운용사에 맡길 때의 추정(0.8억~2.5억 원)</td></tr></table>
+  <div class="foot"><span>계산: docs/03-경제성.md 4·5절 · 펀드 300억&nbsp;원, 중간 가정</span><span>15 / 17</span></div>
+</section>
+
+
+<section class="s">
+  <div class="k">부록 · 자산 2 입력과 가정의 출처</div>
+  <h2 style="font-size:20pt;margin-bottom:3mm">자산 2 입력값과 출처</h2>
+  <table class="tight pa" style="font-size:10.5pt;line-height:1.35"><tr><th>입력</th><th style="width:58mm">값</th><th>근거</th></tr>
+  <tr><td class="k2">발전량</td><td>1년차 kW당 1,027kWh,<br>열화 연 0.8%</td><td>남부발전 부산신항 태양광(115kW, 공공데이터 15030079 사양) 2013-01~2026-02 시간별&nbsp;실측. 2013년 회귀 적합 연간 발전량 118.1MWh ÷ 115kW = kW당 1,027kWh.<br>최근 kW당 약 978kWh는 12년 된 설비 값. 보수적인 입력</td></tr>
+  <tr><td class="k2">단가</td><td>kWh당 177.2원, 20년 고정</td><td>기준 전력거래가격 86.35원 + (제2차 상한가 146.915원 − 86.35원) × 지붕 3MW 이하 가중치&nbsp;1.5(고시 별표 2). 상한가는 공고표의 준공 2021~26 구간. 우대가격 없을 때의 상한</td></tr>
+  <tr><td class="k2">운영비</td><td>kW당 연 47.8천 원, 연 2% 상승</td><td>유지관리·보험·안전관리·인버터 교체 적립 22.8 + 지붕 임차 25<br>(에경연 기본 24-22, 건물형 1MW 기준 값)</td></tr>
+  <tr><td class="k2">법인세·감가</td><td>발전 SPC 단계 과세, 감가 16년</td><td>2026년 세율 (법인세법 제55조), 전기업 기준내용연수 16년 (시행규칙 별표 6, 범위 12~20년)</td></tr>
+  <tr><td class="k2">할인율</td><td>매입과 6년 뒤 매각 모두 5%</td><td>가정</td></tr>
+  <tr><td class="k2">구조</td><td>대출 210억(18년, 5.5%) + 지분 90억</td><td>5.5%는 하나 솔라론 3년 조건 공시 금리(4.688~7.088%, 2025-12-12) 안.<br>국내 펀드 보수와 비용 지분의 1%(연 0.9억 원, 자산 1 펀드는 약 3억 원),<br>원천징수 22%(조세조약 전, 배당·차익분만 과세 가정), 역외 유지비 연 1.5억 원</td></tr>
+  <tr><td class="k2">비교 기준</td><td>연 3.73%</td><td>온체인 미국 국채 토큰 7일 수익률 (rwa.xyz, 2026-12-11, 달러 기준)</td></tr></table>
+  <div class="foot"><span>출처: 공공데이터포털 15043388·15030079, 에너지공단 제2차 공고, 고시 제2026-233호, 에너지경제연구원 기본 24-22, 법인세법·시행규칙 별표 6</span><span>16 / 17</span></div>
+</section>
+
+
+<section class="s" style="background:#e8f1f6">
+  <div style="position:absolute;right:-30mm;top:-30mm"><svg viewBox="0 0 80.00 76.75" style="width:128mm;height:122.8mm;display:block;overflow:visible" fill="none" stroke="#0d3b5c" stroke-linecap="round" stroke-linejoin="round">
+<path d="M38.50,56.22 L38.47,56.24 M21.71,53.73 L19.97,57.90 M36.23,55.61 L35.66,54.26 L36.67,53.17 L36.41,52.09 M64.87,39.61 L64.73,36.73 L64.23,36.31 L62.80,36.35 L61.71,38.54 L60.98,38.26 L61.38,37.01 L60.91,36.53 L58.78,35.98 L57.07,34.70 L58.21,33.05 L58.82,30.85 L57.51,29.24 L56.61,29.06 L56.58,27.51 L54.91,26.43 M49.82,48.51 L48.34,47.11 L48.24,45.62 L47.16,43.48 M52.79,46.16 L52.72,46.11 M49.37,16.02 L52.65,17.45 L52.83,18.67 L51.72,20.74 L52.04,21.31 L51.12,24.59 L54.37,24.62 L54.12,25.77 L54.91,26.43 M53.06,43.48 L50.94,40.51 L50.40,38.48 M42.41,47.38 L42.54,49.63 M42.41,47.38 L38.77,46.47 L38.14,47.84 L36.09,48.79 M42.41,47.38 L42.23,45.98 L43.44,46.07 L44.82,45.21 L45.30,44.15 M54.91,26.43 L53.27,29.59 L52.13,31.00 L50.81,31.57 L50.95,33.57 L49.55,34.21 M34.09,47.99 L36.09,48.79 M34.09,47.99 L33.02,47.74 L32.67,50.05 L32.00,50.99 M34.09,47.99 L34.84,47.21 L34.51,46.53 L34.96,45.39 L33.98,43.78 L34.33,42.72 L33.84,41.33 L35.11,40.11 L35.84,40.15 L35.63,38.49 M38.06,56.33 L38.10,56.32 M36.09,48.79 L36.41,52.09 M31.94,29.56 L31.66,34.63 L30.64,35.67 L31.03,35.96 L30.47,36.68 M39.01,53.25 L36.41,52.09 M26.21,51.43 L25.56,50.07 M41.74,31.12 L40.21,34.76 L39.14,35.73 L39.18,36.46 M41.74,31.12 L44.48,31.11 L45.98,32.00 L45.82,32.87 L49.55,34.21 M41.74,31.12 L41.67,30.39 L39.53,30.15 L40.31,28.29 L39.44,27.14 L39.92,25.60 L37.97,24.70 L38.91,23.88 L40.23,20.81 M25.56,50.07 L22.39,53.51 L21.74,53.60 M25.56,50.07 L26.27,47.75 L26.37,39.60 L29.51,36.82 L30.47,36.68 M32.00,50.99 L30.39,50.53 L29.16,52.10 L27.21,51.24 L26.32,51.44 M32.00,50.99 L32.85,53.21 L33.95,54.22 L33.37,55.48 L33.92,55.44 L34.55,56.61 L34.09,59.74 L33.15,59.07 L33.01,59.44 M39.18,36.46 L39.78,37.26 M39.18,36.46 L37.76,36.50 L35.63,38.49 M36.23,55.62 L36.42,56.13 M39.78,37.26 L41.69,37.81 L44.89,36.29 L45.84,37.22 L49.62,38.13 L50.35,39.37 M39.78,37.26 L40.29,39.08 L41.90,39.23 L42.19,40.47 L43.32,40.78 L43.58,40.06 L44.62,40.84 L45.15,41.66 L44.56,43.27 L45.30,44.15 M47.16,43.48 L45.30,44.15 M47.16,43.48 L46.77,42.63 L47.52,41.58 L47.57,40.07 L48.95,39.90 L49.71,40.76 L50.35,39.37 M30.47,36.68 L30.84,37.32 L31.36,37.05 L32.27,37.72 L33.52,37.58 L33.61,38.25 L35.63,38.49 M50.40,38.48 L50.35,39.37 M50.40,38.48 L50.54,35.94 L49.76,35.41 L49.55,34.21" stroke-width="0.18" stroke-opacity="0.07"/>
+<path d="M38.50,56.22 L39.42,55.84 L39.96,56.20 L39.76,55.81 L40.05,55.47 L40.44,56.16 L40.31,55.37 L41.39,55.07 L43.43,56.47 L44.66,58.17 L44.49,58.44 L45.51,60.25 L45.36,59.23 L47.08,59.00 L47.08,59.63 L46.56,60.25 L44.84,60.79 L45.51,61.40 L45.48,60.75 L45.95,62.32 L47.43,63.02 L46.78,64.55 L46.04,64.99 L45.16,64.69 L45.08,63.75 L44.41,62.89 L43.41,63.26 L42.72,62.49 L43.06,62.01 L42.43,61.30 L41.22,61.17 L37.51,58.23 L37.68,57.70 L37.35,57.45 L38.03,57.30 L37.39,57.20 L37.17,56.57 L37.50,56.38 L38.12,56.86 L38.06,56.33 M38.50,56.22 L38.28,55.69 L38.57,55.06 L38.26,54.56 L38.93,54.94 L39.15,54.65 L38.55,54.19 L38.64,53.96 L39.29,54.19 L38.72,53.75 L39.01,53.25 M21.71,53.73 L21.74,53.60 M21.71,53.73 L21.74,53.60 M36.23,55.61 L36.23,55.62 M36.23,55.61 L36.23,55.62 M64.87,39.61 L64.52,40.15 L64.24,39.86 L63.46,40.28 L63.07,42.83 L62.56,42.95 L62.92,43.24 L62.33,43.96 L61.72,43.86 L60.60,44.83 L58.96,43.98 L57.62,44.04 L56.57,44.47 L56.28,45.37 L55.89,45.39 L55.77,44.83 L56.18,44.28 L55.57,44.49 L55.23,45.08 L54.60,44.87 L53.36,43.59 L53.82,44.64 L52.79,46.16 M64.87,39.61 L65.64,39.81 L65.93,38.72 L66.42,38.76 L66.80,39.29 L67.51,38.88 L67.36,38.06 L68.35,36.97 L68.62,35.86 L68.34,35.33 L68.84,33.37 L68.09,32.18 L69.73,32.22 L70.26,31.12 L70.16,30.60 L70.79,30.18 L70.52,29.06 L70.96,28.92 L71.19,27.85 L71.99,27.21 L71.77,24.61 L70.83,25.03 L70.55,24.61 L69.82,25.13 L69.18,24.96 L68.97,24.19 L69.29,23.75 L70.38,23.95 L70.63,22.43 L71.92,22.51 L72.32,21.93 L72.36,21.01 L73.10,20.55 L72.64,19.37 L73.24,18.79 L73.23,17.91 L73.61,17.74 L73.67,17.21 L73.25,17.47 L73.08,16.72 L73.38,16.16 L73.10,16.44 L72.80,15.83 L73.12,15.74 L73.85,13.33 L76.45,11.89 L77.40,12.54 L77.41,13.12 L77.18,13.09 L77.67,13.51 L79.14,13.49 L79.71,12.89 L79.36,12.66 L80.00,11.33 L79.43,10.43 L78.22,10.10 L77.37,9.16 L77.02,9.48 L76.14,9.03 L76.75,8.24 L76.87,7.26 L76.25,6.24 L76.66,4.49 L76.11,4.38 L75.64,3.12 L74.32,1.68 L73.85,0.42 L72.50,0.74 L71.78,0.28 L71.34,0.99 L70.15,0.57 L69.42,1.01 L69.21,1.60 L68.52,1.35 L66.41,1.91 L65.00,1.44 L63.71,0.00 L62.65,1.27 L63.53,2.47 L63.38,4.15 L62.70,4.76 L62.61,5.32 L61.38,5.84 L60.20,7.13 L58.54,6.63 L57.77,6.19 L57.65,5.73 L56.59,5.68 L56.33,5.04 L55.78,4.76 L54.07,4.31 L52.91,4.40 L52.60,5.65 L53.17,6.20 L53.39,7.14 L52.26,8.24 L52.04,10.81 L51.24,11.45 L50.87,12.68 L50.06,13.25 L49.80,15.31 L49.37,16.02 M49.82,48.51 L51.26,48.08 L52.79,46.16 M49.82,48.51 L50.62,49.01 L50.36,49.37 L50.58,49.53 L51.20,48.80 L52.21,51.51 L52.33,53.46 L51.65,55.52 L50.43,55.28 L50.00,54.73 L48.39,55.63 L47.13,55.47 L46.99,53.86 L46.69,53.81 L46.00,53.94 L46.03,54.62 L44.05,54.62 L42.84,53.83 L43.27,53.15 L43.02,52.92 L43.87,52.10 L43.63,51.72 L43.20,51.80 L43.75,51.06 L42.55,50.92 L42.77,50.35 L42.54,49.63 M49.37,16.02 L48.58,15.80 L47.50,16.31 L46.27,16.39 L43.77,18.91 L42.51,18.61 L41.73,17.84 L40.44,19.29 L40.23,20.81 M53.06,43.48 L53.72,44.65 L52.72,46.11 M53.06,43.48 L52.85,43.59 L53.50,44.64 L52.27,45.10 L52.72,45.34 L51.81,45.28 L51.47,44.85 L50.81,45.25 L50.34,46.11 L50.40,46.47 L50.76,46.46 L50.75,47.67 L49.85,48.34 L51.10,48.09 L52.72,46.11 M38.06,56.33 L37.62,55.89 L36.42,56.13 M38.10,56.32 L38.00,55.99 L38.30,55.88 L38.47,56.24 M38.10,56.32 L38.32,56.55 L38.47,56.24 M19.97,57.90 L22.69,59.50 L24.63,59.52 L25.41,64.42 L25.93,65.40 L26.76,65.61 L26.47,67.08 L26.94,68.21 L27.28,67.42 L27.92,67.28 L28.03,66.72 L27.05,66.73 L27.61,66.72 L28.07,66.22 L27.56,65.85 L27.55,65.37 L28.11,65.06 L29.52,65.31 L29.60,64.51 L28.17,64.24 L28.06,63.61 L28.68,63.88 L29.90,63.03 L30.46,63.36 L30.79,65.06 L32.52,65.23 L31.58,62.30 L31.55,59.96 L31.18,59.11 L31.24,58.40 L31.87,58.56 L32.03,59.07 L32.56,59.06 L32.18,58.50 L32.90,57.98 L33.01,59.44 M19.97,57.90 L18.58,58.35 L18.56,59.24 L15.92,59.30 L16.74,53.17 L17.51,51.85 L16.76,51.62 L14.60,59.31 L14.28,62.29 L13.83,62.96 L12.48,62.67 L10.21,61.10 L10.39,60.80 L10.89,61.09 L12.67,61.10 L12.77,59.26 L6.44,59.09 L6.30,61.81 L6.76,61.56 L6.86,60.08 L7.31,60.20 L7.64,61.14 L9.60,61.24 L10.21,62.16 L8.17,63.04 L8.86,64.54 L9.02,66.50 L8.76,68.04 L7.80,68.61 L7.09,71.03 L6.59,71.33 L6.61,72.00 L7.48,73.20 L7.04,74.42 L7.43,75.01 L5.28,76.75 L5.64,75.51 L4.33,75.57 L4.40,74.31 L3.84,74.20 L3.87,73.54 L4.69,73.37 L4.03,72.74 L4.90,72.40 L5.07,71.82 L3.85,71.02 L2.74,70.87 L2.65,70.31 L1.91,70.52 L1.66,69.88 L3.29,69.62 L3.23,68.74 L2.47,68.69 L2.17,68.07 L2.75,68.03 L2.88,66.77 L2.08,66.06 L1.91,65.46 L0.60,65.13 L0.47,64.13 L1.83,63.80 L1.88,63.01 L2.21,63.21 L4.53,62.72 L4.74,61.76 L4.41,60.99 L5.82,60.50 L5.81,59.05 L2.47,58.76 L2.05,57.74 L4.90,57.87 L5.44,57.32 L6.08,57.93 L6.16,57.48 L4.86,56.34 L4.56,55.53 L4.88,54.92 L6.74,54.92 L7.59,53.96 L7.72,52.82 L6.88,52.25 L6.19,49.65 L5.27,49.91 L3.42,49.07 L2.12,47.84 L2.02,47.25 L1.34,47.28 L1.28,46.41 L0.09,45.01 L0.06,44.20 L1.12,44.20 L1.93,43.71 L2.35,44.00 L3.48,43.74 L5.05,44.62 L6.86,43.95 L7.79,44.20 L8.31,42.80 L10.23,42.28 L11.35,42.50 L11.20,44.14 L12.03,45.32 L12.71,45.39 L12.66,43.85 L13.64,43.83 L13.64,43.42 L12.13,41.38 L12.35,40.97 L13.56,41.50 L13.77,39.42 L12.90,38.41 L12.93,37.50 L12.02,35.82 L14.17,33.53 L14.95,33.31 L16.12,33.64 L18.26,33.27 L17.45,32.30 L18.15,31.73 L18.05,32.21 L18.27,31.75 L18.60,31.82 L19.37,33.12 L20.04,33.54 L22.43,31.37 L23.68,30.80 L24.87,31.49 L25.97,31.34 L29.58,30.64 L31.94,29.56 M31.94,29.56 L34.04,24.34 L34.29,22.10 L36.63,20.97 L38.46,21.61 L39.22,20.76 L40.23,20.81 M39.01,53.25 L39.38,52.30 L40.12,52.82 L40.28,52.62 L39.63,52.12 L39.81,51.66 L40.58,52.26 L39.92,51.38 L40.15,50.80 L40.98,50.45 L40.54,51.34 L41.09,51.86 L42.54,49.63 M26.21,51.43 L26.32,51.44 M26.21,51.43 L26.32,51.44 M36.42,56.13 L36.61,57.73 L36.17,59.89 L35.78,60.11 L35.37,59.61 L34.82,60.18 L35.59,61.26 L35.99,62.64 L34.81,63.56 L34.71,64.39 L33.63,64.73 L34.32,64.37 L33.98,64.42 L33.62,62.51 L34.19,62.04 L33.18,60.84 L33.01,59.44" stroke-width="0.26" stroke-opacity="0.13"/>
+</svg></div>
+  <p style="font-size:20pt;font-weight:600;line-height:1.4;color:var(--sub);margin:20mm 0 0;white-space:nowrap;position:relative;text-align:center">부산항의 친환경 인프라를 세계 투자자가 투자하는 자산으로</p>
+  <h1 style="font-size:80pt;line-height:1.15;margin:3mm 0 0;white-space:nowrap;position:relative;color:#0d3b5c;text-align:center">감사합니다</h1>
+  <div style="position:absolute;left:15mm;right:0;bottom:22mm">
+    <div style="display:grid;grid-template-columns:47mm 47mm 36mm 36mm 36mm;column-gap:6mm;align-items:end;border-bottom:0.9pt solid #9fb0be;padding-bottom:0.6mm"><div style="display:flex;justify-content:center;align-items:flex-end;opacity:1"><svg style="width:47mm;height:auto;display:block;overflow:visible" viewBox="0 0 720 440" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <defs><clipPath><rect x="150" y="290" width="70" height="0"/></clipPath></defs>
+    <circle cx="184" cy="232" r="92" fill="#dcebf3"/>
+    <g fill="#d9dee5"><circle cx="198" cy="172" r="11"/><circle cx="220" cy="150" r="15"/><circle cx="250" cy="130" r="20"/></g>
+    <g>
+      <g><rect class="ct" data-i="0" x="226" y="262" width="60" height="26" rx="3" fill="#b9c4ce"/><rect class="ct" data-i="1" x="226" y="234" width="60" height="26" rx="3" fill="#9aa8b5"/><rect class="ct" data-i="2" x="226" y="206" width="60" height="26" rx="3" fill="#d9dee5"/><rect class="ct" data-i="3" x="290" y="262" width="60" height="26" rx="3" fill="#7d93a6"/><rect class="ct" data-i="4" x="290" y="234" width="60" height="26" rx="3" fill="#b9c4ce"/><rect class="ct" data-i="5" x="290" y="206" width="60" height="26" rx="3" fill="#9aa8b5"/><rect class="ct" data-i="6" x="290" y="178" width="60" height="26" rx="3" fill="#d9dee5"/><rect class="ct" data-i="7" x="354" y="262" width="60" height="26" rx="3" fill="#d9dee5"/><rect class="ct" data-i="8" x="354" y="234" width="60" height="26" rx="3" fill="#7d93a6"/><rect class="ct" data-i="9" x="354" y="206" width="60" height="26" rx="3" fill="#b9c4ce"/><rect class="ct" data-i="10" x="354" y="178" width="60" height="26" rx="3" fill="#9aa8b5"/><rect class="ct" data-i="11" x="418" y="262" width="60" height="26" rx="3" fill="#9aa8b5"/><rect class="ct" data-i="12" x="418" y="234" width="60" height="26" rx="3" fill="#d9dee5"/><rect class="ct" data-i="13" x="418" y="206" width="60" height="26" rx="3" fill="#7d93a6"/><rect class="ct" data-i="14" x="482" y="262" width="60" height="26" rx="3" fill="#b9c4ce"/><rect class="ct" data-i="15" x="482" y="234" width="60" height="26" rx="3" fill="#9aa8b5"/><rect class="ct" data-i="16" x="482" y="206" width="60" height="26" rx="3" fill="#d9dee5"/><rect class="ct" data-i="17" x="482" y="178" width="60" height="26" rx="3" fill="#7d93a6"/><rect class="ct" data-i="18" x="546" y="262" width="60" height="26" rx="3" fill="#7d93a6"/><rect class="ct" data-i="19" x="546" y="234" width="60" height="26" rx="3" fill="#b9c4ce"/></g>
+      <rect x="164" y="196" width="40" height="94" rx="5" fill="#9aa8b5"/>
+      <rect x="164" y="196" width="40" height="94" rx="5" fill="#0d3b5c" clip-path="url(#scrClip)"/>
+      <rect x="164" y="208" width="40" height="10" fill="#fff" opacity=".85"/>
+      <rect x="58" y="170" width="96" height="120" rx="5" fill="#fff" stroke="#16202a" stroke-width="4"/>
+      <rect x="46" y="162" width="120" height="14" rx="4" fill="#16202a"/>
+      <rect x="70" y="188" width="72" height="14" rx="3" fill="#34444f"/>
+      <path d="M70,220 H142 M70,242 H142 M70,264 H142" stroke="#c4d0da" stroke-width="4"/>
+      <path d="M106,162 V136" stroke="#16202a" stroke-width="4"/><rect x="88" y="128" width="36" height="9" rx="4" fill="#16202a"/><path d="M118,162 V150" stroke="#16202a" stroke-width="4"/>
+      <path d="M30,290 H616 L700,262 L668,350 Q660,372 636,372 H66 Q44,372 40,350 Z" fill="#34444f"/>
+      <path d="M42,338 H672" stroke="#7d93a6" stroke-width="4"/>
+      <path d="M648,300 H672" stroke="#c4d0da" stroke-width="4"/>
+    </g>
+    <path class="draw" d="M0,396 Q42,380 84,396 T168,396 T252,396 T336,396 T420,396 T504,396 T588,396 T672,396" stroke="#8fa3b3" stroke-width="3"/>
+    <path class="draw" d="M40,424 Q82,408 124,424 T208,424 T292,424 T376,424 T460,424 T544,424 T628,424" stroke="#c4d0da" stroke-width="3"/>
+    <g><path d="M184,192 V96" stroke="#0d3b5c" stroke-width="3.5"/><circle cx="184" cy="192" r="6" fill="#0d3b5c"/></g>
+  </svg></div><div style="display:flex;justify-content:center;align-items:flex-end;opacity:1"><svg style="width:47mm;height:auto;display:block;overflow:visible" viewBox="0 40 720 400" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="590" cy="150" r="84" fill="#d6e9dd"/>
+<path d="M560.0,250.0 L680.0,166.0 L680.0,262.0 L560.0,346.0 Z" fill="#9aa8b5"/>
+<rect x="40" y="250" width="520" height="96" fill="#d9dee5"/>
+<rect x="40" y="336" width="520" height="10" fill="#34444f"/>
+<path d="M560.0,336.0 L680.0,252.0 L680.0,262.0 L560.0,346.0 Z" fill="#2a3842"/>
+<rect x="66" y="294" width="42" height="42" rx="2" fill="#7d93a6"/>
+<path d="M70,307 H104 M70,320 H104" stroke="#b9c4ce" stroke-width="2.5"/>
+<rect x="136" y="294" width="42" height="42" rx="2" fill="#7d93a6"/>
+<path d="M140,307 H174 M140,320 H174" stroke="#b9c4ce" stroke-width="2.5"/>
+<rect x="206" y="294" width="42" height="42" rx="2" fill="#7d93a6"/>
+<path d="M210,307 H244 M210,320 H244" stroke="#b9c4ce" stroke-width="2.5"/>
+<rect x="276" y="294" width="42" height="42" rx="2" fill="#7d93a6"/>
+<path d="M280,307 H314 M280,320 H314" stroke="#b9c4ce" stroke-width="2.5"/>
+<rect x="346" y="294" width="42" height="42" rx="2" fill="#7d93a6"/>
+<path d="M350,307 H384 M350,320 H384" stroke="#b9c4ce" stroke-width="2.5"/>
+<rect x="416" y="294" width="42" height="42" rx="2" fill="#7d93a6"/>
+<path d="M420,307 H454 M420,320 H454" stroke="#b9c4ce" stroke-width="2.5"/>
+<rect x="486" y="294" width="42" height="42" rx="2" fill="#7d93a6"/>
+<path d="M490,307 H524 M490,320 H524" stroke="#b9c4ce" stroke-width="2.5"/>
+<path d="M30.2,252.5 L562.6,252.5 L689.8,163.5 L157.4,163.5 Z" fill="#b9c4ce"/>
+<path d="M30.2,252.5 L562.6,252.5 L562.6,262.5 L30.2,262.5 Z" fill="#7d93a6"/>
+<path d="M562.6,252.5 L689.8,163.5 L689.8,173.5 L562.6,262.5 Z" fill="#566f82"/>
+<path d="M66.4,242.4 L118.4,242.4 L145.6,223.4 L93.6,223.4 Z" fill="#1f7a4d"/>
+<path d="M92.4,242.4 L119.6,223.4" stroke="#4f9a74" stroke-width="1.5"/>
+<path d="M128.8,242.4 L180.8,242.4 L208.0,223.4 L156.0,223.4 Z" fill="#1f7a4d"/>
+<path d="M154.8,242.4 L182.0,223.4" stroke="#4f9a74" stroke-width="1.5"/>
+<path d="M191.2,242.4 L243.2,242.4 L270.4,223.4 L218.4,223.4 Z" fill="#1f7a4d"/>
+<path d="M217.2,242.4 L244.4,223.4" stroke="#4f9a74" stroke-width="1.5"/>
+<path d="M253.6,242.4 L305.6,242.4 L332.8,223.4 L280.8,223.4 Z" fill="#1f7a4d"/>
+<path d="M279.6,242.4 L306.8,223.4" stroke="#4f9a74" stroke-width="1.5"/>
+<path d="M316.0,242.4 L368.0,242.4 L395.2,223.4 L343.2,223.4 Z" fill="#1f7a4d"/>
+<path d="M342.0,242.4 L369.2,223.4" stroke="#4f9a74" stroke-width="1.5"/>
+<path d="M378.4,242.4 L430.4,242.4 L457.6,223.4 L405.6,223.4 Z" fill="#1f7a4d"/>
+<path d="M404.4,242.4 L431.6,223.4" stroke="#4f9a74" stroke-width="1.5"/>
+<path d="M440.8,242.4 L492.8,242.4 L520.0,223.4 L468.0,223.4 Z" fill="#1f7a4d"/>
+<path d="M466.8,242.4 L494.0,223.4" stroke="#4f9a74" stroke-width="1.5"/>
+<path d="M503.2,242.4 L555.2,242.4 L582.4,223.4 L530.4,223.4 Z" fill="#1f7a4d"/>
+<path d="M529.2,242.4 L556.4,223.4" stroke="#4f9a74" stroke-width="1.5"/>
+<path d="M102.0,217.5 L154.0,217.5 L181.2,198.5 L129.2,198.5 Z" fill="#1f7a4d"/>
+<path d="M128.0,217.5 L155.2,198.5" stroke="#4f9a74" stroke-width="1.5"/>
+<path d="M164.4,217.5 L216.4,217.5 L243.6,198.5 L191.6,198.5 Z" fill="#1f7a4d"/>
+<path d="M190.4,217.5 L217.6,198.5" stroke="#4f9a74" stroke-width="1.5"/>
+<path d="M226.8,217.5 L278.8,217.5 L306.0,198.5 L254.0,198.5 Z" fill="#1f7a4d"/>
+<path d="M252.8,217.5 L280.0,198.5" stroke="#4f9a74" stroke-width="1.5"/>
+<path d="M289.2,217.5 L341.2,217.5 L368.4,198.5 L316.4,198.5 Z" fill="#1f7a4d"/>
+<path d="M315.2,217.5 L342.4,198.5" stroke="#4f9a74" stroke-width="1.5"/>
+<path d="M351.6,217.5 L403.6,217.5 L430.8,198.5 L378.8,198.5 Z" fill="#1f7a4d"/>
+<path d="M377.6,217.5 L404.8,198.5" stroke="#4f9a74" stroke-width="1.5"/>
+<path d="M414.0,217.5 L466.0,217.5 L493.2,198.5 L441.2,198.5 Z" fill="#1f7a4d"/>
+<path d="M440.0,217.5 L467.2,198.5" stroke="#4f9a74" stroke-width="1.5"/>
+<path d="M476.4,217.5 L528.4,217.5 L555.6,198.5 L503.6,198.5 Z" fill="#1f7a4d"/>
+<path d="M502.4,217.5 L529.6,198.5" stroke="#4f9a74" stroke-width="1.5"/>
+<path d="M538.8,217.5 L590.8,217.5 L618.0,198.5 L566.0,198.5 Z" fill="#1f7a4d"/>
+<path d="M564.8,217.5 L592.0,198.5" stroke="#4f9a74" stroke-width="1.5"/>
+<path d="M137.6,192.6 L189.6,192.6 L216.8,173.6 L164.8,173.6 Z" fill="#1f7a4d"/>
+<path d="M163.6,192.6 L190.8,173.6" stroke="#4f9a74" stroke-width="1.5"/>
+<path d="M200.0,192.6 L252.0,192.6 L279.2,173.6 L227.2,173.6 Z" fill="#1f7a4d"/>
+<path d="M226.0,192.6 L253.2,173.6" stroke="#4f9a74" stroke-width="1.5"/>
+<path d="M262.4,192.6 L314.4,192.6 L341.6,173.6 L289.6,173.6 Z" fill="#1f7a4d"/>
+<path d="M288.4,192.6 L315.6,173.6" stroke="#4f9a74" stroke-width="1.5"/>
+<path d="M324.8,192.6 L376.8,192.6 L404.0,173.6 L352.0,173.6 Z" fill="#1f7a4d"/>
+<path d="M350.8,192.6 L378.0,173.6" stroke="#4f9a74" stroke-width="1.5"/>
+<path d="M387.2,192.6 L439.2,192.6 L466.4,173.6 L414.4,173.6 Z" fill="#1f7a4d"/>
+<path d="M413.2,192.6 L440.4,173.6" stroke="#4f9a74" stroke-width="1.5"/>
+<path d="M449.6,192.6 L501.6,192.6 L528.8,173.6 L476.8,173.6 Z" fill="#1f7a4d"/>
+<path d="M475.6,192.6 L502.8,173.6" stroke="#4f9a74" stroke-width="1.5"/>
+<path d="M512.0,192.6 L564.0,192.6 L591.2,173.6 L539.2,173.6 Z" fill="#1f7a4d"/>
+<path d="M538.0,192.6 L565.2,173.6" stroke="#4f9a74" stroke-width="1.5"/>
+<path d="M574.4,192.6 L626.4,192.6 L653.6,173.6 L601.6,173.6 Z" fill="#1f7a4d"/>
+<path d="M600.4,192.6 L627.6,173.6" stroke="#4f9a74" stroke-width="1.5"/>
+<rect x="392" y="362" width="118" height="32" rx="3" fill="#7d93a6"/>
+<path d="M412,368 V388 M432,368 V388 M452,368 V388 M472,368 V388 M492,368 V388" stroke="#9aa8b5" stroke-width="2.5"/>
+<rect x="392" y="394" width="150" height="5" rx="2" fill="#16202a"/>
+<path d="M516,372 H534 Q540,372 542,378 L546,388 V396 H516 Z" fill="#34444f"/>
+<path d="M524,377 H534 L538,387 H524 Z" fill="#c4d0da"/>
+<circle cx="406" cy="401" r="7" fill="#16202a"/><circle cx="406" cy="401" r="2.5" fill="#9aa8b5"/>
+<circle cx="422" cy="401" r="7" fill="#16202a"/><circle cx="422" cy="401" r="2.5" fill="#9aa8b5"/>
+<circle cx="494" cy="401" r="7" fill="#16202a"/><circle cx="494" cy="401" r="2.5" fill="#9aa8b5"/>
+<circle cx="532" cy="401" r="7" fill="#16202a"/><circle cx="532" cy="401" r="2.5" fill="#9aa8b5"/>
+<path d="M20,409 H700" stroke="#8fa3b3" stroke-width="3"/>
+<path d="M60,428 H130 M170,428 H240 M280,428 H350 M390,428 H460 M500,428 H570 M610,428 H660" stroke="#c4d0da" stroke-width="3"/>
+<g><path d="M279,208 V96" stroke="#1f7a4d" stroke-width="3.5"/><circle cx="279" cy="208" r="6" fill="#fff" stroke="#1f7a4d" stroke-width="3.5"/></g>
+</svg></div><div style="display:flex;justify-content:center;align-items:flex-end;opacity:1"><svg style="width:36mm;height:auto;display:block;overflow:visible" viewBox="0 40 720 400" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="150" cy="190" r="84" fill="#d6e9dd"/>
+<rect x="468" y="252" width="60" height="26" rx="3" fill="#bcd3e0"/>
+<rect x="468" y="224" width="60" height="26" rx="3" fill="#8fb3cb"/>
+<rect x="468" y="196" width="60" height="26" rx="3" fill="#dbe7ee"/>
+<rect x="532" y="252" width="60" height="26" rx="3" fill="#5f8fb0"/>
+<rect x="532" y="224" width="60" height="26" rx="3" fill="#bcd3e0"/>
+<rect x="532" y="196" width="60" height="26" rx="3" fill="#8fb3cb"/>
+<rect x="532" y="168" width="60" height="26" rx="3" fill="#dbe7ee"/>
+<rect x="596" y="252" width="60" height="26" rx="3" fill="#dbe7ee"/>
+<rect x="596" y="224" width="60" height="26" rx="3" fill="#5f8fb0"/>
+<rect x="412" y="196" width="40" height="84" rx="5" fill="#8fb3cb"/><rect x="412" y="208" width="40" height="10" fill="#fff" opacity=".85"/>
+<rect x="318" y="176" width="84" height="104" rx="5" fill="#fff" stroke="#16202a" stroke-width="4"/>
+<rect x="306" y="168" width="108" height="14" rx="4" fill="#16202a"/>
+<rect x="330" y="194" width="60" height="14" rx="3" fill="#34444f"/>
+<path d="M330,226 H390 M330,248 H390" stroke="#c4d0da" stroke-width="4"/>
+<path d="M360,168 V142" stroke="#16202a" stroke-width="4"/><rect x="342" y="134" width="36" height="9" rx="4" fill="#16202a"/>
+<path d="M292,280 H636 L706,256 L680,350 Q672,372 648,372 H324 Q302,372 298,350 Z" fill="#34444f"/>
+<path d="M299,338 H683" stroke="#5f8fb0" stroke-width="4"/>
+<rect x="318" y="296" width="26" height="22" rx="3" fill="#dfe6ec"/><circle cx="331" cy="307" r="5" fill="#1f7a4d"/>
+<rect x="14" y="300" width="244" height="100" fill="#bcd3e0"/>
+<rect x="14" y="300" width="244" height="12" fill="#34444f"/>
+<rect x="246" y="312" width="12" height="88" fill="#5f8fb0"/>
+<rect x="254" y="322" width="12" height="40" rx="4" fill="#16202a"/>
+<path d="M40,340 H220 M40,366 H220" stroke="#8fb3cb" stroke-width="3"/>
+<path d="M214,300 V286 H208 V278 H234 V286 H228 V300 Z" fill="#16202a"/>
+<rect x="92" y="170" width="92" height="130" rx="6" fill="#1f7a4d"/>
+<rect x="84" y="162" width="108" height="14" rx="4" fill="#34444f"/>
+<rect x="104" y="188" width="68" height="62" rx="4" fill="#dfe6ec"/>
+<circle cx="138" cy="219" r="22" fill="#1f7a4d"/><path d="M141.4,202.9 L128.8,221.3 L136.8,221.3 L134.6,235.1 L147.2,216.7 L139.2,216.7 Z" fill="#fff"/>
+<path d="M104,266 H172 M104,280 H150" stroke="#9fb0be" stroke-width="4"/>
+<path d="M184,268 C226,268 232,300 262,318 S310,326 322,308" stroke="#1f7a4d" stroke-width="6"/>
+<rect x="178" y="259" width="14" height="18" rx="3" fill="#16202a"/>
+<path d="M250,396 Q292,380 334,396 T418,396 T502,396 T586,396 T670,396" stroke="#8fa3b3" stroke-width="3"/>
+<path d="M40,424 Q82,408 124,424 T208,424 T292,424 T376,424 T460,424 T544,424 T628,424" stroke="#c4d0da" stroke-width="3"/>
+</svg></div><div style="display:flex;justify-content:center;align-items:flex-end;opacity:1"><svg style="width:36mm;height:auto;display:block;overflow:visible" viewBox="0 40 720 400" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="572" cy="170" r="84" fill="#dfe6ec"/>
+<rect x="166" y="367" width="96" height="40" rx="3" fill="#bcd3e0"/>
+<path d="M190,375 V399 M214,375 V399 M238,375 V399" stroke="#fff" stroke-width="2.5" opacity=".45"/>
+<rect x="166" y="325" width="96" height="40" rx="3" fill="#5f8fb0"/>
+<path d="M190,333 V357 M214,333 V357 M238,333 V357" stroke="#fff" stroke-width="2.5" opacity=".45"/>
+<rect x="166" y="283" width="96" height="40" rx="3" fill="#dbe7ee"/>
+<path d="M190,291 V315 M214,291 V315 M238,291 V315" stroke="#fff" stroke-width="2.5" opacity=".45"/>
+<rect x="266" y="367" width="96" height="40" rx="3" fill="#8fb3cb"/>
+<path d="M290,375 V399 M314,375 V399 M338,375 V399" stroke="#fff" stroke-width="2.5" opacity=".45"/>
+<rect x="366" y="367" width="96" height="40" rx="3" fill="#dbe7ee"/>
+<path d="M390,375 V399 M414,375 V399 M438,375 V399" stroke="#fff" stroke-width="2.5" opacity=".45"/>
+<rect x="366" y="325" width="96" height="40" rx="3" fill="#8fb3cb"/>
+<path d="M390,333 V357 M414,333 V357 M438,333 V357" stroke="#fff" stroke-width="2.5" opacity=".45"/>
+<rect x="466" y="367" width="96" height="40" rx="3" fill="#5f8fb0"/>
+<path d="M490,375 V399 M514,375 V399 M538,375 V399" stroke="#fff" stroke-width="2.5" opacity=".45"/>
+<rect x="466" y="325" width="96" height="40" rx="3" fill="#dbe7ee"/>
+<path d="M490,333 V357 M514,333 V357 M538,333 V357" stroke="#fff" stroke-width="2.5" opacity=".45"/>
+<rect x="466" y="283" width="96" height="40" rx="3" fill="#8fb3cb"/>
+<path d="M490,291 V315 M514,291 V315 M538,291 V315" stroke="#fff" stroke-width="2.5" opacity=".45"/>
+<rect x="104" y="118" width="26" height="270" fill="#0d3b5c"/>
+<rect x="78" y="382" width="78" height="14" rx="4" fill="#0d3b5c"/>
+<circle cx="92" cy="400" r="8" fill="#16202a"/><circle cx="92" cy="400" r="3" fill="#8fb3cb"/>
+<circle cx="142" cy="400" r="8" fill="#16202a"/><circle cx="142" cy="400" r="3" fill="#8fb3cb"/>
+<rect x="576" y="118" width="26" height="270" fill="#0d3b5c"/>
+<rect x="550" y="382" width="78" height="14" rx="4" fill="#0d3b5c"/>
+<circle cx="564" cy="400" r="8" fill="#16202a"/><circle cx="564" cy="400" r="3" fill="#8fb3cb"/>
+<circle cx="614" cy="400" r="8" fill="#16202a"/><circle cx="614" cy="400" r="3" fill="#8fb3cb"/>
+<path d="M130,170 L166,130 M576,170 L540,130" stroke="#0d3b5c" stroke-width="8"/>
+<rect x="80" y="96" width="546" height="30" rx="4" fill="#0d3b5c"/>
+<path d="M92,118 H614" stroke="#5f8fb0" stroke-width="4"/>
+<rect x="276" y="126" width="76" height="20" rx="4" fill="#16202a"/>
+<rect x="352" y="126" width="34" height="34" rx="4" fill="#dfe6ec" stroke="#16202a" stroke-width="4"/>
+<path d="M290,146 V222 M338,146 V222" stroke="#0d3b5c" stroke-width="3"/>
+<rect x="262" y="222" width="104" height="10" rx="3" fill="#16202a"/>
+<rect x="266" y="234" width="96" height="40" rx="3" fill="#5f8fb0"/>
+<path d="M290,242 V266 M314,242 V266 M338,242 V266" stroke="#fff" stroke-width="2.5" opacity=".45"/>
+<circle cx="117" cy="236" r="30" fill="#1f7a4d"/><path d="M121.5,215.0 L105.0,239.0 L115.5,239.0 L112.5,257.0 L129.0,233.0 L118.5,233.0 Z" fill="#fff"/>
+<rect x="18" y="356" width="38" height="52" rx="4" fill="#0d3b5c"/><rect x="12" y="350" width="50" height="10" rx="3" fill="#0d3b5c"/>
+<path d="M56,378 C72,378 70,398 82,392" stroke="#1f7a4d" stroke-width="5"/>
+<path d="M6,409 H706" stroke="#8fa3b3" stroke-width="3"/>
+<path d="M60,428 H130 M170,428 H240 M280,428 H350 M390,428 H460 M500,428 H570 M610,428 H660" stroke="#c4d0da" stroke-width="3"/>
+</svg></div><div style="display:flex;justify-content:center;align-items:flex-end;opacity:1"><svg style="width:36mm;height:auto;display:block;overflow:visible" viewBox="0 40 720 400" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="596" cy="150" r="84" fill="#d6e9dd"/>
+<path d="M210,264 H602 L654,246 H262 Z" fill="#dfe6ec"/>
+<path d="M296,214 V252" stroke="#7d93a6" stroke-width="5"/>
+<path d="M236,252 V264" stroke="#34444f" stroke-width="5"/>
+<path d="M452,214 V252" stroke="#7d93a6" stroke-width="5"/>
+<path d="M392,252 V264" stroke="#34444f" stroke-width="5"/>
+<path d="M608,214 V252" stroke="#7d93a6" stroke-width="5"/>
+<path d="M548,252 V264" stroke="#34444f" stroke-width="5"/>
+<path d="M196,250 H588 L648,208 H256 Z" fill="#1f7a4d"/>
+<path d="M252.0,250 L312.0,208 M308.0,250 L368.0,208 M364.0,250 L424.0,208 M420.0,250 L480.0,208 M476.0,250 L536.0,208 M532.0,250 L592.0,208 M226.0,229.0 H618.0" stroke="#4f9a74" stroke-width="2"/>
+<path d="M196,250 H588 V257 H196 Z" fill="#34444f"/>
+<path d="M588,250 L648,208 V215 L588,257 Z" fill="#2a3842"/>
+<path d="M132,332 H524 L576,314 H184 Z" fill="#dfe6ec"/>
+<path d="M218,282 V320" stroke="#7d93a6" stroke-width="5"/>
+<path d="M158,320 V332" stroke="#34444f" stroke-width="5"/>
+<path d="M374,282 V320" stroke="#7d93a6" stroke-width="5"/>
+<path d="M314,320 V332" stroke="#34444f" stroke-width="5"/>
+<path d="M530,282 V320" stroke="#7d93a6" stroke-width="5"/>
+<path d="M470,320 V332" stroke="#34444f" stroke-width="5"/>
+<path d="M118,318 H510 L570,276 H178 Z" fill="#1f7a4d"/>
+<path d="M174.0,318 L234.0,276 M230.0,318 L290.0,276 M286.0,318 L346.0,276 M342.0,318 L402.0,276 M398.0,318 L458.0,276 M454.0,318 L514.0,276 M148.0,297.0 H540.0" stroke="#4f9a74" stroke-width="2"/>
+<path d="M118,318 H510 V325 H118 Z" fill="#34444f"/>
+<path d="M510,318 L570,276 V283 L510,325 Z" fill="#2a3842"/>
+<path d="M54,400 H446 L498,382 H106 Z" fill="#dfe6ec"/>
+<path d="M140,350 V388" stroke="#7d93a6" stroke-width="5"/>
+<path d="M80,388 V400" stroke="#34444f" stroke-width="5"/>
+<path d="M296,350 V388" stroke="#7d93a6" stroke-width="5"/>
+<path d="M236,388 V400" stroke="#34444f" stroke-width="5"/>
+<path d="M452,350 V388" stroke="#7d93a6" stroke-width="5"/>
+<path d="M392,388 V400" stroke="#34444f" stroke-width="5"/>
+<path d="M40,386 H432 L492,344 H100 Z" fill="#1f7a4d"/>
+<path d="M96.0,386 L156.0,344 M152.0,386 L212.0,344 M208.0,386 L268.0,344 M264.0,386 L324.0,344 M320.0,386 L380.0,344 M376.0,386 L436.0,344 M70.0,365.0 H462.0" stroke="#4f9a74" stroke-width="2"/>
+<path d="M40,386 H432 V393 H40 Z" fill="#34444f"/>
+<path d="M432,386 L492,344 V351 L432,393 Z" fill="#2a3842"/>
+<rect x="560" y="336" width="70" height="72" rx="5" fill="#5d7385"/><rect x="552" y="328" width="86" height="12" rx="4" fill="#34444f"/>
+<rect x="572" y="352" width="46" height="34" rx="3" fill="#dfe6ec"/><path d="M597.9,355.7 L587.4,370.9 L594.0,370.9 L592.1,382.3 L602.6,367.1 L596.0,367.1 Z" fill="#1f7a4d"/>
+<path d="M20,409 H700" stroke="#8fa3b3" stroke-width="3"/>
+<path d="M60,428 H130 M170,428 H240 M280,428 H350 M390,428 H460 M500,428 H570 M610,428 H660" stroke="#c4d0da" stroke-width="3"/>
+</svg></div></div>
+  </div>
+  <div class="foot"><span></span><span style="display:none">0 / 0</span></div>
+</section>
+
+</body>
+</html>

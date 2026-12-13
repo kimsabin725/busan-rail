@@ -1,8 +1,8 @@
 # Busan RWA: Infrastructure Fund Tokenization
 
-**Final-round core asset: rooftop solar on Busan New Port warehouses (first submission: ship equipment lease receivables), Busan port infrastructure next**
+**Asset 1: ship environmental-equipment lease receivables. Asset 2: rooftop solar on Busan New Port warehouses. Busan port infrastructure next**
 
-> Final-round update (requested 2026-12-10): at the organizers' request, the core asset is now rooftop solar on Busan New Port warehouses. [`docs/06-태양광사업성.md`](docs/06-태양광사업성.md) (Korean) supersedes the economics below; the final-round deck is [`docs/결선발표_v2.pdf`](docs/결선발표_v2.pdf). The lease-receivable description and returns (3.8% etc.) below are the first submission.
+> Final-round update (requested 2026-12-10): at the organizers' request, rooftop solar on Busan New Port warehouses was added as Asset 2. Its economics are in [`docs/06-태양광사업성.md`](docs/06-태양광사업성.md) (Korean); the final-round deck is [`docs/결선발표_v3.pdf`](docs/결선발표_v3.pdf). The lease-receivable description and returns (3.8% etc.) below describe Asset 1.
 
 - Live demo (no install): https://busan-rwa-oido.vercel.app
 - Final-round screens (solar asset, Korean): [brokerage app mock-up](https://busan-rwa-oido.vercel.app/app/broker/) · [offshore investor view](https://busan-rwa-oido.vercel.app/app/investor/) · [custodian view](https://busan-rwa-oido.vercel.app/app/custodian/)
