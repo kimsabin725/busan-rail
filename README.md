@@ -5,8 +5,9 @@
 > 결선 보완(요청 2026-12-10): 운영팀 요청에 따라 중심 자산을 부산신항 창고 지붕 태양광으로 바꿨다. 사업성은 [`docs/06-태양광사업성.md`](docs/06-태양광사업성.md)가 우선하고, 결선 장표는 [`docs/결선발표_v2.pdf`](docs/결선발표_v2.pdf)다. 아래의 리스채권 서술과 수익률(3.8% 등)은 1차 제출안이다.
 
 - 라이브 데모(설치 없이 바로 보기): https://busan-rwa-oido.vercel.app
-- 피칭 영상: https://youtu.be/zNcaPaBtDQ8
-- 데모 영상: https://youtu.be/9newypy7MEQ
+- 결선 화면 셋(태양광 자산): [증권사 앱 예시](https://busan-rwa-oido.vercel.app/app/broker/) · [해외 투자자 화면](https://busan-rwa-oido.vercel.app/app/investor/) · [수탁기관 화면](https://busan-rwa-oido.vercel.app/app/custodian/)
+- 피칭 영상(1차 제출): https://youtu.be/zNcaPaBtDQ8
+- 데모 영상(1차 제출): https://youtu.be/9newypy7MEQ
 
 부산의 실물자산(RWA)을 담은 펀드에 해외 투자자가 솔라나 토큰으로 투자하는 서비스다. 토큰은 역외 SPC 수탁기관이 서명한 한도까지만 발행되고, 실적 연동 자산의 분배는 보고 자료의 해시가 체인에 올라가야 실행되고, 누구나 자료 파일을 체인의 값과 대조할 수 있다. 저장소 이름 busan-rail은 임시다.
 
@@ -22,6 +23,7 @@
 - 솔라나 Anchor 프로그램 `programs/rail`: 명령 19개. LiteSVM 테스트 34개 통과.
 - 코드를 쓴 쪽과 분리한 보안 검토를 8회 실시해 나온 높음·중간 지적을 모두 고쳤다. 외부 감사는 아니다. 차수별 기록과 남은 낮음은 `docs/DESIGN.md` 4절에 있다.
 - 화면 `app/index.html` 한 장에서 거래 기록과 devnet의 현재 상태를 본다. "실물 자료와 대조하기"는 선박 보고 자료의 해시와 분배액을 브라우저에서 계산해 체인의 값과 견준다. "직접 눌러 보기"의 버튼 여섯 개는 거래를 devnet에 모의 실행해 통과와 거절을 바로 보여 준다. 지갑과 수수료가 필요 없다.
+- 결선 화면 셋: `app/broker/`는 증권사 앱에 태양광 펀드가 상품으로 오른 모습을 보여 주는 예시 화면이고, `app/investor/`와 `app/custodian/`은 해외 투자자와 수탁기관이 devnet의 현재 값을 읽는 화면이다. 태양광 발전 기록(`data/kospo_202601.csv`)의 해시와 분배액 528.92 USDC를 체인의 값과 견준다.
 
 ## 프로그램이 지키는 규칙
 

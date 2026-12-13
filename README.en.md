@@ -5,8 +5,9 @@
 > Final-round update (requested 2026-12-10): at the organizers' request, the core asset is now rooftop solar on Busan New Port warehouses. [`docs/06-태양광사업성.md`](docs/06-태양광사업성.md) (Korean) supersedes the economics below; the final-round deck is [`docs/결선발표_v2.pdf`](docs/결선발표_v2.pdf). The lease-receivable description and returns (3.8% etc.) below are the first submission.
 
 - Live demo (no install): https://busan-rwa-oido.vercel.app
-- Pitch video: https://youtu.be/zNcaPaBtDQ8
-- Demo video: https://youtu.be/9newypy7MEQ
+- Final-round screens (solar asset, Korean): [brokerage app mock-up](https://busan-rwa-oido.vercel.app/app/broker/) · [offshore investor view](https://busan-rwa-oido.vercel.app/app/investor/) · [custodian view](https://busan-rwa-oido.vercel.app/app/custodian/)
+- Pitch video (first submission): https://youtu.be/zNcaPaBtDQ8
+- Demo video (first submission): https://youtu.be/9newypy7MEQ
 
 A service that lets offshore investors invest, through tokens, in a fund holding Busan real-world assets (RWA). Tokens are issued only up to the cap signed by the offshore SPC custodian, and a performance-linked distribution can run only after the report hash for the period is on chain; anyone can check the data file against that hash. The repository name busan-rail is a working title.
 
